@@ -1,0 +1,56 @@
+export default (ctx) => {
+  const { P, C, G, a, eur, mark, todo, ctas, related, mapsUrl } = ctx;
+  const rdv = ["melun", "bois-le-roi", "fontainebleau-avon"].map((k) => `<a href="${mapsUrl(k)}" rel="noopener" target="_blank">${G[k].nom}</a>`).join(" · ");
+  const faq = [
+    { q: "How much does it cost to rent a crash pad in Fontainebleau?",
+      a: `<p>Prices are per day and depend on the pick-up station: ${eur(P.melun)} at Melun, ${eur(P.bois)} at Bois-le-Roi and ${eur(P.avon)} at Fontainebleau-Avon. The difference covers our travel costs. A carry strap is included, and the brush + guidebook option is ${eur(P.option)} extra per day. Details on our ${a("pilier", "crash pad rental Fontainebleau")} page.</p>` },
+    { q: "Where and when do I pick up my crash pad?",
+      a: `<p>Right at your chosen station: Melun, Bois-le-Roi or Fontainebleau-Avon. Times are flexible, morning or evening, between 8am and 8pm, 7 days a week. We agree on the time when you book. Meeting points on Google Maps: ${rdv}. Precise description (exit, car park): ${todo("description of the meeting point at each station (exit, car park…)")}</p>` },
+    { q: "How do I book?",
+      a: `<p>The easiest way is the "Book" button on this site. Choose the date, station and number of pads, see the price, and a pre-filled WhatsApp message goes to BleauExpress. You can also call <a href="tel:${C.telLien}">${C.telInternational}</a>. Your booking is confirmed by message or phone. Our stock is small (${P.pads} crash pads), so book ahead.</p>` },
+    { q: "When will I get an answer?",
+      a: `<p>I reply personally, usually within the hour, between 8am and 8pm. Requests sent in the evening are handled first thing the next morning. If it's urgent, call me on <a href="tel:${C.telLien}">${C.telInternational}</a>. We speak English on WhatsApp and on the phone.</p>` },
+    { q: "How many crash pads do 2 or 3 climbers need?",
+      a: `<p>For 2 or 3 climbers, two crash pads cover the landing zone well on most boulders. Take a third for high boulders or uneven landings. The more pads on the ground, the safer your falls. We can rent up to ${P.pads} pads in total.</p>` },
+    { q: "I'm new to bouldering. Is this for me?",
+      a: `<p>Yes! BleauExpress is for beginners and experienced climbers alike. In Font, circuits are colour-coded by difficulty and many boulders are low, perfect for learning. Take the brush + guidebook option to find a suitable circuit, or install the Boolder app. Please also read our tips on ${a("responsable", "responsible climbing")}.</p>` },
+    { q: "It rained. Can we still climb?",
+      a: `<p>No: never climb on wet sandstone. When wet, Fontainebleau sandstone becomes fragile and holds break, which can't be undone. Wait for the rock to dry. If the weather turns, contact us to reschedule. Cancellation terms: ${todo("cancellation terms (weather, notice, refund)")}</p>` },
+    { q: "Can I combine the shuttle and a crash pad rental?",
+      a: `<p>Yes, that's the ideal no-car combo. We hand you the pads at the station, then the ${a("navette", "bouldering shuttle")} takes you and your group (up to ${P.grimpeurs} climbers) to the boulders. In the evening, we drive you back to the station. The shuttle costs ${eur(P.navette)} to ${eur(P.navetteMax)} <strong>for the whole group</strong>, return trip, depending on station and area: split between 4, it gets cheap fast. See the price grid on the ${a("navette", "bouldering shuttle")} page.</p>` },
+    { q: "How do I get to Fontainebleau from Paris by train?",
+      a: `<p>Take Transilien line R from Paris Gare de Lyon, no change: Melun ≈ ${P.min_melun} min, Bois-le-Roi ≈ ${P.min_bois} min, Fontainebleau-Avon ≈ ${P.min_avon} min. These are approximate. Check same-day timetables on <a href="https://www.transilien.com/" rel="noopener" target="_blank">transilien.com</a> or in the SNCF Connect app. Melun is also served by RER D.</p>` },
+    { q: "What are the shuttle times?",
+      a: `<p>Outbound departures to the boulders run 8–11am and 2–4pm. Returns to the station run 4:30–7:30pm. A departure before 8am is ${eur(P.hors)} extra per group, and a return after 7:30pm is ${eur(P.tard)} extra per group. Departures before 7am are on request only.</p>` },
+    { q: "Is there a deposit?",
+      a: `<p>${todo("deposit: amount, method (cash, card hold, ID), refund")}</p>` },
+    { q: "What crash pads do you rent?",
+      a: `<p>Bouldering crash pads with a carry strap included. Model and size: ${todo("crash pad model(s), dimensions and weight")}</p>` },
+    { q: "Where can I climb with a rented pad?",
+      a: `<p>Anywhere climbing is allowed in the Fontainebleau forest, on the marked areas maintained by COSIROC and the ONF: Bas Cuvier, Apremont, Franchard, Rocher Canon, the Trois Pignons… Every area is reachable by shuttle from all 3 stations. See our ${a("spots", "Fontainebleau bouldering areas")} page.</p>` }
+  ];
+  return {
+    title: "FAQ crash pad rental & shuttle Fontainebleau",
+    description: "Prices, station pick-up, booking, how many pads, weather, getting there by train from Paris: everything about renting a crash pad in Fontainebleau.",
+    h1: "FAQ: crash pad rental & shuttle in Fontainebleau",
+    crumb: "FAQ",
+    faq,
+    body: `
+<section class="page-head">
+  <div class="wrap narrow">
+    <p class="kicker">${mark("blue", "?")} Frequently asked questions</p>
+    <h1>FAQ: crash pad rental & shuttle in Fontainebleau</h1>
+    <p class="lead">Everything people ask us before their first trip to Font: prices, station pick-up, booking, weather and trains from Paris. Can't find your answer? Message us on WhatsApp.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <div class="faq-list">
+      ${faq.map((f, i) => `<details${i === 0 ? " open" : ""}><summary>${f.q}</summary><div class="ans">${f.a}</div></details>`).join("\n      ")}
+    </div>
+    ${ctas({ label: "Book now" })}
+    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle"], ["spots", "Bouldering areas"], ["contact", "Contact"]])}
+  </div>
+</section>`
+  };
+};

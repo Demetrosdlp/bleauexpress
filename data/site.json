@@ -1,0 +1,6 @@
+{
+  "_doc": "RÉGLAGE UNIQUE DE LANCEMENT. modeTest = true : site de test sur https://demetrosdlp.github.io/bleauexpress/ (noindex sur toutes les pages, robots.txt « Disallow: / », pas de fichier CNAME, liens préfixés par /bleauexpress). Le jour du lancement : passer modeTest à false, pousser, puis régler les DNS et le domaine personnalisé (voir DNS.md).",
+  "modeTest": true,
+  "cheminTest": "/bleauexpress",
+  "domaine": "www.bleauexpress.fr"
+}

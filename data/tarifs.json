@@ -1,0 +1,257 @@
+{
+  "_doc": "SOURCE UNIQUE des prix, horaires, stock et coordonnées. Modifier ici puis relancer `node scripts/build.mjs` (ou pousser sur GitHub : le site se reconstruit tout seul). Les prix sont repris dans les <title>, meta descriptions, textes, JSON-LD et dans le formulaire de réservation.",
+  "devise": "EUR",
+  "location": {
+    "parJour": true,
+    "gares": {
+      "melun": {
+        "prix": 12,
+        "nom": "Melun",
+        "nomGare": "gare de Melun",
+        "trainDepuisParisMin": 27,
+        "lignes": "Transilien R (et RER D)",
+        "rdv": {
+          "lat": 48.527734,
+          "lng": 2.655133
+        }
+      },
+      "bois-le-roi": {
+        "prix": 25,
+        "nom": "Bois-le-Roi",
+        "nomGare": "gare de Bois-le-Roi",
+        "trainDepuisParisMin": 35,
+        "lignes": "Transilien R",
+        "rdv": {
+          "lat": 48.475521,
+          "lng": 2.691783
+        }
+      },
+      "fontainebleau-avon": {
+        "prix": 30,
+        "nom": "Fontainebleau-Avon",
+        "nomGare": "gare de Fontainebleau-Avon",
+        "trainDepuisParisMin": 40,
+        "lignes": "Transilien R",
+        "rdv": {
+          "lat": 48.416403,
+          "lng": 2.72647
+        }
+      }
+    },
+    "ordreGares": [
+      "melun",
+      "bois-le-roi",
+      "fontainebleau-avon"
+    ],
+    "optionBrosseTopo": {
+      "prix": 5,
+      "unite": "par jour (par réservation)"
+    },
+    "inclus": [
+      "sangle de portage"
+    ]
+  },
+  "navette": {
+    "_doc": "Prix PAR GROUPE (coût total du trajet, jusqu à grimpeursMax grimpeurs), ALLER/RETOUR, selon la gare de départ et la destination. Le « dès X € » affiché partout = le plus petit prix de cette grille.",
+    "prixParGroupe": true,
+    "allerRetour": true,
+    "grimpeursMax": 4,
+    "destinations": [
+      {
+        "id": "canon-saint-germain",
+        "secteur": 1,
+        "nom": "Rocher Canon / Rocher Saint-Germain",
+        "prix": {
+          "melun": 25,
+          "bois-le-roi": 25,
+          "fontainebleau-avon": 30
+        }
+      },
+      {
+        "id": "calvaire",
+        "secteur": 1,
+        "nom": "Calvaire",
+        "prix": {
+          "melun": 25,
+          "bois-le-roi": 25,
+          "fontainebleau-avon": 30
+        }
+      },
+      {
+        "id": "cuvier-apremont",
+        "secteur": 2,
+        "nom": "Cuvier / Apremont",
+        "prix": {
+          "melun": 35,
+          "bois-le-roi": 35,
+          "fontainebleau-avon": 35
+        }
+      },
+      {
+        "id": "franchard",
+        "secteur": 2,
+        "nom": "Franchard (Isatis, Cuisinière…)",
+        "prix": {
+          "melun": 35,
+          "bois-le-roi": 35,
+          "fontainebleau-avon": 35
+        }
+      },
+      {
+        "id": "demoiselles-drei-zinnen",
+        "secteur": 2,
+        "nom": "Rocher des Demoiselles / Drei Zinnen",
+        "prix": {
+          "melun": 40,
+          "bois-le-roi": 40,
+          "fontainebleau-avon": 40
+        }
+      },
+      {
+        "id": "bois-rond",
+        "secteur": 2,
+        "nom": "Bois Rond",
+        "prix": {
+          "melun": 40,
+          "bois-le-roi": 40,
+          "fontainebleau-avon": 40
+        }
+      },
+      {
+        "id": "canche-aux-merciers",
+        "secteur": 2,
+        "nom": "Canche aux Merciers",
+        "prix": {
+          "melun": 40,
+          "bois-le-roi": 40,
+          "fontainebleau-avon": 40
+        }
+      },
+      {
+        "id": "rocher-de-la-reine",
+        "secteur": 2,
+        "nom": "Rocher de la Reine",
+        "prix": {
+          "melun": 40,
+          "bois-le-roi": 40,
+          "fontainebleau-avon": 40
+        }
+      },
+      {
+        "id": "trois-pignons",
+        "secteur": 3,
+        "nom": "Trois Pignons (91.1, Roche aux Sabots…)",
+        "prix": {
+          "melun": 45,
+          "bois-le-roi": 45,
+          "fontainebleau-avon": 45
+        }
+      },
+      {
+        "id": "beauvais",
+        "secteur": 3,
+        "nom": "Beauvais",
+        "prix": {
+          "melun": 45,
+          "bois-le-roi": 45,
+          "fontainebleau-avon": 45
+        }
+      },
+      {
+        "id": "dame-jouanne-elephant",
+        "secteur": 4,
+        "nom": "Dame Jouanne / Éléphant",
+        "prix": {
+          "melun": 60,
+          "bois-le-roi": 60,
+          "fontainebleau-avon": 60
+        }
+      },
+      {
+        "id": "greau-petit-bois",
+        "secteur": 4,
+        "nom": "Rocher Gréau / Petit Bois",
+        "prix": {
+          "melun": 60,
+          "bois-le-roi": 60,
+          "fontainebleau-avon": 60
+        }
+      }
+    ],
+    "creneaux": {
+      "aller": [
+        {
+          "id": "8h-11h",
+          "fr": "8h – 11h",
+          "en": "8am – 11am",
+          "supplement": 0
+        },
+        {
+          "id": "14h-16h",
+          "fr": "14h – 16h",
+          "en": "2pm – 4pm",
+          "supplement": 0
+        },
+        {
+          "id": "7h-8h",
+          "fr": "Avant 8h",
+          "en": "Before 8am",
+          "supplement": 5
+        },
+        {
+          "id": "avant-7h",
+          "fr": "Avant 7h (sur demande)",
+          "en": "Before 7am (on request)",
+          "supplement": null,
+          "surDemande": true
+        }
+      ],
+      "retour": [
+        {
+          "id": "16h30-19h30",
+          "fr": "16h30 – 19h30",
+          "en": "4:30pm – 7:30pm",
+          "supplement": 0
+        },
+        {
+          "id": "apres-19h30",
+          "fr": "Après 19h30",
+          "en": "After 7:30pm",
+          "supplement": 8
+        }
+      ]
+    },
+    "supplementHorsHoraires": 5,
+    "supplementRetourApres1930": 8,
+    "supplements": "Par groupe : départ avant 8h = supplementHorsHoraires ; retour après 19h30 = supplementRetourApres1930 ; départ avant 7h = sur demande, sans montant fixe."
+  },
+  "stock": {
+    "_doc": "Pour le futur système de réservation (Google Sheet + Apps Script). Côté site : sert de maximum dans le formulaire.",
+    "crashPads": 5,
+    "vehiculesNavette": 1,
+    "trajetsSimultanes": 1
+  },
+  "horaires": {
+    "ouverture": "08:00",
+    "fermeture": "20:00",
+    "jours": "7j/7"
+  },
+  "contact": {
+    "nom": "BleauExpress",
+    "telAffiche": "06 83 57 74 33",
+    "telInternational": "+33 6 83 57 74 33",
+    "telLien": "+33683577433",
+    "whatsapp": "https://wa.me/33683577433",
+    "email": "bleauexpress77@gmail.com",
+    "adresse": {
+      "rue": "209 rue de Mun",
+      "cp": "77190",
+      "ville": "Dammarie-les-Lys",
+      "pays": "FR"
+    },
+    "siret": "93524855900012",
+    "instagram": "https://www.instagram.com/bleauexpress/",
+    "facebook": "https://www.facebook.com/profile.php?id=61578292305021",
+    "avisGoogle": "https://share.google/jvEiE2JlzLpuM3lCl"
+  }
+}

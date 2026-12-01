@@ -1,0 +1,14 @@
+# Sources privées : photos originales (dont visages non validés) — jamais publiées
+photos-source/
+maquette/
+_site/
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Notes internes (restent en local, jamais publiées)
+DECISIONS.md
+QUESTIONS.md
+PHOTOS.md
+A-COMPLETER.md
+DNS.md

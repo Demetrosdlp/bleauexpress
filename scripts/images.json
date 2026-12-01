@@ -1,0 +1,24 @@
+{
+  "_doc": "Photos du site. src = chemin dans photos-source/ (jamais publié). slug = nom SEO du WebP. widths = largeurs générées. Ne mettre ici QUE des photos sans visage reconnaissable tant que l'accord n'est pas validé.",
+  "photos": [
+    { "src": "Sessions_Grimpe/IMG-20250720-WA0019.jpg", "slug": "location-crash-pad-fontainebleau-bloc-gres", "widths": [480, 800, 1200] },
+    { "src": "Sessions_Grimpe/IMG-20250720-WA0018.jpg", "slug": "crash-pad-pied-de-bloc-bleau", "widths": [480, 800] },
+    { "src": "Sessions_Grimpe/IMG-20250720-WA0020.jpg", "slug": "location-crash-pad-bois-le-roi", "widths": [480, 800] },
+    { "src": "Sessions_Grimpe/IMG-20250720-WA0021.jpg", "slug": "bloc-escalade-fougeres-fontainebleau", "widths": [480, 800] },
+    { "src": "Sessions_Grimpe/IMG-20250720-WA0022.jpg", "slug": "location-crash-pad-fontainebleau-avon", "widths": [480, 800] },
+    { "src": "Sessions_Grimpe/IMG-20250720-WA0023.jpg", "slug": "location-crash-pad-melun", "widths": [480, 800] },
+    { "src": "Sessions_Grimpe/IMG-20250720-WA0024.jpg", "slug": "crash-pad-bloc-gres-foret", "widths": [480, 800] },
+    { "src": "Sessions_Grimpe/IMG-20250720-WA0025.jpg", "slug": "location-crashpad-bleau-sentier", "widths": [480, 800] },
+    { "src": "Sessions_Grimpe/IMG-20250720-WA0026.jpg", "slug": "sentier-sable-foret-fontainebleau", "widths": [480, 800] },
+    { "src": "Sessions_Grimpe/IMG-20250720-WA0027.jpg", "slug": "chaos-de-blocs-fontainebleau", "widths": [480, 800] },
+    { "src": "Sessions_Grimpe/IMG-20250720-WA0029.jpg", "slug": "foret-de-pins-et-blocs-bleau", "widths": [480, 800] },
+    { "src": "Sessions_Grimpe/IMG-20250720-WA0030.jpg", "slug": "grimpeur-de-dos-bloc-fontainebleau", "widths": [480, 800] },
+    { "src": "Sessions_Grimpe/IMG-20250720-WA0031.jpg", "slug": "chaussons-escalade-crash-pad", "widths": [480, 800] },
+    { "src": "Sessions_Grimpe/IMG-20250720-WA0033.jpg", "slug": "grimpeur-bloc-noir-et-blanc-bleau", "widths": [480, 800] },
+    { "src": "Sessions_Grimpe/WhatsApp Image 2025-07-20 à 18.32.14_27f4dc4b.jpg", "slug": "grimpeur-devers-gres-fontainebleau", "widths": [480, 800] },
+    { "src": "Sessions_Grimpe/WhatsApp Image 2025-07-20 à 18.32.16_9b35f7e3.jpg", "slug": "grimpeur-bloc-gres-bleau", "widths": [480, 800] },
+    { "src": "Sessions_Grimpe/WhatsApp Image 2025-07-20 à 18.32.31_294c0fc0.jpg", "slug": "escalade-bloc-fissure-fontainebleau", "widths": [480, 800] },
+    { "src": "Sites_LibresDroit/fontainebleau-726795_1920.jpg", "slug": "foret-de-fontainebleau-rochers", "widths": [480, 800], "credit": "Pixabay (licence Pixabay)" },
+    { "src": "Sites_LibresDroit/fontainebleau-726843_1920.jpg", "slug": "sentier-foret-fontainebleau-blocs", "widths": [480, 800], "credit": "Pixabay (licence Pixabay)" }
+  ]
+}

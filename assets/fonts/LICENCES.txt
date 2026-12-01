@@ -1,0 +1,5 @@
+Polices auto-hébergées, toutes sous licence SIL Open Font License 1.1 (https://openfontlicense.org) :
+- Alegreya (Juan Pablo del Peral, Huerta Tipográfica) — 800, sous-ensemble latin
+- Source Sans 3 (Adobe) — variable 400-700, sous-ensemble latin
+- Courier Prime (Alan Dague-Greene) — 400 et 700, sous-ensemble latin
+Fichiers récupérés depuis Google Fonts.

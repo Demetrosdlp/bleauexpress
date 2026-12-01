@@ -1,0 +1,138 @@
+{
+  "location-crash-pad-fontainebleau-bloc-gres": {
+    "ratio": 1.25,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "crash-pad-pied-de-bloc-bleau": {
+    "ratio": 1.25,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "location-crash-pad-bois-le-roi": {
+    "ratio": 1.25,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "bloc-escalade-fougeres-fontainebleau": {
+    "ratio": 1.25,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "location-crash-pad-fontainebleau-avon": {
+    "ratio": 1.25,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "location-crash-pad-melun": {
+    "ratio": 1.25,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "crash-pad-bloc-gres-foret": {
+    "ratio": 1.25,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "location-crashpad-bleau-sentier": {
+    "ratio": 1.25,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "sentier-sable-foret-fontainebleau": {
+    "ratio": 1.25,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "chaos-de-blocs-fontainebleau": {
+    "ratio": 1.25,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "foret-de-pins-et-blocs-bleau": {
+    "ratio": 1.25,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "grimpeur-de-dos-bloc-fontainebleau": {
+    "ratio": 1.25,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "chaussons-escalade-crash-pad": {
+    "ratio": 1.25,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "grimpeur-bloc-noir-et-blanc-bleau": {
+    "ratio": 1.25,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "grimpeur-devers-gres-fontainebleau": {
+    "ratio": 0.6666666666666666,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "grimpeur-bloc-gres-bleau": {
+    "ratio": 1.25,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "escalade-bloc-fissure-fontainebleau": {
+    "ratio": 1.25,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "foret-de-fontainebleau-rochers": {
+    "ratio": 0.6666666666666666,
+    "widths": [
+      480,
+      800
+    ],
+    "credit": "Pixabay (licence Pixabay)"
+  },
+  "sentier-foret-fontainebleau-blocs": {
+    "ratio": 0.6666666666666666,
+    "widths": [
+      480,
+      800
+    ],
+    "credit": "Pixabay (licence Pixabay)"
+  }
+}
