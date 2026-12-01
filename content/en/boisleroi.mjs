@@ -1,4 +1,4 @@
-export default ({ P, rdvLink, a, eur, mark, figure, priceTable, ctas, trainLine, stationCards, todo, related }) => ({
+export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, trainLine, stationCards, todo, related }) => ({
   title: `Crash pad rental Bois-le-Roi station: €${P.bois}/day`,
   description: `Pick up your crash pad at Bois-le-Roi station, on the train line from Paris Gare de Lyon, and head to the boulders. €${P.bois}/day, 7 days a week.`,
   h1: "Crash pad rental at Bois-le-Roi station",
@@ -9,7 +9,7 @@ export default ({ P, rdvLink, a, eur, mark, figure, priceTable, ctas, trainLine,
 <section class="page-head">
   <div class="wrap grid">
     <div>
-      <p class="kicker">${mark("blue", "2")} Bois-le-Roi station · ${eur(P.bois)}/day · forest edge</p>
+      <p class="kicker">${stnMark("bois-le-roi")} Bois-le-Roi station · ${eur(P.bois)}/day · forest edge</p>
       <h1><em>Crash pad rental</em> at Bois-le-Roi station</h1>
       <p class="lead">Bois-le-Roi is the happy medium on line R: a village on the edge of the Fontainebleau forest, ≈ ${P.min_bois} min from Paris. Your crash pad is waiting there for <strong>${eur(P.bois)} a day</strong>, carry strap included.</p>
       ${trainLine("bois-le-roi")}

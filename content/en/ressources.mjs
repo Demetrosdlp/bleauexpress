@@ -37,6 +37,10 @@ export default ({ a, ext, mark, todo, related }) => {
 <section>
   <div class="wrap narrow prose">
     ${groups.map(([g, items]) => `<h2>${g}</h2><ul>${items.map(([href, n, d]) => `<li><strong>${href ? ext(href, n) : n}</strong>${d ? ": " + d : ""}${href ? "" : " " + todo("link and description for " + n)}</li>`).join("")}</ul>`).join("\n    ")}
+    <h2>Weather and drying sandstone</h2>
+    <p>After rain, the sandstone must dry before you climb: ${a("responsable", "see our responsible climbing rules")}. Sources to check the weather and the rock: ${todo("weather sites / apps you use to know if the sandstone is dry")}</p>
+    <h2>Matteo's favourites</h2>
+    <p>${todo("3-5 personal resources (guidebook, Instagram account, video, book…) with one line each")}</p>
     <p>And to get there without a car: ${a("pilier", "crash pad rental in Fontainebleau")} and our ${a("navette", "bouldering shuttle")}.</p>
     ${related([["spots", "Bouldering areas"], ["responsable", "Responsible climbing"], ["faq", "FAQ"]])}
   </div>

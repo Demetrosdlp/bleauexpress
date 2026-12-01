@@ -1,4 +1,4 @@
-export default ({ P, rdvLink, G, url, a, eur, mark, figure, priceTable, icon, ctas, trainLine, stationCards, todo, related, bookBtn }) => ({
+export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable, icon, ctas, trainLine, stationCards, todo, related, bookBtn }) => ({
   title: `Location crash pad Melun : ${P.melun} €/jour à la gare`,
   description: `Crash pad à ${P.melun} €/jour à retirer en gare de Melun, notre tarif le plus bas. Idéal pour grimper à Fontainebleau sans voiture. Réserve par téléphone.`,
   h1: "Location de crash pad à la gare de Melun",
@@ -9,7 +9,7 @@ export default ({ P, rdvLink, G, url, a, eur, mark, figure, priceTable, icon, ct
 <section class="page-head">
   <div class="wrap grid">
     <div>
-      <p class="kicker">${mark("orange", "1")} Gare de Melun · ${eur(P.melun)}/jour · le meilleur prix</p>
+      <p class="kicker">${stnMark("melun")} Gare de Melun · ${eur(P.melun)}/jour · le meilleur prix</p>
       <h1>Location de <em>crash pad</em> à la gare de Melun</h1>
       <p class="lead">Melun, c'est notre gare de cœur et ton crash pad le moins cher : <strong>${eur(P.melun)} la journée</strong>, sangle de portage incluse. Tu descends du train, tu récupères ton pad, et tu files grimper à Bleau.</p>
       ${trainLine("melun")}

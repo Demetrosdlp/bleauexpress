@@ -26,12 +26,31 @@ export default ({ mark, placeholder, todo, related, C }) => ({
         <li><strong>At events</strong>: we bring them to events BleauExpress takes part in.</li>
         <li><strong>To order</strong>: ask us and we'll arrange delivery or pick-up.</li>
       </ul>
-      <p><strong>Products and prices:</strong> ${todo("Le Verger d'Ulysse product list, sizes and prices")}</p>
       <p><strong>Le Verger online:</strong> ${todo("Le Verger d'Ulysse website / Instagram / address")}</p>
     </div>
     <div>
       <div class="callout info"><p>To order, message us on <a href="${C.whatsapp}" rel="noopener">WhatsApp</a> or call <a href="tel:${C.telLien}">${C.telInternational}</a>.</p></div>
       ${related([["navette", "Bouldering shuttle"], ["mission", "Our mission"], ["contact", "Contact"]])}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div class="prose">
+      <h2>The products</h2>
+      <table class="data">
+        <thead><tr><th>Product</th><th>Size</th><th>Price</th></tr></thead>
+        <tbody><tr><td colspan="3">${todo("Le Verger d'Ulysse product list, sizes and prices")}</td></tr></tbody>
+      </table>
+      <h2>The orchard season</h2>
+      <p>${todo("2-3 lines: which fruit, which season, how they're grown")}</p>
+    </div>
+    <div class="prose">
+      <h2>Why we partner with them</h2>
+      <p>${todo("2-3 lines by Matteo: why BleauExpress partners with Le Verger d'Ulysse")}</p>
+      <h2>Where to find the products</h2>
+      <p>${todo("places and times: orchard shop, markets, events")}</p>
     </div>
   </div>
 </section>`

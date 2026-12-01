@@ -117,7 +117,10 @@ function makeCtx(lang, pageId) {
   const todo = (what) => { TODOS.push({ page: pageId, lang, what: strip(what) }); return `<mark class="todo">[À COMPLÉTER${what ? " : " + what : ""}]</mark>`; };
   const a = (id, label, cls = "") => `<a href="${url(id)}"${cls ? ` class="${cls}"` : ""}>${label}</a>`;
   const ext = (href, label) => `<a href="${href}" rel="noopener" target="_blank">${label}</a>`;
-  const mark = (color, label) => `<span class="mark m-${color}" aria-hidden="true">${label}</span>`;
+  /* Pastilles : les NUMÉROS sont réservés aux secteurs navette (sector) ; gares = picto train (stnMark) ; un numéro passé à mark() devient une pastille sans numéro */
+  const mark = (color, label) => /^\d+$/.test(String(label)) ? `<span class="mark mark-dot m-${color}" aria-hidden="true"></span>` : `<span class="mark m-${color}" aria-hidden="true">${label}</span>`;
+  const sector = (n) => `<span class="mark m-black" aria-hidden="true">${n}</span>`;
+  const TRAIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 20l-2 2M15 20l2 2M9.5 13h.01M14.5 13h.01"/></svg>';
   const img = (slug, alt, o = {}) => {
     const m = IMGS[slug];
     if (!m) throw new Error(`Image inconnue « ${slug} » (${pageId})`);
@@ -130,15 +133,15 @@ function makeCtx(lang, pageId) {
     `<figure class="photo grain${o.cls ? " " + o.cls : ""}">${img(slug, alt, o)}${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
   const placeholder = (what) => { TODOS.push({ page: pageId, lang, what: "PHOTO À FOURNIR : " + strip(what) }); return `<figure class="photo-todo" role="img" aria-label="${esc(lang === "fr" ? "Emplacement photo : " + strip(what) : "Photo placeholder: " + strip(what))}"><span>📷 ${lang === "fr" ? "Photo à fournir" : "Photo to come"}<br><small>${what}</small></span></figure>`; };
 
-  const STN_MARK = { melun: ["orange", "1"], "bois-le-roi": ["blue", "2"], "fontainebleau-avon": ["red", "3"] };
+  const STN_COLOR = { melun: "orange", "bois-le-roi": "blue", "fontainebleau-avon": "red" };
+  const stnMark = (k) => `<span class="mark mark-stn m-${STN_COLOR[k]}" aria-hidden="true">${TRAIN}</span>`;
   const stationName = (k) => G[k].nom;
 
   const priceTable = (o = {}) => {
     const rows = T.location.ordreGares.map((k) => {
-      const [c, n] = STN_MARK[k];
       const name = o.full === false ? stationName(k) : `<span class="g">${lang === "fr" ? "Gare de " : ""}</span>${stationName(k)}${lang === "en" ? '<span class="g"> station</span>' : ""}`;
       const label = o.links ? `<a href="${url(STATION_PAGE[k])}">${name}</a>` : name;
-      return `<tr${o.highlight === k ? ' class="hl"' : ""}><th scope="row"><span class="lbl">${mark(c, n)}<span>${label}</span></span></th><td class="price">${eur(G[k].prix)}<small>${l.perDay}</small></td></tr>`;
+      return `<tr${o.highlight === k ? ' class="hl"' : ""}><th scope="row"><span class="lbl">${stnMark(k)}<span>${label}</span></span></th><td class="price">${eur(G[k].prix)}<small>${l.perDay}</small></td></tr>`;
     }).join("");
     const nav = o.navette === false ? "" : `<tr><th scope="row"><span class="lbl">${mark("black", "N")}<span>${lang === "fr" ? "Navette" : "Shuttle"}<span class="sub">${lang === "fr" ? `aller-retour · prix par groupe (1 à ${P.grimpeurs})` : `return trip · price per group (1–${P.grimpeurs})`}</span></span></span></th><td class="price">${l.from} ${eur(P.navette)}</td></tr>`;
     const cap = lang === "fr" ? "Crash pad · prix/jour, retrait en gare" : "Crash pad · price per day, station pick-up";
@@ -173,8 +176,7 @@ function makeCtx(lang, pageId) {
   };
 
   const stationCards = (except) => `<div class="cards cards-3">${T.location.ordreGares.filter((k) => k !== except).map((k) => {
-    const [c, n] = STN_MARK[k];
-    return `<a class="card" href="${url(STATION_PAGE[k])}"><span class="card-top">${mark(c, n)}<b class="mono">${eur(G[k].prix)}${l.perDay}</b></span><span class="card-t">${lang === "fr" ? `Location crash pad ${stationName(k)}` : `Crash pad rental ${stationName(k)}`}</span><span class="card-s">${lang === "fr" ? `Retrait ${G[k].nomGare} · train ≈ ${G[k].trainDepuisParisMin} min depuis Paris` : `Pick-up at ${stationName(k)} station · ≈ ${G[k].trainDepuisParisMin} min by train from Paris`}</span></a>`;
+    return `<a class="card" href="${url(STATION_PAGE[k])}"><span class="card-top">${stnMark(k)}<b class="mono">${eur(G[k].prix)}${l.perDay}</b></span><span class="card-t">${lang === "fr" ? `Location crash pad ${stationName(k)}` : `Crash pad rental ${stationName(k)}`}</span><span class="card-s">${lang === "fr" ? `Retrait ${G[k].nomGare} · train ≈ ${G[k].trainDepuisParisMin} min depuis Paris` : `Pick-up at ${stationName(k)} station · ≈ ${G[k].trainDepuisParisMin} min by train from Paris`}</span></a>`;
   }).join("")}</div>`;
 
   const SPOTS = [
@@ -194,9 +196,9 @@ function makeCtx(lang, pageId) {
 </g>
 <g font-family="Courier Prime, monospace" font-size="14" font-weight="700" fill="currentColor">
 <text x="368" y="22">↑ Paris</text>
-<circle cx="350" cy="60" r="9" fill="#e2621b" stroke="currentColor" stroke-width="2"/><text x="366" y="65">1 Melun</text>
-<circle cx="372" cy="135" r="9" fill="#1d5aa6" stroke="currentColor" stroke-width="2"/><text x="388" y="140">2 Bois-le-Roi</text>
-<circle cx="330" cy="220" r="9" fill="#c22f26" stroke="currentColor" stroke-width="2"/><text x="346" y="225">3 Fontainebleau</text><text x="346" y="241">-Avon</text>
+<circle cx="350" cy="60" r="9" fill="#e2621b" stroke="currentColor" stroke-width="2"/><text x="366" y="65">Melun</text>
+<circle cx="372" cy="135" r="9" fill="#1d5aa6" stroke="currentColor" stroke-width="2"/><text x="388" y="140">Bois-le-Roi</text>
+<circle cx="330" cy="220" r="9" fill="#c22f26" stroke="currentColor" stroke-width="2"/><text x="346" y="225">Fontainebleau</text><text x="346" y="241">-Avon</text>
 </g>
 <g font-family="Alegreya, Georgia, serif" font-size="14" font-weight="800" fill="currentColor">
 ${SPOTS.map(([n, x, y]) => `<path d="M${x} ${y} l7-12 7 12z" fill="#d8c6a0" stroke="currentColor" stroke-width="1.6"/><text x="${x - 30}" y="${y + 20}">${n}</text>`).join("\n")}
@@ -211,16 +213,24 @@ ${SPOTS.map(([n, x, y]) => `<path d="M${x} ${y} l7-12 7 12z" fill="#d8c6a0" stro
   const DEST = T.navette.destinations;
   const dest = (id) => { const d = DEST.find((x) => x.id === id); if (!d) throw new Error(`Destination navette inconnue « ${id} » (${pageId})`); return d; };
   const shuttleFrom = (id) => Math.min(...Object.values(dest(id).prix));
+  /* « 35 € par groupe, aller-retour, depuis les 3 gares » si le prix est le même partout,
+     sinon « 25 € depuis Melun et Bois-le-Roi, 30 € depuis Fontainebleau-Avon (par groupe, aller-retour) » */
+  const shuttlePriceText = (id) => {
+    const d = dest(id), by = new Map();
+    for (const k of T.location.ordreGares) { const p = d.prix[k]; if (!by.has(p)) by.set(p, []); by.get(p).push(G[k].nom); }
+    const and = (xs) => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + (lang === "fr" ? " et " : " and ") + xs.at(-1);
+    if (by.size === 1) { const [p] = by.keys(); return lang === "fr" ? `${eur(p)} par groupe, aller-retour, depuis les 3 gares` : `${eur(p)} per group, return trip, from all 3 stations`; }
+    return [...by].sort((a, b) => a[0] - b[0]).map(([p, ns]) => lang === "fr" ? `${eur(p)} depuis ${and(ns)}` : `${eur(p)} from ${and(ns)}`).join(", ") + (lang === "fr" ? " (par groupe, aller-retour)" : " (per group, return trip)");
+  };
   const dec = (n) => { const v = Math.round(n * 100) / 100; const s = Number.isInteger(v) ? String(v) : v.toFixed(2); return lang === "fr" ? s.replace(".", ",") : s; };
   const eurDec = (n) => (lang === "fr" ? `${dec(n)} €` : `€${dec(n)}`);
   const shuttleGrid = () => {
     const short = { melun: "Melun", "bois-le-roi": "Bois-<br>le-Roi", "fontainebleau-avon": "Fontaine-<br>bleau-Avon" };
     const cols = T.location.ordreGares;
-    const SECT = { 1: ["black", "1"], 2: ["black", "2"], 3: ["black", "3"], 4: ["black", "4"] };
     const body = [1, 2, 3, 4].map((n) => {
       const ds = DEST.filter((d) => d.secteur === n);
       if (!ds.length) return "";
-      return `<tbody><tr class="sect"><th colspan="${cols.length + 1}" scope="rowgroup"><span class="lbl">${mark(...SECT[n])}<span>${lang === "fr" ? "Secteur" : "Zone"} ${n}</span></span></th></tr>${ds.map((d) => `<tr><th scope="row">${d.nom}</th>${cols.map((k) => `<td class="price">${eur(d.prix[k])}</td>`).join("")}</tr>`).join("")}</tbody>`;
+      return `<tbody><tr class="sect"><th colspan="${cols.length + 1}" scope="rowgroup"><span class="lbl">${sector(n)}<span>${lang === "fr" ? "Secteur" : "Zone"} ${n}</span></span></th></tr>${ds.map((d) => `<tr><th scope="row">${d.nom}</th>${cols.map((k) => `<td class="price">${eur(d.prix[k])}</td>`).join("")}</tr>`).join("")}</tbody>`;
     }).join("");
     return `<div class="topo-scroll"><table class="topo topo-grid"><caption>${lang === "fr" ? `Navette · prix par groupe (1 à ${P.grimpeurs} grimpeurs), aller-retour, selon la gare de départ` : `Shuttle · price per group (1–${P.grimpeurs} climbers), return trip, by departure station`}</caption>
 <thead><tr><th scope="col">${lang === "fr" ? "Spot" : "Area"}</th>${cols.map((k) => `<th scope="col" class="price">${short[k]}</th>`).join("")}</tr></thead>${body}</table></div>`;
@@ -230,7 +240,7 @@ ${SPOTS.map(([n, x, y]) => `<path d="M${x} ${y} l7-12 7 12z" fill="#d8c6a0" stro
 
   const related = (ids, title) => `<nav class="related" aria-label="${title || (lang === "fr" ? "À voir aussi" : "See also")}"><h2 class="h-small">${title || (lang === "fr" ? "À voir aussi" : "See also")}</h2><ul>${ids.map(([id, label]) => `<li><a href="${url(id)}">${label}</a></li>`).join("")}</ul></nav>`;
 
-  return { lang, l, T, P, G, C, url, a, ext, eur, todo, mark, img, figure, placeholder, priceTable, icon, bookBtn, bookAttrs, waBtn, callBtn, ctas, trainLine, stationCards, map, related, shuttleGrid, shuttleFrom, dest, DEST, dec, eurDec, mapsUrl, rdvLink, PAGE_STATION, ICON_PHONE, ICON_WA, esc };
+  return { lang, l, T, P, G, C, url, a, ext, eur, todo, mark, img, figure, placeholder, priceTable, icon, bookBtn, bookAttrs, waBtn, callBtn, ctas, trainLine, stationCards, map, related, sector, stnMark, shuttlePriceText, shuttleGrid, shuttleFrom, dest, DEST, dec, eurDec, mapsUrl, rdvLink, PAGE_STATION, ICON_PHONE, ICON_WA, esc };
 }
 
 /* ---------- JSON-LD ---------- */

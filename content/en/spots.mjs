@@ -1,26 +1,25 @@
-export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, related, dest, shuttleFrom, bookAttrs }) => {
+export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, related, dest, shuttleFrom, shuttlePriceText, sector, bookAttrs }) => {
   const spots = [
     ["Rocher Canon", "In the north of the forest, a popular area with varied circuits and a pine-wood feel.", "canon-saint-germain"],
     ["Rocher Saint-Germain", "An area close to the town of Fontainebleau, handy for a short session or half a day.", "canon-saint-germain"],
     ["Apremont", "The Apremont gorges near Barbizon: a big jumble of boulders, circuits for every level and views over the forest.", "cuvier-apremont"],
     ["Franchard gorges", "A historic area west of Fontainebleau, with several sectors (Isatis, Cuisinière…) and long circuits on beautifully sculpted sandstone.", "franchard"],
-    ["Rocher des Demoiselles", "A bouldering area in the same shuttle zone as Drei Zinnen. Explore it with Boolder or bleau.info.", "demoiselles-drei-zinnen"],
-    ["Drei Zinnen", "A sector named after an Alpine massif, best explored with Boolder or bleau.info.", "demoiselles-drei-zinnen"],
+    ["Rocher des Demoiselles", todo("2 lignes par Matteo (Rocher des Demoiselles)"), "demoiselles-drei-zinnen"],
+    ["Drei Zinnen", todo("2 lignes par Matteo (Drei Zinnen)"), "demoiselles-drei-zinnen"],
     ["Bois Rond", "North of the Trois Pignons, a shaded sector popular in warm weather.", "bois-rond"],
     ["Canche aux Merciers", "North of the Trois Pignons, a quiet wooded sector, ideal for linking circuits.", "canche-aux-merciers"],
-    ["Rocher de la Reine", "A bouldering area in the forest, best explored with Boolder or bleau.info.", "rocher-de-la-reine"],
+    ["Rocher de la Reine", todo("2 lignes par Matteo (Rocher de la Reine)"), "rocher-de-la-reine"],
     ["91.1", "In the Trois Pignons, a sector known for its wide range of circuits.", "trois-pignons"],
     ["95.2", "In the Trois Pignons, a sector known for its circuits and fine sand at the foot of the boulders.", "trois-pignons"],
     ["Cul de Chien", "In the Trois Pignons, a wide stretch of white sand surrounded by boulders. A unique atmosphere.", "trois-pignons"],
     ["Roche aux Sabots", "In the Trois Pignons, compact boulders and accessible circuits, often recommended for progressing.", "trois-pignons"],
-    ["Beauvais", "A more remote bouldering area, best explored with Boolder or bleau.info.", "beauvais"],
+    ["Beauvais", todo("2 lignes par Matteo (Beauvais)"), "beauvais"],
     ["Dame Jouanne", "Near Larchant, in the south of the forest, an area known for some of the highest boulders in Font.", "dame-jouanne-elephant"],
     ["The Elephant", "Near Larchant, in the south of the forest, this elephant-shaped boulder is one of the most photographed in Font.", "dame-jouanne-elephant"],
-    ["Rocher Gréau", "A more remote area, in the same shuttle zone as Petit Bois. Explore it with Boolder or bleau.info.", "greau-petit-bois"],
-    ["Petit Bois", "In the same shuttle zone as Rocher Gréau. Explore it with Boolder or bleau.info.", "greau-petit-bois"],
+    ["Rocher Gréau", todo("2 lignes par Matteo (Rocher Gréau)"), "greau-petit-bois"],
+    ["Petit Bois", todo("2 lignes par Matteo (Petit Bois)"), "greau-petit-bois"],
     ["Calvaire", "On the heights of Fontainebleau, a bouldering area right next to town.", "calvaire"]
   ];
-  const SC = { 1: "black", 2: "black", 3: "black", 4: "black" };
   return {
     title: "Best Fontainebleau bouldering areas to visit",
     description: "Bas Cuvier, Apremont, Franchard, Rocher Canon, 95.2, L'Éléphant… The best bouldering areas in Fontainebleau, reachable by shuttle from the station.",
@@ -45,7 +44,7 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
       <div class="sec-h">${mark("orange", "1")}<h2>Bas Cuvier, the birthplace of bouldering</h2></div>
       <p>If Font is the world capital of bouldering, Bas Cuvier is its historic heart. This is where, in <strong>1947</strong>, <strong>Fred Bernik and Pierre Mercier</strong> created the <strong>first marked circuit</strong>. The idea of linking numbered, colour-coded boulders spread around the world, and it still shapes all climbing in Fontainebleau today.</p>
       <p>Bas Cuvier is also home to <strong>La Marie-Rose (6A)</strong>, one of the most famous problems in the forest, a test piece generations of climbers have come to try.</p>
-      <p class="spot-meta">Shuttle zone 2 (Cuvier / Apremont) · from ${eur(shuttleFrom("cuvier-apremont"))} per group, return trip · <a ${bookAttrs({ navette: true, dest: "cuvier-apremont" })}>Book →</a></p>
+      <p class="spot-meta">Shuttle zone 2 (Cuvier / Apremont) · ${shuttlePriceText("cuvier-apremont")} · <a ${bookAttrs({ navette: true, dest: "cuvier-apremont" })}>Book →</a></p>
       <p>The area is very busy and the sandstone is worn, sometimes polished. All the more reason to climb carefully: clean shoes, a soft brush, little chalk. ${a("responsable", "Our responsible climbing tips")}.</p>
     </div>
     ${placeholder("Bas Cuvier (recognisable boulder or circuit, no faces)")}
@@ -56,7 +55,7 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
   <div class="wrap">
     <div class="sec-h">${mark("blue", "2")}<h2>Other areas we'll take you to</h2></div>
     <ul class="spot-list">
-      ${spots.map(([n, d, id]) => { const s = id ? dest(id).secteur : null; return `<li class="spot-item"><h3>${s ? mark(SC[s], s) : mark("white", "?")} ${n}</h3><p>${d}</p><p class="spot-meta">${s ? `Shuttle zone ${s} · from ${eur(shuttleFrom(id))} per group, return trip, from all 3 stations` : "Shuttle from all 3 stations · price on request"} · <a ${bookAttrs({ navette: true, dest: id || "autre" })}>Book →</a></p></li>`; }).join("\n      ")}
+      ${spots.map(([n, d, id]) => { const s = id ? dest(id).secteur : null; return `<li class="spot-item"><h3>${s ? sector(s) : mark("white", "?")} ${n}</h3><p>${d}</p><p class="spot-meta">${s ? `Shuttle zone ${s} · ${shuttlePriceText(id)}` : "Shuttle from all 3 stations · price on request"} · <a ${bookAttrs({ navette: true, dest: id || "autre" })}>Book →</a></p></li>`; }).join("\n      ")}
     </ul>
     <p class="cta-alt" style="margin-top:14px">${todo("personal tip for each area (level, atmosphere, season)")}</p>
   </div>

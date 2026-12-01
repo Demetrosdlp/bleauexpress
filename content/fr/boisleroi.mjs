@@ -1,4 +1,4 @@
-export default ({ P, rdvLink, G, url, a, eur, mark, figure, priceTable, icon, ctas, trainLine, stationCards, todo, related }) => ({
+export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable, icon, ctas, trainLine, stationCards, todo, related }) => ({
   title: `Location crash pad Bois-le-Roi : retrait en gare, ${P.bois} €/j`,
   description: `Loue ton crash pad à la gare de Bois-le-Roi pour ${P.bois} €/jour et file grimper à Bleau sans voiture. Sangle incluse, 7j/7 de 8h à 20h. Réserve par téléphone.`,
   h1: "Location de crash pad à la gare de Bois-le-Roi",
@@ -9,7 +9,7 @@ export default ({ P, rdvLink, G, url, a, eur, mark, figure, priceTable, icon, ct
 <section class="page-head">
   <div class="wrap grid">
     <div>
-      <p class="kicker">${mark("blue", "2")} Gare de Bois-le-Roi · ${eur(P.bois)}/jour · au bord de la forêt</p>
+      <p class="kicker">${stnMark("bois-le-roi")} Gare de Bois-le-Roi · ${eur(P.bois)}/jour · au bord de la forêt</p>
       <h1>Location de <em>crash pad</em> à la gare de Bois-le-Roi</h1>
       <p class="lead">Bois-le-Roi, c'est la gare du juste milieu sur la ligne R : un village en lisière de la forêt de Fontainebleau, à ≈ ${P.min_bois} min de Paris. Ton crash pad t'y attend pour <strong>${eur(P.bois)} la journée</strong>, sangle de portage comprise.</p>
       ${trainLine("bois-le-roi")}

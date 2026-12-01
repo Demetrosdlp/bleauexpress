@@ -1,4 +1,4 @@
-export default ({ P, rdvLink, a, eur, mark, figure, priceTable, ctas, trainLine, stationCards, todo, related }) => ({
+export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, trainLine, stationCards, todo, related }) => ({
   title: `Crash pad rental at Fontainebleau-Avon station: €${P.avon}/day`,
   description: `Crash pad rental at Fontainebleau-Avon station for bouldering in Font: €${P.avon}/day, carry strap included, 7 days a week, 8am-8pm. Book by phone.`,
   h1: "Crash pad rental at Fontainebleau-Avon station",
@@ -9,7 +9,7 @@ export default ({ P, rdvLink, a, eur, mark, figure, priceTable, ctas, trainLine,
 <section class="page-head">
   <div class="wrap grid">
     <div>
-      <p class="kicker">${mark("red", "3")} Fontainebleau-Avon station · ${eur(P.avon)}/day</p>
+      <p class="kicker">${stnMark("fontainebleau-avon")} Fontainebleau-Avon station · ${eur(P.avon)}/day</p>
       <h1><em>Crash pad rental</em> at Fontainebleau-Avon station</h1>
       <p class="lead">Fontainebleau-Avon is the stop everyone knows when coming from Paris: the station for the town of Fontainebleau, its château and its forest. We hand over your crash pad there for <strong>${eur(P.avon)} a day</strong>, carry strap included.</p>
       ${trainLine("fontainebleau-avon")}

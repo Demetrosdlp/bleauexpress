@@ -259,3 +259,7 @@ section{padding:42px 0;border-bottom:2px solid var(--line)}
 .bk-edit{background:none;border:0;font:700 .86rem/1 var(--mono);color:var(--ink-soft);text-decoration:underline;cursor:pointer;padding:8px}
 .bk-done .mono{white-space:nowrap}
 @media (max-width:480px){.topo-grid th,.topo-grid td{padding:5px 5px}.topo-grid td.price{font-size:.88rem}.topo-grid tbody th{font-size:.8rem}.topo-grid thead th{font-size:.68rem}}
+
+/* pastilles : sans numéro (sections) et gare (picto train) */
+.mark-dot{min-width:1.15em;width:1.15em;height:1.15em;padding:0;border-radius:50%}
+.mark-stn svg{width:1.05em;height:1.05em}

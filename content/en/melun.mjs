@@ -1,4 +1,4 @@
-export default ({ P, rdvLink, a, eur, mark, figure, priceTable, ctas, trainLine, stationCards, todo, related }) => ({
+export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, trainLine, stationCards, todo, related }) => ({
   title: `Crash pad rental Melun station: €${P.melun}/day`,
   description: `Rent a crash pad for €${P.melun}/day at Melun train station, our lowest price. The easy way to go bouldering in Fontainebleau without a car. Book by phone.`,
   h1: "Crash pad rental at Melun station",
@@ -9,7 +9,7 @@ export default ({ P, rdvLink, a, eur, mark, figure, priceTable, ctas, trainLine,
 <section class="page-head">
   <div class="wrap grid">
     <div>
-      <p class="kicker">${mark("orange", "1")} Melun station · ${eur(P.melun)}/day · best price</p>
+      <p class="kicker">${stnMark("melun")} Melun station · ${eur(P.melun)}/day · best price</p>
       <h1><em>Crash pad rental</em> at Melun station</h1>
       <p class="lead">Melun is our home station and your cheapest crash pad: <strong>${eur(P.melun)} a day</strong>, carry strap included. Step off the train, grab your pad and head off bouldering in Fontainebleau.</p>
       ${trainLine("melun")}

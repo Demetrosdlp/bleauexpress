@@ -27,12 +27,31 @@ export default ({ a, mark, placeholder, todo, ctas, related, C }) => ({
         <li><strong>En événement</strong> : on les propose lors des événements où BleauExpress est présent.</li>
         <li><strong>Sur commande</strong> : demande-nous et on s'organise pour la livraison ou le retrait.</li>
       </ul>
-      <p><strong>Produits et prix :</strong> ${todo("liste des produits du Verger d'Ulysse, formats et prix")}</p>
       <p><strong>Le Verger en ligne :</strong> ${todo("site web / Instagram / adresse du Verger d'Ulysse")}</p>
     </div>
     <div>
       <div class="callout info"><p>Pour commander, écris-nous sur <a href="${C.whatsapp}" rel="noopener">WhatsApp</a> ou appelle le <a href="tel:${C.telLien}">${C.telAffiche}</a>.</p></div>
       ${related([["navette", "Navette escalade"], ["mission", "Notre mission"], ["contact", "Contact"]])}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div class="prose">
+      <h2>Les produits</h2>
+      <table class="data">
+        <thead><tr><th>Produit</th><th>Format</th><th>Prix</th></tr></thead>
+        <tbody><tr><td colspan="3">${todo("liste des produits du Verger d'Ulysse, formats et prix")}</td></tr></tbody>
+      </table>
+      <h2>La saison au verger</h2>
+      <p>${todo("2-3 lignes : quels fruits, quelle saison, comment ils sont cultivés")}</p>
+    </div>
+    <div class="prose">
+      <h2>Pourquoi ce partenariat</h2>
+      <p>${todo("2-3 lignes par Matteo : pourquoi BleauExpress s'associe au Verger d'Ulysse")}</p>
+      <h2>Où trouver les produits</h2>
+      <p>${todo("lieux et moments : vente au verger, marchés, événements")}</p>
     </div>
   </div>
 </section>`

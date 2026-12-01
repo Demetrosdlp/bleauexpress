@@ -8,7 +8,7 @@ export default ({ todo, P, eur }) => ({
 <section><div class="wrap narrow prose">
   <h2>1. Objet</h2><p>${todo("CGV : objet")}</p>
   <h2>2. Services et tarifs</h2>
-  <p>Location de crash pad à la journée, retrait en gare : Melun ${eur(P.melun)}, Bois-le-Roi ${eur(P.bois)}, Fontainebleau-Avon ${eur(P.avon)}. Option brosse + topo : +${eur(P.option)}/jour. Navette : à partir de ${eur(P.navette)}.</p>
+  <p>Location de crash pad à la journée, retrait en gare : Melun ${eur(P.melun)}, Bois-le-Roi ${eur(P.bois)}, Fontainebleau-Avon ${eur(P.avon)}. Option brosse + topo : +${eur(P.option)}/jour. Navette : de ${eur(P.navette)} à ${eur(P.navetteMax)} par groupe, aller-retour, selon la gare de départ et le spot (grille sur la page navette).</p>
   <p>${todo("CGV : détail des tarifs, TVA, suppléments")}</p>
   <h2>3. Réservation</h2><p>${todo("CGV : modalités de réservation et de confirmation")}</p>
   <h2>4. Paiement</h2><p>${todo("CGV : moyens et moment du paiement")}</p>

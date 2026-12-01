@@ -1,4 +1,4 @@
-export default ({ P, rdvLink, G, url, a, eur, mark, figure, priceTable, icon, ctas, trainLine, stationCards, todo, related }) => ({
+export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable, icon, ctas, trainLine, stationCards, todo, related }) => ({
   title: `Crash pad à la gare de Fontainebleau-Avon : ${P.avon} €/jour`,
   description: `Location de crash pad à la gare de Fontainebleau-Avon pour grimper à Bleau : ${P.avon} €/jour, sangle incluse, 7j/7 de 8h à 20h. Réserve ton pad par téléphone.`,
   h1: "Location de crash pad à la gare de Fontainebleau-Avon",
@@ -9,7 +9,7 @@ export default ({ P, rdvLink, G, url, a, eur, mark, figure, priceTable, icon, ct
 <section class="page-head">
   <div class="wrap grid">
     <div>
-      <p class="kicker">${mark("red", "3")} Gare de Fontainebleau-Avon · ${eur(P.avon)}/jour</p>
+      <p class="kicker">${stnMark("fontainebleau-avon")} Gare de Fontainebleau-Avon · ${eur(P.avon)}/jour</p>
       <h1>Location de <em>crash pad</em> à la gare de Fontainebleau-Avon</h1>
       <p class="lead">La gare de Fontainebleau-Avon, c'est l'arrêt que tout le monde connaît quand on vient de Paris : celui de la ville de Fontainebleau, de son château et de sa forêt. On t'y remet ton crash pad pour <strong>${eur(P.avon)} la journée</strong>, sangle de portage incluse.</p>
       ${trainLine("fontainebleau-avon")}
