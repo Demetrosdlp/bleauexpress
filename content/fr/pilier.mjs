@@ -22,7 +22,7 @@ export default ({ P, G, url, a, eur, mark, figure, priceTable, icon, ctas, train
   <div class="wrap two">
     <div class="prose">
       <div class="sec-h">${mark("blue", "2")}<h2>Les tarifs, gare par gare</h2></div>
-      <p>La location de crash pad BleauExpress se fait <strong>à la journée</strong>. Le prix change selon la gare de retrait, pour une raison simple : on vient jusqu'à toi, et plus la gare est loin de notre base, plus le déplacement coûte.</p>
+      <p>La location de crash pad BleauExpress se fait <strong>à la journée</strong>, ou sur plusieurs jours d'affilée. Le prix change selon la gare de retrait, pour une raison simple : on vient jusqu'à toi, et plus la gare est loin de notre base, plus le déplacement coûte.</p>
       <ul>
         <li><strong>Gare de Melun : ${eur(P.melun)}/jour.</strong> Le tarif le plus bas, au plus près de chez nous. ${a("melun", "Tout sur la location de crash pad à Melun")}.</li>
         <li><strong>Gare de Bois-le-Roi : ${eur(P.bois)}/jour.</strong> Le village au bord de la forêt, à mi-chemin sur la ligne R. ${a("boisleroi", "Louer un crash pad à Bois-le-Roi")}.</li>
@@ -30,7 +30,8 @@ export default ({ P, G, url, a, eur, mark, figure, priceTable, icon, ctas, train
       </ul>
       <p><strong>Toujours inclus :</strong> la sangle de portage, pour porter ton pad sur le dos jusqu'aux blocs sans jamais le traîner.<br>
       <strong>En option, +${eur(P.option)}/jour :</strong> une brosse et un topo. La brosse sert à nettoyer les prises en douceur, et le topo te guide vers ton circuit.</p>
-      <p><strong>Dimensions, modèle et caution :</strong> ${todo("modèle et dimensions des crash pads, montant et forme de la caution")}</p>
+      <p><strong>Plusieurs jours ?</strong> Un seul retrait et un seul retour : le premier jour au prix de la gare, puis +${eur(P.supp_melun)} par jour supplémentaire à Melun, +${eur(P.supp_bois)} à Bois-le-Roi et +${eur(P.supp_avon)} à Fontainebleau-Avon. Un week-end revient à ${eur(P.we_melun)}, ${eur(P.we_bois)} ou ${eur(P.we_avon)}.</p>
+      <p><strong>Caution :</strong> pas de caution en argent, juste une pièce d'identité à présenter au retrait.</p>
     </div>
     <div>
       ${figure("crash-pad-pied-de-bloc-bleau", "Crash pad de location déplié au pied d'un bloc de grès, forêt de Fontainebleau", "Sangle de portage incluse", { cls: "tall", sizes: "(min-width: 900px) 440px, 100vw" })}
@@ -44,7 +45,7 @@ export default ({ P, G, url, a, eur, mark, figure, priceTable, icon, ctas, train
     <div class="steps">
       <div class="step">${icon("pad")}<div><h3>1. Tu réserves</h3><p>Par WhatsApp ou par téléphone, au ${"06 83 57 74 33"}. Indique la date, la gare et le nombre de pads. Le formulaire du site calcule le prix et prépare ton message.</p></div></div>
       <div class="step">${icon("train")}<div><h3>2. Retrait en gare</h3><p>On se retrouve à la gare choisie, à l'heure qui t'arrange, tôt le matin ou plus tard. On s'organise ensemble pour l'horaire.</p></div></div>
-      <div class="step">${icon("clock")}<div><h3>3. Retour le soir</h3><p>Après ta session, tu rends le pad au même endroit avant de reprendre ton train. ${todo("conditions d'annulation et de retard au retour")}</p></div></div>
+      <div class="step">${icon("clock")}<div><h3>3. Retour du pad</h3><p>Le retour du pad se cale avec toi par message, je suis arrangeant. Annulation gratuite et sans conditions : il suffit de me prévenir par message. En cas de pluie, on décale ou on annule sans frais.</p></div></div>
     </div>
   </div>
 </section>

@@ -4,16 +4,16 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
     ["Rocher Saint-Germain", "Un massif proche de la ville de Fontainebleau, pratique pour une session courte ou une demi-journée.", "canon-saint-germain"],
     ["Apremont", "Les gorges d'Apremont, près de Barbizon : un grand chaos de blocs, des circuits pour tous les niveaux et des points de vue sur la forêt.", "cuvier-apremont"],
     ["Gorges de Franchard", "Un site historique à l'ouest de Fontainebleau, avec plusieurs secteurs (Isatis, Cuisinière…) et de longs circuits sur un grès souvent très travaillé.", "franchard"],
-    ["Rocher des Demoiselles", todo("2 lignes par Matteo (Rocher des Demoiselles)"), "demoiselles-drei-zinnen"],
-    ["Drei Zinnen", todo("2 lignes par Matteo (Drei Zinnen)"), "demoiselles-drei-zinnen"],
+    ["Rocher des Demoiselles", "", "demoiselles-drei-zinnen"],
+    ["Drei Zinnen", "", "demoiselles-drei-zinnen"],
     ["Bois Rond", "Au nord des Trois Pignons, un secteur ombragé et apprécié par temps chaud.", "bois-rond"],
     ["Canche aux Merciers", "Au nord des Trois Pignons, un secteur calme et boisé, idéal pour enchaîner les circuits.", "canche-aux-merciers"],
-    ["Rocher de la Reine", todo("2 lignes par Matteo (Rocher de la Reine)"), "rocher-de-la-reine"],
+    ["Rocher de la Reine", "", "rocher-de-la-reine"],
     ["91.1", "Aux Trois Pignons, un secteur connu pour la variété de ses circuits.", "trois-pignons"],
     ["95.2", "Aux Trois Pignons, un secteur réputé pour ses circuits et son sable fin au pied des blocs.", "trois-pignons"],
     ["Cul de Chien", "Aux Trois Pignons, une grande étendue de sable blanc entourée de blocs. Une ambiance unique à Bleau.", "trois-pignons"],
     ["Roche aux Sabots", "Aux Trois Pignons, des blocs compacts et des circuits accessibles, souvent conseillés pour progresser.", "trois-pignons"],
-    ["Beauvais", todo("2 lignes par Matteo (Beauvais)"), "beauvais"],
+    ["Beauvais", "", "beauvais"],
     ["Dame Jouanne", "Près de Larchant, au sud de la forêt, un massif connu pour ses blocs parmi les plus hauts de Bleau.", "dame-jouanne-elephant"],
     ["L'Éléphant", "Près de Larchant, au sud de la forêt, ce bloc à la forme d'éléphant est l'un des plus photographiés de Bleau.", "dame-jouanne-elephant"],
     ["Rocher Gréau", todo("2 lignes par Matteo (Rocher Gréau)"), "greau-petit-bois"],
@@ -55,7 +55,7 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
   <div class="wrap">
     <div class="sec-h">${mark("blue", "2")}<h2>Les autres spots où on t'emmène</h2></div>
     <ul class="spot-list">
-      ${spots.map(([n, d, id]) => { const s = id ? dest(id).secteur : null; return `<li class="spot-item"><h3>${s ? sector(s) : mark("white", "?")} ${n}</h3><p>${d}</p><p class="spot-meta">${s ? `Navette secteur ${s} · ${shuttlePriceText(id)}` : "Navette depuis les 3 gares · prix sur demande"} · <a ${bookAttrs({ navette: true, dest: id || "autre" })}>Réserver →</a></p></li>`; }).join("\n      ")}
+      ${spots.map(([n, d, id]) => { const s = id ? dest(id).secteur : null; return `<li class="spot-item"><h3>${s ? sector(s) : mark("white", "?")} ${n}</h3>${d ? `<p>${d}</p>` : ""}<p class="spot-meta">${s ? `Navette secteur ${s} · ${shuttlePriceText(id)}` : "Navette depuis les 3 gares · prix sur demande"} · <a ${bookAttrs({ navette: true, dest: id || "autre" })}>Réserver →</a></p></li>`; }).join("\n      ")}
     </ul>
     <p class="cta-alt" style="margin-top:14px">Descriptions à compléter par tes conseils perso (niveaux, ambiance, meilleure saison) : ${todo("conseil perso par spot (niveau conseillé, ambiance, saison)")}</p>
   </div>

@@ -40,6 +40,10 @@ const P = {
   navetteMax: Math.max(...T.navette.destinations.flatMap((d) => Object.values(d.prix))),
   hors: T.navette.supplementHorsHoraires, tard: T.navette.supplementRetourApres1930,
   pads: T.stock.crashPads, grimpeurs: T.navette.grimpeursMax,
+  /* plusieurs jours : jour supplémentaire et prix d'un week-end (2 jours) par gare */
+  supp_melun: G["melun"].jourSupplementaire, supp_bois: G["bois-le-roi"].jourSupplementaire, supp_avon: G["fontainebleau-avon"].jourSupplementaire,
+  we_melun: G["melun"].prix + G["melun"].jourSupplementaire, we_bois: G["bois-le-roi"].prix + G["bois-le-roi"].jourSupplementaire, we_avon: G["fontainebleau-avon"].prix + G["fontainebleau-avon"].jourSupplementaire,
+  joursMax: T.location.plusieursJours.joursMax,
   min_melun: G["melun"].trainDepuisParisMin, min_bois: G["bois-le-roi"].trainDepuisParisMin, min_avon: G["fontainebleau-avon"].trainDepuisParisMin
 };
 
@@ -143,9 +147,11 @@ function makeCtx(lang, pageId) {
       const label = o.links ? `<a href="${url(STATION_PAGE[k])}">${name}</a>` : name;
       return `<tr${o.highlight === k ? ' class="hl"' : ""}><th scope="row"><span class="lbl">${stnMark(k)}<span>${label}</span></span></th><td class="price">${eur(G[k].prix)}<small>${l.perDay}</small></td></tr>`;
     }).join("");
+    const hk = o.highlight && G[o.highlight] ? o.highlight : null;
+    const extra = `<tr class="extra"><th scope="row"><span class="lbl">${mark("white", "+")}<span>${lang === "fr" ? "Jour supplémentaire" : "Extra day"}<span class="sub">${hk ? (lang === "fr" ? `même pad, un seul retrait et retour · week-end ${eur(G[hk].prix + G[hk].jourSupplementaire)}` : `same pad, one pick-up and return · weekend ${eur(G[hk].prix + G[hk].jourSupplementaire)}`) : T.location.ordreGares.map((k) => `${stationName(k)} +${eur(G[k].jourSupplementaire)}`).join(" · ")}</span></span></span></th><td class="price">${hk ? "+" + eur(G[hk].jourSupplementaire) : (lang === "fr" ? "dès +" : "from +") + eur(Math.min(...Object.values(G).map((g) => g.jourSupplementaire)))}</td></tr>`;
     const nav = o.navette === false ? "" : `<tr><th scope="row"><span class="lbl">${mark("black", "N")}<span>${lang === "fr" ? "Navette" : "Shuttle"}<span class="sub">${lang === "fr" ? `aller-retour · prix par groupe (1 à ${P.grimpeurs})` : `return trip · price per group (1–${P.grimpeurs})`}</span></span></span></th><td class="price">${l.from} ${eur(P.navette)}</td></tr>`;
     const cap = lang === "fr" ? "Crash pad · prix/jour, retrait en gare" : "Crash pad · price per day, station pick-up";
-    return `<table class="topo"><caption>${cap}</caption><tbody>${rows}${nav}</tbody></table>
+    return `<table class="topo"><caption>${cap}</caption><tbody>${rows}${extra}${nav}</tbody></table>
 <p class="topo-note">${lang === "fr" ? `Sangle de portage incluse · option brosse + topo +${eur(P.option)}/jour · petit stock (${P.pads} pads) : réserve à l'avance` : `Carry strap included · brush + guidebook option +${eur(P.option)}/day · small stock (${P.pads} pads): book ahead`}</p>`;
   };
 
@@ -278,7 +284,10 @@ function rentalService(lang, only) {
     offers: keys.map((k) => ({
       "@type": "Offer", name: lang === "fr" ? `Crash pad à la journée, retrait ${G[k].nomGare}` : `Daily crash pad, pick-up at ${G[k].nom} station`,
       price: G[k].prix, priceCurrency: "EUR", availability: "https://schema.org/LimitedAvailability",
-      priceSpecification: { "@type": "UnitPriceSpecification", price: G[k].prix, priceCurrency: "EUR", unitCode: "DAY", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "DAY" } },
+      priceSpecification: [
+        { "@type": "UnitPriceSpecification", name: lang === "fr" ? "Premier jour" : "First day", price: G[k].prix, priceCurrency: "EUR", unitCode: "DAY", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "DAY" } },
+        { "@type": "UnitPriceSpecification", name: lang === "fr" ? "Jour supplémentaire" : "Extra day", price: G[k].jourSupplementaire, priceCurrency: "EUR", unitCode: "DAY", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "DAY" } }
+      ],
       url: SITE + ROUTES[STATION_PAGE[k]][lang],
       availableAtOrFrom: { "@type": "Place", name: lang === "fr" ? `Point de rendez-vous BleauExpress, ${G[k].nomGare}` : `BleauExpress meeting point, ${G[k].nom} station`, geo: { "@type": "GeoCoordinates", latitude: G[k].rdv.lat, longitude: G[k].rdv.lng }, hasMap: `https://www.google.com/maps/search/?api=1&query=${G[k].rdv.lat},${G[k].rdv.lng}` }
     })).concat([{ "@type": "Offer", name: lang === "fr" ? "Option brosse + topo" : "Brush + guidebook option", price: P.option, priceCurrency: "EUR", priceSpecification: { "@type": "UnitPriceSpecification", price: P.option, priceCurrency: "EUR", unitCode: "DAY" } }])
@@ -323,7 +332,8 @@ function layout(lang, id, page) {
   const noindex = TEST ? '\n<meta name="robots" content="noindex, nofollow">' : page.noindex ? '\n<meta name="robots" content="noindex, follow">' : "";
   const bookingCfg = JSON.stringify({
     lang, wa: C.whatsapp, tel: C.telAffiche, telLien: C.telLien,
-    stations: T.location.ordreGares.map((k) => ({ id: k, name: G[k].nom, price: G[k].prix })),
+    stations: T.location.ordreGares.map((k) => ({ id: k, name: G[k].nom, price: G[k].prix, extra: G[k].jourSupplementaire })),
+    maxDays: P.joursMax,
     option: P.option, maxPads: P.pads, shuttleFrom: P.navette, maxClimbers: P.grimpeurs,
     slots: T.navette.creneaux,
     dest: T.navette.destinations.map((d) => ({ id: d.id, name: d.nom, prix: d.prix }))
@@ -433,11 +443,13 @@ function bookingDialog(lang, inline = false) {
   const form = `<form class="bk" data-booking-form novalidate>
  <div class="bk-fields" data-fields>
   <div class="bk-grid">
-    <label>Date<input type="date" name="date" required></label>
+    <label>${fr ? "Date (1er jour)" : "Date (first day)"}<input type="date" name="date" required></label>
+    <label>${fr ? "Nombre de jours" : "Number of days"}<select name="days">${Array.from({ length: P.joursMax }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("")}</select></label>
     <label>${fr ? "Gare de retrait" : "Pick-up station"}<select name="station" required>${stations}</select></label>
     <label>Crash pads<select name="pads">${pads}</select></label>
     <label>${fr ? "Prénom" : "First name"}<input type="text" name="name" autocomplete="given-name" required maxlength="40"></label>
   </div>
+  <p class="bk-hint">${fr ? `Plusieurs jours : un seul retrait et un seul retour, jour supplémentaire ${T.location.ordreGares.map((k) => `+${G[k].jourSupplementaire} € à ${G[k].nom}`).join(", ")}.` : `Several days: one pick-up and one return, extra day ${T.location.ordreGares.map((k) => `+€${G[k].jourSupplementaire} at ${G[k].nom}`).join(", ")}.`}</p>
   <label class="bk-check"><input type="checkbox" name="option"> ${fr ? `Option brosse + topo (+${P.option} €/jour)` : `Brush + guidebook option (+€${P.option}/day)`}</label>
   <label class="bk-check"><input type="checkbox" name="shuttle" data-shuttle-toggle> ${fr ? `Je veux aussi la navette (dès ${P.navette} € par groupe, aller-retour)` : `I also want the shuttle (from €${P.navette} per group, return trip)`}</label>
   <fieldset class="bk-shuttle" data-shuttle-fields disabled hidden>

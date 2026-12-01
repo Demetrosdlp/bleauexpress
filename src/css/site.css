@@ -263,3 +263,5 @@ section{padding:42px 0;border-bottom:2px solid var(--line)}
 /* pastilles : sans numéro (sections) et gare (picto train) */
 .mark-dot{min-width:1.15em;width:1.15em;height:1.15em;padding:0;border-radius:50%}
 .mark-stn svg{width:1.05em;height:1.05em}
+.bk-hint{font:400 .8rem/1.4 var(--mono);color:var(--ink-soft)}
+.topo tr.extra th,.topo tr.extra td{background:transparent}

@@ -27,7 +27,7 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
       <p>The price here is ${eur(P.avon)} a day, the highest of our three stations. It isn't a "tourist price": Fontainebleau-Avon is simply the furthest from our base near Melun, and the price covers our trip to bring you the pad. On a tight budget? Get off earlier on the same line at ${a("melun", "Melun (crash pad " + eur(P.melun) + ")")} or ${a("boisleroi", "Bois-le-Roi (" + eur(P.bois) + ")")}.</p>
       <h2>From Paris Gare de Lyon</h2>
       <p>Take Transilien line R from Paris Gare de Lyon and get off at Fontainebleau-Avon. Direct trains take ≈ ${P.min_avon} minutes, stopping at Melun and Bois-le-Roi on the way. Timetables and disruptions on <a href="https://www.transilien.com/" rel="noopener" target="_blank">transilien.com</a>.</p>
-      <p><strong>Pick-up point at the station:</strong> ${rdvLink("fontainebleau-avon")}<br>${todo("exact pick-up spot at Fontainebleau-Avon station")}</p>
+      <p><strong>Pick-up point at the station:</strong> Meeting point confirmed by message when you book. ${rdvLink("fontainebleau-avon")}</p>
     </div>
     <div>
       ${figure("location-crash-pad-fontainebleau-avon", "Sandstone boulders and ferns in the Fontainebleau forest, ready for a crash pad rented at Fontainebleau-Avon", "", { cls: "tall", sizes: "(min-width: 900px) 440px, 100vw" })}
@@ -40,10 +40,9 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
     <div class="prose">
       <div class="sec-h">${mark("blue", "4")}<h2>Which areas from Fontainebleau-Avon?</h2></div>
       <p>The BleauExpress shuttle runs from Fontainebleau-Avon station to <strong>every area in the forest</strong>: Calvaire and Rocher Saint-Germain, the Franchard and Apremont gorges, Bas Cuvier, the birthplace of bouldering, and the Trois Pignons further south-west. You can also visit the Elephant, the famous animal-shaped boulder. Up to ${P.grimpeurs} climbers per ride, pads included.</p>
-      <p><strong>On foot from the station:</strong> ${todo("areas within walking distance of Fontainebleau-Avon station (list + walking time)")}</p>
 
       <h2>Perfect for a first trip to Font</h2>
-      <p>Coming for a few days? Repeat the same routine each morning: train to Fontainebleau-Avon, pick up your pad, shuttle to a new area, back in the evening. You change sectors every day without worrying about a car or parking. For multi-day trips, tell us when you book and we'll sort it out. ${todo("conditions for multi-day rentals (price, keeping the pad overnight)")}</p>
+      <p>Coming for a few days? Rent your pad for the whole stay: <strong>one pick-up and one return</strong>, ${eur(P.avon)} for the first day then <strong>+${eur(P.supp_avon)} per extra day</strong> (a weekend: ${eur(P.we_avon)}). Each morning, the shuttle can take you to a new area, no car or parking needed. The brush + guidebook option stays at ${eur(P.option)} per day.</p>
       <p>Beginner? Font is the perfect place to learn: circuits are colour-coded by difficulty and many boulders are low. With a crash pad, a brush and a guidebook (option +${eur(P.option)}/day), you have everything you need for a great first day.</p>
 
       <h2>When to come</h2>

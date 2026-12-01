@@ -27,7 +27,7 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
       <p>It's a favourite with day-trippers who want to keep travel time down. Get off the train, collect your pad, and start your session.</p>
       <h2>Getting to Bois-le-Roi by train</h2>
       <p>Bois-le-Roi is on Transilien line R from Paris Gare de Lyon, no change needed. Allow ≈ ${P.min_bois} minutes depending on the train. Not every train stops at every station, so double-check that "Bois-le-Roi" is listed when you buy your ticket or in the SNCF Connect app, and see same-day timetables on <a href="https://www.transilien.com/" rel="noopener" target="_blank">transilien.com</a>.</p>
-      <p><strong>Where we meet:</strong> ${rdvLink("bois-le-roi")}<br>${todo("exact pick-up spot at Bois-le-Roi station")}</p>
+      <p><strong>Where we meet:</strong> Rear exit, car park side. ${rdvLink("bois-le-roi")}</p>
     </div>
     <div>
       ${figure("location-crash-pad-bois-le-roi", "BleauExpress crash pad at the foot of a large sandstone boulder in the Fontainebleau forest, near Bois-le-Roi", "", { cls: "tall", sizes: "(min-width: 900px) 440px, 100vw" })}
@@ -40,7 +40,6 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
     <div class="prose">
       <div class="sec-h">${mark("red", "3")}<h2>Bouldering from Bois-le-Roi</h2></div>
       <p>From Bois-le-Roi station, the BleauExpress shuttle serves <strong>every bouldering area</strong>. Aim for northern classics like Rocher Canon, head to Apremont and Bas Cuvier, or go all the way to the Trois Pignons for 95.2, Canche aux Merciers or Bois Rond. Each ride is private, for up to ${P.grimpeurs} climbers, with pads in the boot.</p>
-      <p><strong>On foot from the station:</strong> ${todo("areas within walking distance of Bois-le-Roi station (list + walking time)")}</p>
 
       <h2>Planning a group trip</h2>
       <p>Bois-le-Roi works well for groups. Say there are three of you: take two crash pads (${eur(2 * P.bois)} for the day) and the shuttle to the boulders. Two pads side by side cover the landing on most problems, and you take turns spotting. For taller boulders, a third pad is reassuring.</p>

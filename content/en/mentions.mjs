@@ -1,22 +1,34 @@
-export default ({ C, todo }) => ({
-  title: "Legal notice | BleauExpress",
-  description: "Legal notice of the BleauExpress website: publisher, hosting, intellectual property and personal data.",
-  h1: "Legal notice",
-  crumb: "Legal notice",
-  body: `
-<section class="page-head"><div class="wrap narrow"><h1>Legal notice</h1><p class="lead">The French version of this page is the legally binding one.</p></div></section>
+export default ({ C, a }) => {
+  const siret = C.siret.replace(/(\d{3})(\d{3})(\d{3})(\d{5})/, "$1 $2 $3 $4");
+  return {
+    title: "Legal notice | BleauExpress",
+    description: "Legal notice of the BleauExpress website: publisher, hosting, intellectual property and personal data.",
+    h1: "Legal notice",
+    crumb: "Legal notice",
+    body: `
+<section class="page-head"><div class="wrap narrow"><h1>Legal notice</h1><p class="lead">This is a translation. The <a href="/mentions-legales/" hreflang="fr">French version</a> is the legally binding one.</p></div></section>
 <section><div class="wrap narrow prose">
   <h2>Publisher</h2>
-  <p>BleauExpress, ${C.adresse.rue}, ${C.adresse.cp} ${C.adresse.ville}, France.<br>SIRET: ${C.siret}.<br>Phone: ${C.telInternational} · Email: ${C.email}</p>
-  <p>${todo("legal form, publication manager, VAT number (translate from the French page)")}</p>
+  <p>Matteo Delaportas, sole trader (entrepreneur individuel), trading as <strong>BleauExpress</strong>.<br>
+  SIRET: ${siret}<br>
+  Address: ${C.adresse.rue}, ${C.adresse.cp} ${C.adresse.ville}, France<br>
+  Phone: <a href="tel:${C.telLien}">${C.telInternational}</a><br>
+  Email: <a href="mailto:${C.email}">${C.email}</a></p>
+  <p>Publication director: Matteo Delaportas.<br>
+  VAT not applicable, article 293 B of the French General Tax Code (CGI).</p>
+
   <h2>Hosting</h2>
-  <p>GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
+  <p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (<a href="https://pages.github.com/" rel="noopener" target="_blank">pages.github.com</a>).</p>
+
   <h2>Intellectual property</h2>
-  <p>${todo("intellectual property text")}</p>
+  <p>Texts and photos on this website are © BleauExpress, except photos from Pixabay, used under the Pixabay licence. The Alegreya, Source Sans 3 and Courier Prime fonts are distributed under a free licence (SIL Open Font License).</p>
+
   <h2>Personal data</h2>
-  <p>This website sets no cookies and uses no analytics. The booking form stores nothing: it prepares a WhatsApp message that you send yourself.</p>
-  <p>${todo("GDPR text: data collected during bookings, retention, rights")}</p>
-  <h2>Credits</h2>
-  <p>Photos: BleauExpress, and Pixabay (Pixabay licence) for some forest views. Fonts: Alegreya, Source Sans 3 and Courier Prime (SIL Open Font License).</p>
+  <p>This website does not collect any data through a stored form: the booking form simply prepares a WhatsApp message that you send yourself. Bookings are made via WhatsApp or by phone.</p>
+  <p>Your first name and phone number are only used to manage your booking. They are never sold or passed on.</p>
+  <p>You can ask to access or delete your data by email: <a href="mailto:${C.email}">${C.email}</a>.</p>
+  <p>This website sets no cookies and uses no audience measurement tool.</p>
+  <p>See also our ${a("cgv", "terms and conditions")}.</p>
 </div></section>`
-});
+  };
+};

@@ -1,22 +1,34 @@
-export default ({ C, todo }) => ({
-  title: "Mentions légales | BleauExpress",
-  description: "Mentions légales du site BleauExpress : éditeur, hébergement, propriété intellectuelle et données personnelles.",
-  h1: "Mentions légales",
-  crumb: "Mentions légales",
-  body: `
+export default ({ C, a }) => {
+  const siret = C.siret.replace(/(\d{3})(\d{3})(\d{3})(\d{5})/, "$1 $2 $3 $4");
+  return {
+    title: "Mentions légales | BleauExpress",
+    description: "Mentions légales du site BleauExpress : éditeur, hébergement, propriété intellectuelle et données personnelles.",
+    h1: "Mentions légales",
+    crumb: "Mentions légales",
+    body: `
 <section class="page-head"><div class="wrap narrow"><h1>Mentions légales</h1></div></section>
 <section><div class="wrap narrow prose">
   <h2>Éditeur du site</h2>
-  <p>BleauExpress, ${C.adresse.rue}, ${C.adresse.cp} ${C.adresse.ville}.<br>SIRET : ${C.siret}.<br>Téléphone : ${C.telAffiche} · Email : ${C.email}</p>
-  <p>Forme juridique, nom du responsable, TVA : ${todo("forme juridique (EI, micro-entreprise…), nom du responsable de la publication, n° TVA ou mention « TVA non applicable, art. 293 B du CGI »")}</p>
-  <h2>Hébergement</h2>
-  <p>GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+  <p>Matteo Delaportas, entrepreneur individuel, nom commercial <strong>BleauExpress</strong>.<br>
+  SIRET : ${siret}<br>
+  Adresse : ${C.adresse.rue}, ${C.adresse.cp} ${C.adresse.ville}<br>
+  Téléphone : <a href="tel:${C.telLien}">${C.telAffiche}</a><br>
+  Email : <a href="mailto:${C.email}">${C.email}</a></p>
+  <p>Directeur de la publication : Matteo Delaportas.<br>
+  TVA non applicable, art. 293 B du CGI.</p>
+
+  <h2>Hébergeur</h2>
+  <p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (<a href="https://pages.github.com/" rel="noopener" target="_blank">pages.github.com</a>).</p>
+
   <h2>Propriété intellectuelle</h2>
-  <p>${todo("texte propriété intellectuelle (photos, logo, textes)")}</p>
+  <p>Les textes et les photos du site sont © BleauExpress, sauf les photos issues de Pixabay, utilisées sous licence Pixabay. Les polices Alegreya, Source Sans 3 et Courier Prime sont distribuées sous licence libre (SIL Open Font License).</p>
+
   <h2>Données personnelles</h2>
-  <p>Le site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Le formulaire de réservation ne stocke rien : il prépare un message WhatsApp que tu envoies toi-même.</p>
-  <p>${todo("texte RGPD : données collectées lors des réservations (WhatsApp, téléphone), durée de conservation, droits d'accès et de suppression")}</p>
-  <h2>Crédits</h2>
-  <p>Photos : BleauExpress, et Pixabay (licence Pixabay) pour certaines vues de la forêt. Polices : Alegreya, Source Sans 3 et Courier Prime (SIL Open Font License).</p>
+  <p>Le site ne collecte aucune donnée via un formulaire stocké : le formulaire de réservation prépare simplement un message WhatsApp que tu envoies toi-même. La réservation passe par WhatsApp ou par téléphone.</p>
+  <p>Ton prénom et ton numéro ne servent qu'à gérer ta réservation. Ils ne sont jamais revendus ni cédés.</p>
+  <p>Tu peux demander l'accès à tes données ou leur suppression par email : <a href="mailto:${C.email}">${C.email}</a>.</p>
+  <p>Le site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience.</p>
+  <p>Voir aussi les ${a("cgv", "conditions générales de vente")}.</p>
 </div></section>`
-});
+  };
+};

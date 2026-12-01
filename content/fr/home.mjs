@@ -26,7 +26,7 @@ export default ({ P, G, C, url, a, eur, mark, img, figure, priceTable, icon, cta
     <div class="steps">
       <div class="step">${icon("pad")}<div><h3>Tu réserves</h3><p>Un message WhatsApp ou un appel : tu choisis ta gare, ta date et le nombre de crash pads. Le stock est petit (${P.pads} pads), alors pense à réserver à l'avance.</p></div></div>
       <div class="step">${icon("train")}<div><h3>Tu descends du train</h3><p>On te remet le crash pad directement en gare, sangle de portage incluse. Les horaires sont flexibles, le matin comme le soir.</p></div></div>
-      <div class="step">${icon("boulder")}<div><h3>Tu grimpes</h3><p>À pied ou avec la navette jusqu'au pied des blocs. Le soir, tu rends le pad à la gare et tu reprends ton train pour Paris.</p></div></div>
+      <div class="step">${icon("boulder")}<div><h3>Tu grimpes</h3><p>La navette t'emmène jusqu'au pied des blocs. Le retour du pad se cale avec toi par message, je suis arrangeant.</p></div></div>
     </div>
   </div>
 </section>

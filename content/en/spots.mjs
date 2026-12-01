@@ -4,16 +4,16 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
     ["Rocher Saint-Germain", "An area close to the town of Fontainebleau, handy for a short session or half a day.", "canon-saint-germain"],
     ["Apremont", "The Apremont gorges near Barbizon: a big jumble of boulders, circuits for every level and views over the forest.", "cuvier-apremont"],
     ["Franchard gorges", "A historic area west of Fontainebleau, with several sectors (Isatis, Cuisinière…) and long circuits on beautifully sculpted sandstone.", "franchard"],
-    ["Rocher des Demoiselles", todo("2 lignes par Matteo (Rocher des Demoiselles)"), "demoiselles-drei-zinnen"],
-    ["Drei Zinnen", todo("2 lignes par Matteo (Drei Zinnen)"), "demoiselles-drei-zinnen"],
+    ["Rocher des Demoiselles", "", "demoiselles-drei-zinnen"],
+    ["Drei Zinnen", "", "demoiselles-drei-zinnen"],
     ["Bois Rond", "North of the Trois Pignons, a shaded sector popular in warm weather.", "bois-rond"],
     ["Canche aux Merciers", "North of the Trois Pignons, a quiet wooded sector, ideal for linking circuits.", "canche-aux-merciers"],
-    ["Rocher de la Reine", todo("2 lignes par Matteo (Rocher de la Reine)"), "rocher-de-la-reine"],
+    ["Rocher de la Reine", "", "rocher-de-la-reine"],
     ["91.1", "In the Trois Pignons, a sector known for its wide range of circuits.", "trois-pignons"],
     ["95.2", "In the Trois Pignons, a sector known for its circuits and fine sand at the foot of the boulders.", "trois-pignons"],
     ["Cul de Chien", "In the Trois Pignons, a wide stretch of white sand surrounded by boulders. A unique atmosphere.", "trois-pignons"],
     ["Roche aux Sabots", "In the Trois Pignons, compact boulders and accessible circuits, often recommended for progressing.", "trois-pignons"],
-    ["Beauvais", todo("2 lignes par Matteo (Beauvais)"), "beauvais"],
+    ["Beauvais", "", "beauvais"],
     ["Dame Jouanne", "Near Larchant, in the south of the forest, an area known for some of the highest boulders in Font.", "dame-jouanne-elephant"],
     ["The Elephant", "Near Larchant, in the south of the forest, this elephant-shaped boulder is one of the most photographed in Font.", "dame-jouanne-elephant"],
     ["Rocher Gréau", todo("2 lignes par Matteo (Rocher Gréau)"), "greau-petit-bois"],
@@ -55,7 +55,7 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
   <div class="wrap">
     <div class="sec-h">${mark("blue", "2")}<h2>Other areas we'll take you to</h2></div>
     <ul class="spot-list">
-      ${spots.map(([n, d, id]) => { const s = id ? dest(id).secteur : null; return `<li class="spot-item"><h3>${s ? sector(s) : mark("white", "?")} ${n}</h3><p>${d}</p><p class="spot-meta">${s ? `Shuttle zone ${s} · ${shuttlePriceText(id)}` : "Shuttle from all 3 stations · price on request"} · <a ${bookAttrs({ navette: true, dest: id || "autre" })}>Book →</a></p></li>`; }).join("\n      ")}
+      ${spots.map(([n, d, id]) => { const s = id ? dest(id).secteur : null; return `<li class="spot-item"><h3>${s ? sector(s) : mark("white", "?")} ${n}</h3>${d ? `<p>${d}</p>` : ""}<p class="spot-meta">${s ? `Shuttle zone ${s} · ${shuttlePriceText(id)}` : "Shuttle from all 3 stations · price on request"} · <a ${bookAttrs({ navette: true, dest: id || "autre" })}>Book →</a></p></li>`; }).join("\n      ")}
     </ul>
     <p class="cta-alt" style="margin-top:14px">${todo("personal tip for each area (level, atmosphere, season)")}</p>
   </div>

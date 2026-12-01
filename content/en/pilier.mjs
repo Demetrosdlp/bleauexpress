@@ -22,7 +22,7 @@ export default ({ P, C, url, a, eur, mark, figure, priceTable, icon, ctas, train
   <div class="wrap two">
     <div class="prose">
       <div class="sec-h">${mark("blue", "2")}<h2>Prices by station</h2></div>
-      <p>BleauExpress crash pads are rented <strong>by the day</strong>. The price depends on the pick-up station for a simple reason: we bring the pad to you, and the further the station is from our base, the more the trip costs.</p>
+      <p>BleauExpress crash pads are rented <strong>by the day</strong>, or for several days in a row. The price depends on the pick-up station for a simple reason: we bring the pad to you, and the further the station is from our base, the more the trip costs.</p>
       <ul>
         <li><strong>Melun station: ${eur(P.melun)}/day.</strong> Our lowest price, closest to our base. ${a("melun", "Crash pad rental in Melun")}.</li>
         <li><strong>Bois-le-Roi station: ${eur(P.bois)}/day.</strong> A village on the edge of the forest, halfway along line R. ${a("boisleroi", "Crash pad rental in Bois-le-Roi")}.</li>
@@ -30,7 +30,8 @@ export default ({ P, C, url, a, eur, mark, figure, priceTable, icon, ctas, train
       </ul>
       <p><strong>Always included:</strong> a carry strap, so you can carry the pad on your back to the boulders instead of dragging it.<br>
       <strong>Optional, +${eur(P.option)}/day:</strong> a brush and a guidebook. The soft brush cleans holds gently, and the guidebook gets you to your circuit.</p>
-      <p><strong>Pad size, model and deposit:</strong> ${todo("crash pad model and dimensions, deposit amount and method")}</p>
+      <p><strong>Several days?</strong> One pick-up and one return: the first day at the station price, then +${eur(P.supp_melun)} per extra day at Melun, +${eur(P.supp_bois)} at Bois-le-Roi and +${eur(P.supp_avon)} at Fontainebleau-Avon. A weekend comes to ${eur(P.we_melun)}, ${eur(P.we_bois)} or ${eur(P.we_avon)}.</p>
+      <p><strong>Deposit:</strong> no cash deposit, just show an ID when you pick up the pad.</p>
     </div>
     <div>
       ${figure("crash-pad-pied-de-bloc-bleau", "Rental crash pad unfolded at the foot of a sandstone boulder, Fontainebleau forest", "Carry strap included", { cls: "tall", sizes: "(min-width: 900px) 440px, 100vw" })}
@@ -44,7 +45,7 @@ export default ({ P, C, url, a, eur, mark, figure, priceTable, icon, ctas, train
     <div class="steps">
       <div class="step">${icon("pad")}<div><h3>1. Book</h3><p>On WhatsApp or by phone at ${C.telInternational}. Give us the date, the station and the number of pads. The booking form on this site works out the price and writes the message for you.</p></div></div>
       <div class="step">${icon("train")}<div><h3>2. Station pick-up</h3><p>We meet at your chosen station at a time that suits you, early in the morning or later on. We agree on the time together.</p></div></div>
-      <div class="step">${icon("clock")}<div><h3>3. Evening return</h3><p>After your session, drop the pad back at the same place before your train home. ${todo("cancellation and late-return conditions")}</p></div></div>
+      <div class="step">${icon("clock")}<div><h3>3. Returning the pad</h3><p>Returning the pad is arranged with you by message, I'm flexible. Cancellation is free, no conditions: just let me know by message. If it rains, we reschedule or cancel at no cost.</p></div></div>
     </div>
   </div>
 </section>

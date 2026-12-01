@@ -68,7 +68,7 @@ export default ({ P, C, a, eur, eurDec, mark, figure, ctas, trainLine, todo, rel
       <p>There's one vehicle and one trip at a time. Popular slots (Saturday mornings, late-afternoon returns) go quickly: <strong>book as early as you can</strong>.</p>
 
       <h2>Shuttle + crash pad: the no-car combo</h2>
-      <p>The shuttle pairs perfectly with our ${a("pilier", "crash pad rental in Fontainebleau")}. Step off the train, collect your pads, load up and head to the boulders. In the evening we drive you back to the station, you return the pads and catch your train. Crash pad prices depend on the station: ${eur(P.melun)}/day at ${a("melun", "Melun")}, ${eur(P.bois)}/day at ${a("boisleroi", "Bois-le-Roi")}, ${eur(P.avon)}/day at ${a("avon", "Fontainebleau-Avon")}.</p>
+      <p>The shuttle pairs perfectly with our ${a("pilier", "crash pad rental in Fontainebleau")}. Step off the train, collect your pads, load up and head to the boulders. In the evening we drive you back to the station and you catch your train. Returning the pad is arranged with you by message, I'm flexible. Crash pad prices depend on the station: ${eur(P.melun)}/day at ${a("melun", "Melun")}, ${eur(P.bois)}/day at ${a("boisleroi", "Bois-le-Roi")}, ${eur(P.avon)}/day at ${a("avon", "Fontainebleau-Avon")}.</p>
 
       <h2>How to book the shuttle</h2>
       <ol>
@@ -80,7 +80,7 @@ export default ({ P, C, a, eur, eurDec, mark, figure, ctas, trainLine, todo, rel
     </div>
     <div>
       ${trainLine()}
-      <div class="callout warn"><p><strong>Weather:</strong> if the sandstone is wet, nobody climbs. We'll get in touch to move your trip if rain shows up. ${todo("shuttle cancellation conditions (weather, delay, no-show)")}</p></div>
+      <div class="callout warn"><p><strong>Weather:</strong> if the sandstone is wet, nobody climbs. Cancellation is free, no conditions: just let me know by message. If it rains, we reschedule or cancel at no cost.</p></div>
       ${figure("sentier-sable-foret-fontainebleau", "Sandy path under pine trees in the Fontainebleau forest, leading to the boulders", "", { sizes: "(min-width: 900px) 440px, 100vw" })}
     </div>
   </div>

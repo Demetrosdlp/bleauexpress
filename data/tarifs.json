@@ -13,7 +13,8 @@
         "rdv": {
           "lat": 48.527734,
           "lng": 2.655133
-        }
+        },
+        "jourSupplementaire": 7
       },
       "bois-le-roi": {
         "prix": 25,
@@ -24,7 +25,8 @@
         "rdv": {
           "lat": 48.475521,
           "lng": 2.691783
-        }
+        },
+        "jourSupplementaire": 15
       },
       "fontainebleau-avon": {
         "prix": 30,
@@ -35,7 +37,8 @@
         "rdv": {
           "lat": 48.416403,
           "lng": 2.72647
-        }
+        },
+        "jourSupplementaire": 18
       }
     },
     "ordreGares": [
@@ -49,7 +52,11 @@
     },
     "inclus": [
       "sangle de portage"
-    ]
+    ],
+    "plusieursJours": {
+      "_doc": "Location de plusieurs jours d'affilée : prix du 1er jour (gares.*.prix) + gares.*.jourSupplementaire par jour en plus. Un seul retrait et un seul retour. L'option brosse + topo reste facturée par jour. Le formulaire propose 1 à joursMax jours.",
+      "joursMax": 7
+    }
   },
   "navette": {
     "_doc": "Prix PAR GROUPE (coût total du trajet, jusqu à grimpeursMax grimpeurs), ALLER/RETOUR, selon la gare de départ et la destination. Le « dès X € » affiché partout = le plus petit prix de cette grille.",
@@ -226,7 +233,7 @@
     "supplements": "Par groupe : départ avant 8h = supplementHorsHoraires ; retour après 19h30 = supplementRetourApres1930 ; départ avant 7h = sur demande, sans montant fixe."
   },
   "stock": {
-    "_doc": "Pour le futur système de réservation (Google Sheet + Apps Script). Côté site : sert de maximum dans le formulaire.",
+    "_doc": "Pour le futur système de réservation (stock en temps réel). Une location de N jours bloque le(s) pad(s) sur TOUTE la durée (du retrait au retour). Côté site V1 : sert de maximum dans le formulaire.",
     "crashPads": 5,
     "vehiculesNavette": 1,
     "trajetsSimultanes": 1

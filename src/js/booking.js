@@ -24,6 +24,7 @@
   var T = FR ? {
     head: "Réservation BleauExpress :", pads: "Crash pads", option: "Option brosse + topo", shuttle: "Navette",
     total: "Total estimé", perPerson: "soit {x} par personne", toConfirm: "prix à confirmer", plusConfirm: "+ navette à confirmer",
+    days: "jours", day: "jour", until: "jusqu'au", duration: "Durée", shuttleFirst: "navette : 1 aller-retour le 1er jour (autres jours à préciser)",
     needDate: "Choisis une date.", needName: "Indique ton prénom.", needSomething: "Choisis au moins un crash pad ou la navette.",
     past: "La date est déjà passée.", onRequest: "supplément avant 7h à confirmer", none: "aucun", no: "non", yes: "oui",
     date: "Date", station: "Gare", out: "aller", back: "retour", climbers: "grimpeur(s)", dest: "spot",
@@ -32,6 +33,7 @@
   } : {
     head: "BleauExpress booking:", pads: "Crash pads", option: "Brush + guidebook option", shuttle: "Shuttle",
     total: "Estimated total", perPerson: "i.e. {x} per person", toConfirm: "price to confirm", plusConfirm: "+ shuttle to confirm",
+    days: "days", day: "day", until: "until", duration: "Duration", shuttleFirst: "shuttle: 1 return trip on day 1 (tell us if you need other days)",
     needDate: "Please pick a date.", needName: "Please enter your first name.", needSomething: "Choose at least one crash pad or the shuttle.",
     past: "This date is in the past.", onRequest: "before-7am supplement to confirm", none: "none", no: "no", yes: "yes",
     date: "Date", station: "Station", out: "outbound", back: "return", climbers: "climber(s)", dest: "area",
@@ -48,11 +50,13 @@
     var r = {
       lang: CFG.lang, date: f.date.value, name: f.name.value.trim(),
       station: st.id, stationName: st.name, pads: parseInt(f.pads.value, 10) || 0,
+      days: Math.min(Math.max(parseInt(f.days.value, 10) || 1, 1), CFG.maxDays || 7),
       option: f.option.checked, shuttle: f.shuttle.checked,
       dest: f.dest.value, out: f.out.value, back: f.back.value, climbers: parseInt(f.climbers.value, 10) || 1
     };
-    r.padsPrice = r.pads * st.price;
-    r.optionPrice = r.option && r.pads > 0 ? CFG.option : 0;
+    r.padUnit = st.price + (r.days - 1) * (st.extra || 0); // 1er jour + jours supplémentaires
+    r.padsPrice = r.pads * r.padUnit;
+    r.optionPrice = r.option && r.pads > 0 ? CFG.option * r.days : 0;
     r.shuttlePrice = 0; r.shuttleKnown = true; r.onRequest = false;
     if (r.shuttle) {
       var d = find(CFG.dest, r.dest), so = find(CFG.slots.aller, r.out), sb = find(CFG.slots.retour, r.back);
@@ -84,13 +88,17 @@
 
   function render(form) {
     var r = read(form), out = form.querySelector("[data-total]"), lines = [];
-    if (r.pads > 0) lines.push(T.pads + SEP + r.pads + " × " + eur(station(r.station).price) + " = " + eur(r.padsPrice));
-    if (r.optionPrice) lines.push(T.option + SEP + "+" + eur(r.optionPrice));
-    if (r.shuttle) lines.push(T.shuttle + " (" + r.destName + ")" + SEP + shuttleText(r));
+    if (r.pads > 0) lines.push(T.pads + SEP + padsText(r));
+    if (r.optionPrice) lines.push(T.option + SEP + "+" + eur(r.optionPrice) + (r.days > 1 ? " (" + r.days + " " + T.days + ")" : ""));
+    if (r.shuttle) lines.push(T.shuttle + " (" + r.destName + ")" + SEP + shuttleText(r) + (r.days > 1 ? " · " + T.shuttleFirst : ""));
     out.innerHTML = lines.map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("<br>") + (lines.length ? "<br>" : "") +
       "<strong>" + esc(T.total + SEP + totalText(r)) + "</strong>";
     return r;
   }
+  function padsText(r) {
+    return r.pads + " × " + eur(r.padUnit) + (r.days > 1 ? " (" + r.days + " " + T.days + SEP + eur(station(r.station).price) + " + " + (r.days - 1) + " × " + eur(station(r.station).extra) + ")" : "") + " = " + eur(r.padsPrice);
+  }
+  function addDays(iso, n) { var d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
   function low(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
@@ -98,12 +106,13 @@
   function message(r) {
     var m = [T.head,
       "• " + T.date + SEP + formatDate(r.date),
+      "• " + T.duration + SEP + (r.days > 1 ? r.days + " " + T.days + " (" + T.until + " " + formatDate(addDays(r.date, r.days - 1)) + ")" : "1 " + T.day),
       "• " + T.station + SEP + r.stationName,
-      "• " + T.pads + SEP + (r.pads > 0 ? r.pads + " × " + eur(station(r.station).price) + " = " + eur(r.padsPrice) : T.none),
+      "• " + T.pads + SEP + (r.pads > 0 ? padsText(r) : T.none),
       "• " + T.option + SEP + (r.optionPrice ? T.yes + " (+" + eur(r.optionPrice) + ")" : T.no)];
     if (r.shuttle) {
       m.push("• " + T.shuttle + SEP + T.dest + " " + r.destName + ", " + T.out + " " + r.outLabel + ", " + T.back + " " + r.backLabel +
-        ", " + r.climbers + " " + T.climbers + " · " + shuttleText(r));
+        ", " + r.climbers + " " + T.climbers + " · " + shuttleText(r) + (r.days > 1 ? " · " + T.shuttleFirst : ""));
     } else {
       m.push("• " + T.shuttle + SEP + T.no);
     }

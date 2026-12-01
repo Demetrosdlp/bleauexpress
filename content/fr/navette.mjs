@@ -68,7 +68,7 @@ export default ({ P, T, url, a, eur, eurDec, mark, figure, icon, ctas, trainLine
       <p>Il n'y a qu'un véhicule et un seul trajet à la fois. Les créneaux les plus demandés (samedi matin, retour en fin d'après-midi) partent vite : <strong>réserve le plus tôt possible</strong>.</p>
 
       <h2>Navette + crash pad : la formule sans voiture</h2>
-      <p>La navette se combine très bien avec la ${a("pilier", "location de crash pad à Fontainebleau")}. Tu descends du train, on te remet tes pads, on charge tout et on part vers les blocs. Le soir, on te ramène à la gare, tu rends les pads et tu reprends ton train. Les tarifs du crash pad dépendent de la gare : ${eur(P.melun)}/jour à ${a("melun", "Melun")}, ${eur(P.bois)}/jour à ${a("boisleroi", "Bois-le-Roi")}, ${eur(P.avon)}/jour à ${a("avon", "Fontainebleau-Avon")}.</p>
+      <p>La navette se combine très bien avec la ${a("pilier", "location de crash pad à Fontainebleau")}. Tu descends du train, on te remet tes pads, on charge tout et on part vers les blocs. Le soir, on te ramène à la gare et tu reprends ton train. Le retour du pad se cale avec toi par message, je suis arrangeant. Les tarifs du crash pad dépendent de la gare : ${eur(P.melun)}/jour à ${a("melun", "Melun")}, ${eur(P.bois)}/jour à ${a("boisleroi", "Bois-le-Roi")}, ${eur(P.avon)}/jour à ${a("avon", "Fontainebleau-Avon")}.</p>
 
       <h2>Comment réserver la navette</h2>
       <ol>
@@ -80,7 +80,7 @@ export default ({ P, T, url, a, eur, eurDec, mark, figure, icon, ctas, trainLine
     </div>
     <div>
       ${trainLine()}
-      <div class="callout warn"><p><strong>Météo :</strong> si le grès est humide, on ne grimpe pas. On te contacte pour décaler la sortie si la pluie s'invite. ${todo("conditions d'annulation de la navette (météo, retard, no-show)")}</p></div>
+      <div class="callout warn"><p><strong>Météo :</strong> si le grès est humide, on ne grimpe pas. Annulation gratuite et sans conditions : il suffit de me prévenir par message. En cas de pluie, on décale ou on annule sans frais.</p></div>
       ${figure("sentier-sable-foret-fontainebleau", "Chemin de sable sous les pins dans la forêt de Fontainebleau, menant aux blocs", "", { sizes: "(min-width: 900px) 440px, 100vw" })}
     </div>
   </div>

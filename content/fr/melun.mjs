@@ -27,7 +27,7 @@ export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable,
       <p>Si tu viens à plusieurs, l'écart se sent vite. Trois pads pour une bande de potes, c'est ${eur(3 * P.melun)} la journée à Melun. De quoi garder un peu de budget pour l'encas du midi ou pour la ${a("navette", "navette jusqu'aux blocs")}.</p>
       <h2>Accès à la gare de Melun depuis Paris</h2>
       <p>Melun est desservie par la ligne R du Transilien au départ de Paris Gare de Lyon, avec des trains directs en ≈ ${P.min_melun} minutes. C'est la plus rapide des trois gares depuis Paris. Melun est aussi desservie par le RER D, pratique si tu pars du nord ou du sud-est de Paris. Vérifie toujours les horaires du jour sur <a href="https://www.transilien.com/" rel="noopener" target="_blank">transilien.com</a> ou dans l'appli SNCF Connect, surtout le week-end.</p>
-      <p><strong>Point de rendez-vous en gare :</strong> ${rdvLink("melun")}<br>${todo("lieu exact du retrait à la gare de Melun (sortie, parvis, parking…)")}</p>
+      <p><strong>Point de rendez-vous en gare :</strong> Sortie arrière de la gare. ${rdvLink("melun")}</p>
     </div>
     <div>
       ${figure("location-crash-pad-melun", "Bloc de grès entouré de fougères dans la forêt de Fontainebleau, où grimper après le retrait du crash pad à Melun", "", { cls: "tall", sizes: "(min-width: 900px) 440px, 100vw" })}
@@ -40,7 +40,6 @@ export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable,
     <div class="prose">
       <div class="sec-h">${mark("red", "3")}<h2>Les spots depuis Melun</h2></div>
       <p>Melun est au nord de la forêt de Fontainebleau. Depuis la gare, la navette BleauExpress t'emmène à <strong>tous les spots</strong> : Bas Cuvier, Apremont, Franchard, Rocher Canon, Rocher Saint-Germain, le Calvaire, et les Trois Pignons avec le 95.2, Cul de Chien ou la Roche aux Sabots. Il n'y a pas de limite selon la gare : tu choisis ton site, on t'y dépose.</p>
-      <p><strong>À pied depuis la gare de Melun :</strong> ${todo("spots accessibles à pied depuis la gare de Melun (liste + temps de marche)")}</p>
       <p>Pour préparer ta journée, ouvre Boolder ou bleau.info et repère un circuit adapté à ton niveau. Notre page ${a("spots", "spots d'escalade à Fontainebleau")} présente les grands classiques.</p>
 
       <h2>Ta journée type au départ de Melun</h2>
@@ -48,9 +47,9 @@ export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable,
         <li><strong>Le matin :</strong> tu prends un train à Paris Gare de Lyon. On t'attend à Melun avec ton pad (et ta brosse + ton topo si tu as pris l'option à +${eur(P.option)}).</li>
         <li><strong>Direction les blocs :</strong> en navette, départs entre 8h et 11h. Avant 8h, c'est possible avec un supplément de ${eur(P.hors)} par groupe.</li>
         <li><strong>Session :</strong> tu grimpes, tu pares tes potes, tu changes de circuit. Si le grès est humide, on attend qu'il sèche ou on reporte.</li>
-        <li><strong>Le soir :</strong> retour navette entre 16h30 et 19h30, tu rends le pad à la gare et tu reprends le train pour Paris.</li>
+        <li><strong>Le soir :</strong> retour navette entre 16h30 et 19h30, et tu reprends le train pour Paris. Le retour du pad se cale avec toi par message, je suis arrangeant.</li>
       </ol>
-      <p>Tu préfères t'organiser toi-même ? Pas de souci : le pad est à toi pour la journée, avec retrait le matin et retour le soir, à des horaires flexibles qu'on cale ensemble.</p>
+      <p>Tu préfères t'organiser toi-même ? Pas de souci : le pad est à toi pour la journée, avec retrait le matin à l'heure qui t'arrange. Le retour du pad se cale avec toi par message, je suis arrangeant.</p>
 
       <h2>Bon à savoir</h2>
       <ul>

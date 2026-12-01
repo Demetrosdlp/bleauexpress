@@ -27,7 +27,7 @@ export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable,
       <p>C'est souvent la gare préférée des grimpeurs qui viennent pour la journée et veulent limiter le temps de transport. Tu sors du train, on te remet ton pad, et la session peut commencer.</p>
       <h2>Venir à Bois-le-Roi en train</h2>
       <p>Bois-le-Roi est sur la ligne R du Transilien, au départ de Paris Gare de Lyon et sans changement. Compte ≈ ${P.min_bois} minutes de trajet, selon le train. Tous les trains ne s'arrêtent pas forcément à chaque gare, alors vérifie bien l'arrêt « Bois-le-Roi » en réservant ton billet ou dans l'appli SNCF Connect, et consulte les horaires du jour sur <a href="https://www.transilien.com/" rel="noopener" target="_blank">transilien.com</a>.</p>
-      <p><strong>Où on se retrouve :</strong> ${rdvLink("bois-le-roi")}<br>${todo("point de rendez-vous exact à la gare de Bois-le-Roi")}</p>
+      <p><strong>Où on se retrouve :</strong> Sortie arrière, côté parking. ${rdvLink("bois-le-roi")}</p>
     </div>
     <div>
       ${figure("location-crash-pad-bois-le-roi", "Crash pad BleauExpress au pied d'un gros bloc de grès en forêt de Fontainebleau, près de Bois-le-Roi", "", { cls: "tall", sizes: "(min-width: 900px) 440px, 100vw" })}
@@ -40,7 +40,6 @@ export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable,
     <div class="prose">
       <div class="sec-h">${mark("red", "3")}<h2>Grimper depuis Bois-le-Roi</h2></div>
       <p>Depuis la gare de Bois-le-Roi, la navette BleauExpress dessert <strong>tous les sites de bloc</strong>. Tu peux viser les classiques du nord de la forêt comme le Rocher Canon, partir vers Apremont et le Bas Cuvier, ou pousser jusqu'aux Trois Pignons pour le 95.2, la Canche aux Merciers ou Bois Rond. Le trajet est privatisé, pour ${P.grimpeurs} grimpeurs maximum, avec les pads dans le coffre.</p>
-      <p><strong>À pied depuis la gare :</strong> ${todo("spots accessibles à pied depuis la gare de Bois-le-Roi (liste + temps de marche)")}</p>
 
       <h2>Organiser une sortie à plusieurs</h2>
       <p>Bois-le-Roi se prête bien aux sorties en groupe. Un exemple : vous êtes trois, vous prenez deux crash pads (${eur(2 * P.bois)} la journée) et la navette pour aller au pied des blocs. Deux pads côte à côte couvrent bien la réception sur la plupart des blocs, et chacun pare à tour de rôle. Pour des blocs plus hauts, un troisième pad rassure.</p>
