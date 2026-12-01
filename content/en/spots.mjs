@@ -16,8 +16,8 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
     ["Beauvais", "", "beauvais"],
     ["Dame Jouanne", "Near Larchant, in the south of the forest, an area known for some of the highest boulders in Font.", "dame-jouanne-elephant"],
     ["The Elephant", "Near Larchant, in the south of the forest, this elephant-shaped boulder is one of the most photographed in Font.", "dame-jouanne-elephant"],
-    ["Rocher Gréau", todo("2 lignes par Matteo (Rocher Gréau)"), "greau-petit-bois"],
-    ["Petit Bois", todo("2 lignes par Matteo (Petit Bois)"), "greau-petit-bois"],
+    ["Rocher Gréau", "", "greau-petit-bois"],
+    ["Petit Bois", "", "greau-petit-bois"],
     ["Calvaire", "On the heights of Fontainebleau, a bouldering area right next to town.", "calvaire"]
   ];
   return {
@@ -47,7 +47,7 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
       <p class="spot-meta">Shuttle zone 2 (Cuvier / Apremont) · ${shuttlePriceText("cuvier-apremont")} · <a ${bookAttrs({ navette: true, dest: "cuvier-apremont" })}>Book →</a></p>
       <p>The area is very busy and the sandstone is worn, sometimes polished. All the more reason to climb carefully: clean shoes, a soft brush, little chalk. ${a("responsable", "Our responsible climbing tips")}.</p>
     </div>
-    ${placeholder("Bas Cuvier (recognisable boulder or circuit, no faces)")}
+    ${figure("grimpeur-bloc-gres-bleau", "Climber on an overhanging sandstone boulder, face hidden by his arm, Fontainebleau forest", "Fontainebleau forest", { sizes: "(min-width: 900px) 440px, 100vw" })}
   </div>
 </section>
 
@@ -57,7 +57,6 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
     <ul class="spot-list">
       ${spots.map(([n, d, id]) => { const s = id ? dest(id).secteur : null; return `<li class="spot-item"><h3>${s ? sector(s) : mark("white", "?")} ${n}</h3>${d ? `<p>${d}</p>` : ""}<p class="spot-meta">${s ? `Shuttle zone ${s} · ${shuttlePriceText(id)}` : "Shuttle from all 3 stations · price on request"} · <a ${bookAttrs({ navette: true, dest: id || "autre" })}>Book →</a></p></li>`; }).join("\n      ")}
     </ul>
-    <p class="cta-alt" style="margin-top:14px">${todo("personal tip for each area (level, atmosphere, season)")}</p>
   </div>
 </section>
 

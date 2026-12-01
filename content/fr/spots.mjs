@@ -16,8 +16,8 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
     ["Beauvais", "", "beauvais"],
     ["Dame Jouanne", "Près de Larchant, au sud de la forêt, un massif connu pour ses blocs parmi les plus hauts de Bleau.", "dame-jouanne-elephant"],
     ["L'Éléphant", "Près de Larchant, au sud de la forêt, ce bloc à la forme d'éléphant est l'un des plus photographiés de Bleau.", "dame-jouanne-elephant"],
-    ["Rocher Gréau", todo("2 lignes par Matteo (Rocher Gréau)"), "greau-petit-bois"],
-    ["Petit Bois", todo("2 lignes par Matteo (Petit Bois)"), "greau-petit-bois"],
+    ["Rocher Gréau", "", "greau-petit-bois"],
+    ["Petit Bois", "", "greau-petit-bois"],
     ["Calvaire", "Sur les hauteurs de Fontainebleau, un site de bloc tout près de la ville.", "calvaire"]
   ];
   return {
@@ -47,7 +47,7 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
       <p class="spot-meta">Navette secteur 2 (Cuvier / Apremont) · ${shuttlePriceText("cuvier-apremont")} · <a ${bookAttrs({ navette: true, dest: "cuvier-apremont" })}>Réserver →</a></p>
       <p>Le site est très fréquenté et le grès y est usé, parfois patiné. C'est une raison de plus pour y grimper avec soin : pieds propres, brosse souple, peu de magnésie. ${a("responsable", "Nos règles pour grimper responsable")}.</p>
     </div>
-    ${placeholder("Bas Cuvier (bloc ou circuit reconnaissable, sans visage)")}
+    ${figure("grimpeur-bloc-gres-bleau", "Grimpeur dans un dévers de grès, visage caché par le bras, forêt de Fontainebleau", "Forêt de Fontainebleau", { sizes: "(min-width: 900px) 440px, 100vw" })}
   </div>
 </section>
 
@@ -57,7 +57,6 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
     <ul class="spot-list">
       ${spots.map(([n, d, id]) => { const s = id ? dest(id).secteur : null; return `<li class="spot-item"><h3>${s ? sector(s) : mark("white", "?")} ${n}</h3>${d ? `<p>${d}</p>` : ""}<p class="spot-meta">${s ? `Navette secteur ${s} · ${shuttlePriceText(id)}` : "Navette depuis les 3 gares · prix sur demande"} · <a ${bookAttrs({ navette: true, dest: id || "autre" })}>Réserver →</a></p></li>`; }).join("\n      ")}
     </ul>
-    <p class="cta-alt" style="margin-top:14px">Descriptions à compléter par tes conseils perso (niveaux, ambiance, meilleure saison) : ${todo("conseil perso par spot (niveau conseillé, ambiance, saison)")}</p>
   </div>
 </section>
 

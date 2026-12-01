@@ -2,13 +2,11 @@ export default ({ a, ext, mark, todo, related }) => {
   const groups = [
     ["Topos & applis", [
       ["https://www.boolder.com/fr", "Boolder", "L'appli gratuite de référence pour trouver les circuits et les blocs, avec GPS. Notre premier conseil."],
-      ["https://bleau.info", "bleau.info", "La base de données communautaire de tous les blocs de la forêt, avec photos et commentaires."],
-      ["", "BoulderFont", "Ressource sur le bloc à Fontainebleau."]
+      ["https://bleau.info", "bleau.info", "La base de données communautaire de tous les blocs de la forêt, avec photos et commentaires."]
     ]],
     ["Guides & conseils", [
       ["https://climbingaway.fr/", "Climbing Away", "Guides et infos pratiques pour grimper à Fontainebleau et ailleurs."],
-      ["https://www.rectoverso.co/tutoriels/guide-debuter-escalade-fontainebleau", "RectoVerso", "Un guide pour débuter le bloc à Fontainebleau."],
-      ["", "La Rivière Dorée", ""]
+      ["https://www.rectoverso.co/tutoriels/guide-debuter-escalade-fontainebleau", "RectoVerso", "Un guide pour débuter le bloc à Fontainebleau."]
     ]],
     ["Culture bleausarde", [
       ["https://fr.wikipedia.org/wiki/Groupe_de_Bleau", "Groupe de Bleau (Wikipédia)", "L'histoire des pionniers de la grimpe en forêt de Fontainebleau."],
@@ -37,10 +35,6 @@ export default ({ a, ext, mark, todo, related }) => {
 <section>
   <div class="wrap narrow prose">
     ${groups.map(([g, items]) => `<h2>${g}</h2><ul>${items.map(([href, n, d]) => `<li><strong>${href ? ext(href, n) : n}</strong>${d ? " : " + d : ""}${href ? "" : " " + todo("lien et description de " + n)}</li>`).join("")}</ul>`).join("\n    ")}
-    <h2>Météo et séchage du grès</h2>
-    <p>Après la pluie, le grès doit sécher avant de grimper : ${a("responsable", "voir nos règles pour grimper responsable")}. Tes sources pour vérifier la météo et l'état du rocher : ${todo("sites météo / applis que tu utilises pour savoir si le grès est sec")}</p>
-    <h2>Les coups de cœur de Matteo</h2>
-    <p>${todo("3-5 ressources perso (topo papier, compte Instagram, vidéo, livre…) avec une ligne chacune")}</p>
     <p>Et pour y aller sans voiture : la ${a("pilier", "location de crash pad à Fontainebleau")} et la ${a("navette", "navette escalade")}.</p>
     ${related([["spots", "Spots d'escalade"], ["responsable", "Grimper responsable"], ["faq", "FAQ"]])}
   </div>
