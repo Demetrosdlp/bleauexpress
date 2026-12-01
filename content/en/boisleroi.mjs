@@ -65,7 +65,7 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
     <p>All prices and conditions are on our ${a("pilier", "crash pad rental Fontainebleau")} page.</p>
     ${stationCards("bois-le-roi")}
     ${ctas({ label: "Book my crash pad in Bois-le-Roi", station: "bois-le-roi" })}
-    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle"], ["spots", "Fontainebleau bouldering areas"], ["faq", "FAQ"]])}
+    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle"], ["spots", "Fontainebleau bouldering areas"], ["faq", "FAQ"], ["gSansVoiture", "Bouldering in Font without a car"], ["gPads", "How many crash pads do you need?"]])}
   </div>
 </section>`
 });

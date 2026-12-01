@@ -73,7 +73,7 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
     <div class="sec-h">${mark("orange", "4")}<h2>Other stations</h2></div>
     ${stationCards("melun")}
     ${ctas({ label: "Book my crash pad in Melun", station: "melun" })}
-    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle"], ["spots", "Fontainebleau bouldering areas"], ["faq", "FAQ"]])}
+    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle"], ["spots", "Fontainebleau bouldering areas"], ["faq", "FAQ"], ["gSansVoiture", "Bouldering in Font without a car"], ["gPads", "How many crash pads do you need?"]])}
   </div>
 </section>`
 });

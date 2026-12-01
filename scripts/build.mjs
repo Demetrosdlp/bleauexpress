@@ -63,7 +63,17 @@ export const ROUTES = {
   ressources:  { fr: "/ressources/",                          en: "/en/resources/" },
   contact:     { fr: "/contact/",                             en: "/en/contact/" },
   mentions:    { fr: "/mentions-legales/",                    en: "/en/legal-notice/" },
-  cgv:         { fr: "/cgv/",                                 en: "/en/terms/" }
+  cgv:         { fr: "/cgv/",                                 en: "/en/terms/" },
+  guides:      { fr: "/guides/",                              en: "/en/guides/" },
+  gSansVoiture:{ fr: "/guides/grimper-fontainebleau-sans-voiture/", en: "/en/guides/fontainebleau-bouldering-without-a-car/" },
+  gDebuter:    { fr: "/guides/debuter-bloc-bleau/",           en: "/en/guides/first-time-bouldering-fontainebleau/" },
+  gPads:       { fr: "/guides/combien-de-crash-pads/",        en: "/en/guides/how-many-crash-pads/" }
+};
+/* Guides : titres courts (cartes, liens « À lire aussi ») */
+export const GUIDES = {
+  gSansVoiture: { fr: ["Grimper à Fontainebleau sans voiture", "Train depuis Paris, retrait du crash pad en gare, navette jusqu'aux blocs : la journée type."], en: ["Bouldering in Fontainebleau without a car", "Train from Paris, crash pad pick-up at the station, shuttle to the boulders: a typical day."] },
+  gDebuter:     { fr: ["Débuter le bloc à Bleau", "Comprendre les circuits de couleur, choisir un secteur, le matériel à prévoir."], en: ["First time bouldering in Fontainebleau", "How the colour circuits work, picking an area, what to bring."] },
+  gPads:        { fr: ["Combien de crash pads prendre ?", "Le bon nombre de pads selon ton groupe et les blocs, et ce que ça coûte."], en: ["How many crash pads do you need?", "The right number of pads for your group and the boulders, and what it costs."] }
 };
 const STATION_PAGE = { melun: "melun", "bois-le-roi": "boisleroi", "fontainebleau-avon": "avon" };
 const PAGE_STATION = { melun: "melun", boisleroi: "bois-le-roi", avon: "fontainebleau-avon" };
@@ -84,7 +94,7 @@ const REDIRECTS = {
 const L = {
   fr: {
     locale: "fr_FR", other: "en", otherLabel: "EN", otherName: "English",
-    nav: [["pilier", "Location crash pad"], ["navette", "Navette"], ["spots", "Spots"], ["faq", "FAQ"], ["contact", "Contact"]],
+    nav: [["pilier", "Location crash pad"], ["navette", "Navette"], ["spots", "Spots"], ["guides", "Guides"], ["faq", "FAQ"], ["contact", "Contact"]],
     menu: "Menu", call: "Appeler", wa: "WhatsApp", book: "Réserver", bookFrom: `Réserver · dès ${P.min} €`,
     skip: "Aller au contenu", home: "Accueil", langGroup: "Langue",
     todo: "À COMPLÉTER", perDay: "/jour", from: "dès",
@@ -96,7 +106,7 @@ const L = {
   },
   en: {
     locale: "en_GB", other: "fr", otherLabel: "FR", otherName: "Français",
-    nav: [["pilier", "Crash pad rental"], ["navette", "Shuttle"], ["spots", "Areas"], ["faq", "FAQ"], ["contact", "Contact"]],
+    nav: [["pilier", "Crash pad rental"], ["navette", "Shuttle"], ["spots", "Areas"], ["guides", "Guides"], ["faq", "FAQ"], ["contact", "Contact"]],
     menu: "Menu", call: "Call", wa: "WhatsApp", book: "Book", bookFrom: `Book · from €${P.min}`,
     skip: "Skip to content", home: "Home", langGroup: "Language",
     todo: "À COMPLÉTER", perDay: "/day", from: "from",
@@ -244,9 +254,10 @@ ${SPOTS.map(([n, x, y]) => `<path d="M${x} ${y} l7-12 7 12z" fill="#d8c6a0" stro
   const mapsUrl = (k) => `https://www.google.com/maps/search/?api=1&query=${G[k].rdv.lat},${G[k].rdv.lng}`;
   const rdvLink = (k) => `<a class="maps" href="${mapsUrl(k)}" rel="noopener" target="_blank">📍 ${lang === "fr" ? "Ouvrir dans Google Maps" : "Open in Google Maps"}</a> <span class="mono small">(${G[k].rdv.lat}, ${G[k].rdv.lng})</span>`;
 
+  const guideCards = (except) => `<div class="cards cards-3">${Object.entries(GUIDES).filter(([id]) => id !== except).map(([id, g]) => `<a class="card" href="${url(id)}"><span class="card-top">${mark("black", "G")}<b class="mono">${lang === "fr" ? "Guide" : "Guide"}</b></span><span class="card-t">${g[lang][0]}</span><span class="card-s">${g[lang][1]}</span></a>`).join("")}</div>`;
   const related = (ids, title) => `<nav class="related" aria-label="${title || (lang === "fr" ? "À voir aussi" : "See also")}"><h2 class="h-small">${title || (lang === "fr" ? "À voir aussi" : "See also")}</h2><ul>${ids.map(([id, label]) => `<li><a href="${url(id)}">${label}</a></li>`).join("")}</ul></nav>`;
 
-  return { lang, l, T, P, G, C, url, a, ext, eur, todo, mark, img, figure, placeholder, priceTable, icon, bookBtn, bookAttrs, waBtn, callBtn, ctas, trainLine, stationCards, map, related, sector, stnMark, shuttlePriceText, shuttleGrid, shuttleFrom, dest, DEST, dec, eurDec, mapsUrl, rdvLink, PAGE_STATION, ICON_PHONE, ICON_WA, esc };
+  return { lang, l, T, P, G, C, url, a, ext, eur, todo, mark, img, figure, placeholder, priceTable, icon, bookBtn, bookAttrs, waBtn, callBtn, ctas, trainLine, stationCards, map, related, guideCards, GUIDES, sector, stnMark, shuttlePriceText, shuttleGrid, shuttleFrom, dest, DEST, dec, eurDec, mapsUrl, rdvLink, PAGE_STATION, ICON_PHONE, ICON_WA, esc };
 }
 
 /* ---------- JSON-LD ---------- */
@@ -320,6 +331,12 @@ function layout(lang, id, page) {
     else if (s === "navette") graph.push(shuttleService(lang));
     else if (s.startsWith("station:")) graph.push(rentalService(lang, s.slice(8)));
   }
+  if (page.article) graph.push({
+    "@type": "Article", "@id": canonical + "#article", headline: strip(page.h1), description: page.description, inLanguage: lang,
+    mainEntityOfPage: canonical, image: SITE + "/assets/img/og-bleauexpress.jpg",
+    datePublished: page.article.published, dateModified: page.article.modified || page.article.published,
+    author: { "@type": "Person", name: "Matteo Delaportas", url: SITE + ROUTES.mission[lang] }, publisher: { "@id": BIZ_ID }
+  });
   if (page.faq) graph.push({ "@type": "FAQPage", "@id": canonical + "#faq", mainEntity: page.faq.filter((f) => !/class="todo"/.test(f.a)).map((f) => ({ "@type": "Question", name: strip(f.q), acceptedAnswer: { "@type": "Answer", text: strip(f.a) } })) });
   if (id !== "home") {
     const crumbs = [["home", l.home], ...(page.crumbs || []), [id, page.crumb || strip(page.h1)]];
@@ -400,6 +417,7 @@ ${page.body}
         <li><a href="${ROUTES.navette[lang]}">${lang === "fr" ? "Navette escalade" : "Bouldering shuttle"}</a></li></ul></div>
       <div><p class="foot-h">${l.footer.info}</p><ul>
         <li><a href="${ROUTES.spots[lang]}">${lang === "fr" ? "Spots d'escalade" : "Bouldering areas"}</a></li>
+        <li><a href="${ROUTES.guides[lang]}">${lang === "fr" ? "Guides" : "Guides"}</a></li>
         <li><a href="${ROUTES.responsable[lang]}">${lang === "fr" ? "Grimper responsable" : "Responsible climbing"}</a></li>
         <li><a href="${ROUTES.faq[lang]}">FAQ</a></li>
         <li><a href="${ROUTES.ressources[lang]}">${lang === "fr" ? "Ressources" : "Resources"}</a></li>
@@ -510,11 +528,19 @@ for (const lang of ["fr", "en"]) {
     for (const s of html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || []) {
       try { JSON.parse(s.replace(/^<script[^>]*>|<\/script>$/g, "")); } catch (e) { errors.push(`[${lang}] ${id} : JSON-LD invalide`); }
     }
+    {
+      const main = html.slice(html.indexOf('<main id="contenu">'), html.indexOf("</main>"));
+      const self = ROUTES[id][lang];
+      const routeSet = new Set(Object.values(ROUTES).map((r) => r[lang]));
+      const targets = new Set([...main.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]).filter((h) => h !== self && routeSet.has(h)));
+      if (targets.size < 3) errors.push(`[${lang}] ${id} : seulement ${targets.size} lien(s) interne(s) dans le contenu (minimum 3)`);
+      page.internalLinks = targets.size;
+    }
     const words = strip(page.body.replace(/<(script|svg|table|nav)[\s\S]*?<\/\1>/g, " ")).split(/\s+/).length;
     const dest = path.join(OUT, ROUTES[id][lang], "index.html");
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.writeFileSync(dest, html);
-    built.push({ lang, id, path: ROUTES[id][lang], words, title: page.title, noindex: page.noindex });
+    built.push({ lang, id, path: ROUTES[id][lang], words, title: page.title, noindex: page.noindex, links: page.internalLinks });
   }
 }
 
@@ -600,7 +626,7 @@ for (const [what, where] of byWhat) todoMd.push(`- [ ] ${what || "(sans précisi
 fs.writeFileSync(path.join(ROOT, "A-COMPLETER.md"), todoMd.join("\n") + "\n");
 
 console.log("\nPages :");
-for (const b of built) console.log(`  ${b.lang} ${b.path.padEnd(44)} ${String(b.words).padStart(5)} mots  ${len(b.title)} car.`);
+for (const b of built) console.log(`  ${b.lang} ${b.path.padEnd(56)} ${String(b.words).padStart(5)} mots  ${len(b.title)} car.  ${b.links} liens int.`);
 console.log(`\n${byWhat.size} [À COMPLÉTER] distincts -> A-COMPLETER.md`);
 if (errors.length) { console.error("\nERREURS :\n- " + errors.join("\n- ")); process.exit(1); }
 console.log(TEST ? `Build OK -> _site/  (MODE TEST : noindex, robots Disallow, pas de CNAME, chemins préfixés par ${BASE})` : "Build OK -> _site/  (PRODUCTION : indexable, CNAME " + SITE_CFG.domaine + ")");

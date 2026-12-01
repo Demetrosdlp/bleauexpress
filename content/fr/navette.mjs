@@ -91,7 +91,7 @@ export default ({ P, T, url, a, eur, eurDec, mark, figure, icon, ctas, trainLine
     <div class="sec-h">${mark("blue", "3")}<h2>Où la navette t'emmène</h2></div>
     <p>Tous les spots sont accessibles depuis les 3 gares : Rocher Canon, Rocher Saint-Germain, Bas Cuvier, Apremont, Franchard, Rocher des Demoiselles, Drei Zinnen, Bois Rond, Canche aux Merciers, Rocher de la Reine, les Trois Pignons (91.1, 95.2, Roche aux Sabots, Cul de Chien), Beauvais, la Dame Jouanne, L'Éléphant, Rocher Gréau, Petit Bois, Calvaire… Plus de détails sur la page ${a("spots", "spots d'escalade à Fontainebleau")}.</p>
     ${ctas({ label: "Réserver la navette", navette: true })}
-    ${related([["pilier", "Location crash pad Fontainebleau"], ["spots", "Spots d'escalade"], ["faq", "FAQ"], ["responsable", "Grimper responsable"]])}
+    ${related([["pilier", "Location crash pad Fontainebleau"], ["spots", "Spots d'escalade"], ["faq", "FAQ"], ["responsable", "Grimper responsable"], ["gSansVoiture", "Grimper à Fontainebleau sans voiture"], ["gPads", "Combien de crash pads prendre ?"]])}
   </div>
 </section>`
   };

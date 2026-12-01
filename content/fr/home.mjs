@@ -79,6 +79,15 @@ export default ({ P, G, C, url, a, eur, mark, img, figure, priceTable, icon, cta
   </div>
 </section>
 
+<section>
+  <div class="wrap narrow avis">
+    <div class="sec-h">${mark("orange", "★")}<h2>Les avis des grimpeurs</h2></div>
+    <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <strong>5/5 sur Google</strong></p>
+    <p>Tu as loué un crash pad ou pris la navette ? Ton avis aide d'autres grimpeurs à trouver BleauExpress, et ça me fait toujours plaisir.</p>
+    <p><a class="btn btn-ghost" href="${C.avisGoogle}" rel="noopener" target="_blank">★ Laisser un avis Google</a></p>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap two">
     <div class="prose">
@@ -89,7 +98,6 @@ export default ({ P, G, C, url, a, eur, mark, img, figure, priceTable, icon, cta
     </div>
     <div>
       ${ctas({ label: "Réserver" })}
-      <p style="margin-top:14px"><a class="btn btn-ghost" href="${C.avisGoogle}" rel="noopener" target="_blank">★ Laisser un avis Google</a></p>
     </div>
   </div>
 </section>`

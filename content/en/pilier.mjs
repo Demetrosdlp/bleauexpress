@@ -75,7 +75,7 @@ export default ({ P, C, url, a, eur, mark, figure, priceTable, icon, ctas, train
     <div class="sec-h">${mark("orange", "5")}<h2>Choose your station</h2></div>
     ${stationCards()}
     ${ctas({ label: "Book my crash pad" })}
-    ${related([["navette", "Bouldering shuttle Fontainebleau"], ["spots", "Bouldering areas"], ["faq", "Crash pad rental FAQ"], ["responsable", "Responsible climbing"], ["contact", "Contact"]])}
+    ${related([["navette", "Bouldering shuttle Fontainebleau"], ["spots", "Bouldering areas"], ["faq", "Crash pad rental FAQ"], ["responsable", "Responsible climbing"], ["contact", "Contact"], ["gPads", "How many crash pads do you need?"], ["gSansVoiture", "Bouldering in Font without a car"]])}
   </div>
 </section>`
 });

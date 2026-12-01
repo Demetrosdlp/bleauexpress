@@ -40,7 +40,7 @@ export default ({ a, ext, mark, figure, related }) => ({
     ${figure("foret-de-pins-et-blocs-bleau", "Tall pine trees and sandstone boulders in the Fontainebleau forest", "", { sizes: "(min-width: 900px) 440px, 100vw" })}
   </div>
   <div class="wrap">
-    ${related([["spots", "Bouldering areas"], ["faq", "FAQ"], ["ressources", "Resources"], ["mission", "Our mission"]])}
+    ${related([["spots", "Bouldering areas"], ["faq", "FAQ"], ["ressources", "Resources"], ["mission", "Our mission"], ["gDebuter", "First time bouldering in Fontainebleau"]])}
   </div>
 </section>`
 });

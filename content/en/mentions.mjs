@@ -28,7 +28,7 @@ export default ({ C, a }) => {
   <p>Your first name and phone number are only used to manage your booking. They are never sold or passed on.</p>
   <p>You can ask to access or delete your data by email: <a href="mailto:${C.email}">${C.email}</a>.</p>
   <p>This website sets no cookies and uses no audience measurement tool.</p>
-  <p>See also our ${a("cgv", "terms and conditions")}.</p>
+  <p>See also our ${a("cgv", "terms and conditions")}. For questions or bookings, see our ${a("contact", "contact")} page. Our services: ${a("pilier", "crash pad rental in Fontainebleau")} and our ${a("navette", "bouldering shuttle")}.</p>
 </div></section>`
   };
 };

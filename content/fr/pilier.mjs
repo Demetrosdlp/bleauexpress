@@ -75,7 +75,7 @@ export default ({ P, G, url, a, eur, mark, figure, priceTable, icon, ctas, train
     <div class="sec-h">${mark("orange", "5")}<h2>Choisis ta gare</h2></div>
     ${stationCards()}
     ${ctas({ label: "Réserver mon crash pad" })}
-    ${related([["navette", "Navette escalade Fontainebleau"], ["spots", "Spots d'escalade"], ["faq", "FAQ location crash pad"], ["responsable", "Grimper responsable"], ["contact", "Contact"]])}
+    ${related([["navette", "Navette escalade Fontainebleau"], ["spots", "Spots d'escalade"], ["faq", "FAQ location crash pad"], ["responsable", "Grimper responsable"], ["contact", "Contact"], ["gPads", "Combien de crash pads prendre ?"], ["gSansVoiture", "Grimper à Fontainebleau sans voiture"]])}
   </div>
 </section>`
 });

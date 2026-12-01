@@ -62,7 +62,7 @@ export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable,
     <p>Tous les tarifs et les conditions sont sur la page ${a("pilier", "location crash pad Fontainebleau")}.</p>
     ${stationCards("bois-le-roi")}
     ${ctas({ label: "Réserver mon crash pad à Bois-le-Roi", station: "bois-le-roi" })}
-    ${related([["pilier", "Location crash pad Fontainebleau"], ["navette", "Navette escalade"], ["spots", "Spots d'escalade Fontainebleau"], ["faq", "FAQ"]])}
+    ${related([["pilier", "Location crash pad Fontainebleau"], ["navette", "Navette escalade"], ["spots", "Spots d'escalade Fontainebleau"], ["faq", "FAQ"], ["gSansVoiture", "Grimper à Fontainebleau sans voiture"], ["gPads", "Combien de crash pads prendre ?"]])}
   </div>
 </section>`
 });

@@ -66,7 +66,7 @@ export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable,
     <div class="sec-h">${mark("orange", "5")}<h2>Les autres gares de retrait</h2></div>
     ${stationCards("fontainebleau-avon")}
     ${ctas({ label: "Réserver mon crash pad à Fontainebleau-Avon", station: "fontainebleau-avon" })}
-    ${related([["pilier", "Location crash pad Fontainebleau"], ["navette", "Navette escalade"], ["spots", "Spots d'escalade Fontainebleau"], ["faq", "FAQ"]])}
+    ${related([["pilier", "Location crash pad Fontainebleau"], ["navette", "Navette escalade"], ["spots", "Spots d'escalade Fontainebleau"], ["faq", "FAQ"], ["gSansVoiture", "Grimper à Fontainebleau sans voiture"], ["gPads", "Combien de crash pads prendre ?"]])}
   </div>
 </section>`
 });

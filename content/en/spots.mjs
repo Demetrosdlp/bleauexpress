@@ -85,7 +85,7 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
   <div class="wrap">
     <p>To get there, combine the ${a("navette", "bouldering shuttle")} with a ${a("pilier", "crash pad rental in Fontainebleau")}: station pick-up from ${eur(P.min)}/day.</p>
     ${ctas({ label: "Book now" })}
-    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle"], ["responsable", "Responsible climbing"], ["ressources", "Resources"]])}
+    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle"], ["responsable", "Responsible climbing"], ["ressources", "Resources"], ["gDebuter", "First time bouldering in Fontainebleau"]])}
   </div>
 </section>`
   };

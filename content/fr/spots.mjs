@@ -85,7 +85,7 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
   <div class="wrap">
     <p>Pour y aller, combine la ${a("navette", "navette escalade")} et la ${a("pilier", "location de crash pad à Fontainebleau")} : retrait en gare dès ${eur(P.min)}/jour.</p>
     ${ctas({ label: "Réserver" })}
-    ${related([["pilier", "Location crash pad Fontainebleau"], ["navette", "Navette escalade"], ["responsable", "Grimper responsable"], ["ressources", "Ressources"]])}
+    ${related([["pilier", "Location crash pad Fontainebleau"], ["navette", "Navette escalade"], ["responsable", "Grimper responsable"], ["ressources", "Ressources"], ["gDebuter", "Débuter le bloc à Bleau"]])}
   </div>
 </section>`
   };

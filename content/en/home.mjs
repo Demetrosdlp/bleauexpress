@@ -79,6 +79,15 @@ export default ({ P, C, url, a, eur, mark, img, figure, priceTable, icon, ctas, 
   </div>
 </section>
 
+<section>
+  <div class="wrap narrow avis">
+    <div class="sec-h">${mark("orange", "★")}<h2>What climbers say</h2></div>
+    <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <strong>Rated 5/5 on Google</strong></p>
+    <p>Rented a crash pad or took the shuttle? Your review helps other climbers find BleauExpress, and it always makes my day.</p>
+    <p><a class="btn btn-ghost" href="${C.avisGoogle}" rel="noopener" target="_blank">★ Leave a Google review</a></p>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap two">
     <div class="prose">
@@ -89,7 +98,6 @@ export default ({ P, C, url, a, eur, mark, img, figure, priceTable, icon, ctas, 
     </div>
     <div>
       ${ctas({ label: "Book now" })}
-      <p style="margin-top:14px"><a class="btn btn-ghost" href="${C.avisGoogle}" rel="noopener" target="_blank">★ Leave a Google review</a></p>
     </div>
   </div>
 </section>`

@@ -51,7 +51,7 @@ export default (ctx) => {
       ${faq.map((f, i) => `<details${i === 0 ? " open" : ""}><summary>${f.q}</summary><div class="ans">${f.a}</div></details>`).join("\n      ")}
     </div>
     ${ctas({ label: "Book now" })}
-    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle"], ["spots", "Bouldering areas"], ["contact", "Contact"]])}
+    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle"], ["spots", "Bouldering areas"], ["contact", "Contact"], ["guides", "Fontainebleau bouldering guides"]])}
   </div>
 </section>`
   };
