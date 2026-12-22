@@ -1,4 +1,4 @@
-export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable, icon, ctas, trainLine, stationCards, todo, related, bookBtn }) => ({
+export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable, icon, ctas, trainLine, stationCards, todo, related, bookBtn, siFerme }) => ({
   title: `Location crash pad Melun : ${P.melun} €/jour à la gare`,
   description: `Crash pad à ${P.melun} €/jour à retirer en gare de Melun, notre tarif le plus bas. Idéal pour grimper à Fontainebleau sans voiture. Réserve par téléphone.`,
   h1: "Location de crash pad à la gare de Melun",
@@ -39,7 +39,7 @@ export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable,
   <div class="wrap two">
     <div class="prose">
       <div class="sec-h">${mark("red", "3")}<h2>Les spots depuis Melun</h2></div>
-      <p>Melun est au nord de la forêt de Fontainebleau. Depuis la gare, la navette BleauExpress t'emmène à <strong>tous les spots</strong> : Bas Cuvier, Apremont, Franchard, Rocher Canon, Rocher Saint-Germain, le Calvaire, et les Trois Pignons avec le 95.2, Cul de Chien ou la Roche aux Sabots. Il n'y a pas de limite selon la gare : tu choisis ton site, on t'y dépose.</p>
+      <p>Melun est au nord de la forêt de Fontainebleau. Depuis la gare, la navette BleauExpress t'emmène à <strong>tous les spots ouverts</strong> : Bas Cuvier, Apremont, Franchard, Rocher Canon, Rocher Saint-Germain, le Calvaire, et les Trois Pignons avec le 95.2${siFerme("95.2")}, Cul de Chien${siFerme("Cul de Chien")} ou la Roche aux Sabots${siFerme("Roche aux Sabots")}. Il n'y a pas de limite selon la gare : tu choisis un site ouvert, on t'y dépose.</p>
       <p>Pour préparer ta journée, ouvre Boolder ou bleau.info et repère un circuit adapté à ton niveau. Notre page ${a("spots", "spots d'escalade à Fontainebleau")} présente les grands classiques.</p>
 
       <h2>Ta journée type au départ de Melun</h2>

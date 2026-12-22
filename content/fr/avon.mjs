@@ -39,7 +39,7 @@ export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable,
   <div class="wrap two">
     <div class="prose">
       <div class="sec-h">${mark("blue", "4")}<h2>Quels spots depuis Fontainebleau-Avon ?</h2></div>
-      <p>La navette BleauExpress part de la gare de Fontainebleau-Avon vers <strong>tous les sites de la forêt</strong> : le Calvaire et le Rocher Saint-Germain, les gorges de Franchard et d'Apremont, le Bas Cuvier, berceau du bloc, et plus au sud-ouest les Trois Pignons. Tu peux aussi viser L'Éléphant, ce bloc célèbre pour sa forme d'animal. Jusqu'à ${P.grimpeurs} grimpeurs par trajet, pads compris.</p>
+      <p>La navette BleauExpress part de la gare de Fontainebleau-Avon vers <strong>tous les sites ouverts de la forêt</strong> : le Calvaire et le Rocher Saint-Germain, les gorges de Franchard et d'Apremont, le Bas Cuvier, berceau du bloc, et plus au sud-ouest les Trois Pignons. Tu peux aussi viser L'Éléphant, ce bloc célèbre pour sa forme d'animal. Jusqu'à ${P.grimpeurs} grimpeurs par trajet, pads compris.</p>
 
       <h2>Idéal pour un premier séjour à Bleau</h2>
       <p>Tu viens de loin pour quelques jours ? Loue ton pad pour toute la durée du séjour : <strong>un seul retrait et un seul retour</strong>, ${eur(P.avon)} le premier jour puis <strong>+${eur(P.supp_avon)} par jour supplémentaire</strong> (un week-end : ${eur(P.we_avon)}). Chaque matin, la navette peut t'emmener vers un nouveau spot, sans voiture ni parking. L'option brosse + topo reste à ${eur(P.option)} par jour.</p>

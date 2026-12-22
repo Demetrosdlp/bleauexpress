@@ -1,4 +1,4 @@
-export default ({ P, a, ext, eur, mark, figure, ctas, related, guideCards, shuttlePriceText, fireNote, versLangue }) => ({
+export default ({ P, a, ext, eur, mark, figure, ctas, related, guideCards, shuttlePriceText, fireNote, versLangue, siFerme, spotFerme, lienFerme }) => ({
   title: "Débuter le bloc à Bleau : secteurs et matériel",
   description: "Première fois à Fontainebleau ? Les circuits de couleur, comment choisir un secteur, le matériel à prévoir et les règles du grès, expliqués simplement.",
   h1: "Débuter le bloc à Bleau : quel secteur choisir et quel matériel",
@@ -43,7 +43,7 @@ export default ({ P, a, ext, eur, mark, figure, ctas, related, guideCards, shutt
     <h2>Quel secteur choisir pour débuter ?</h2>
     <p>Presque tous les grands secteurs de Bleau ont des circuits faciles. Le choix dépend surtout de l'ambiance que tu cherches et du budget navette pour ton groupe. Quelques repères parmi les secteurs où on emmène souvent des grimpeurs :</p>
     <ul>
-      <li><strong>Roche aux Sabots</strong> (Trois Pignons) : des blocs compacts et des circuits accessibles, souvent conseillés pour progresser. Navette : ${shuttlePriceText("trois-pignons")}.</li>
+      <li><strong>Roche aux Sabots</strong> (Trois Pignons) : des blocs compacts et des circuits accessibles, souvent conseillés pour progresser. ${spotFerme("Roche aux Sabots") ? lienFerme() : `Navette : ${shuttlePriceText("trois-pignons")}`}.</li>
       <li><strong>Apremont</strong> : un grand chaos de blocs près de Barbizon, avec des circuits pour tous les niveaux. Navette : ${shuttlePriceText("cuvier-apremont")}.</li>
       <li><strong>Rocher Canon</strong> : un massif au nord de la forêt, apprécié pour ses circuits variés et son ambiance de pinède. Navette : ${shuttlePriceText("canon-saint-germain")}.</li>
       <li><strong>Bas Cuvier</strong> : le berceau historique du bloc, très fréquenté et au grès parfois patiné. À voir au moins une fois, avec soin. Navette : ${shuttlePriceText("cuvier-apremont")}.</li>

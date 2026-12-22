@@ -35,7 +35,7 @@ export default (ctx) => {
     { q: "Je peux réserver plusieurs jours et mélanger pads et navette ?",
       a: `<p>Oui, jusqu'à ${P.joursMax} jours d'affilée. Dans le formulaire, tu choisis pour chaque jour : pads seuls, navette seule, pads + navette ou repos. Tu gardes la même gare et les mêmes pads pendant tout le séjour : ils se paient du premier au dernier jour où tu en as besoin, jours de repos compris. La navette se paie seulement les jours où tu la prends, au prix du spot, pour tout le groupe. Exemple depuis Bois-le-Roi, 3 jours avec 2 pads, et la navette vers Franchard puis Rocher Canon : ${eur(xp)} de pads + ${eur(xn)} de navette = ${eur(xp + xn)}.</p>` },
     { q: "Où grimper avec un crash pad loué ?",
-      a: `<p>Partout où l'escalade est autorisée en forêt de Fontainebleau, sur les sites balisés (COSIROC / ONF) : Bas Cuvier, Apremont, Franchard, Rocher Canon, les Trois Pignons… Tous les spots sont accessibles en navette depuis les 3 gares. Voir notre page ${a("spots", "spots d'escalade à Fontainebleau")}.</p>` }
+      a: `<p>Partout où l'escalade est autorisée en forêt de Fontainebleau, sur les sites balisés (COSIROC / ONF) : Bas Cuvier, Apremont, Franchard, Rocher Canon, les Trois Pignons… Tous les spots ouverts sont accessibles en navette depuis les 3 gares. Voir notre page ${a("spots", "spots d'escalade à Fontainebleau")}.</p>` }
   ];
   return {
     title: "FAQ location crash pad & navette Fontainebleau",

@@ -1,4 +1,5 @@
-export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, related, dest, shuttleFrom, shuttlePriceText, sector, bookAttrs, fireNote }) => {
+export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, related, dest, shuttleFrom, shuttlePriceText, sector, bookAttrs, fireNote, spotFerme, partieFermee, nomPartie, lienFerme }) => {
+  const carteFermee = (n, d, s) => `<li class="spot-item spot-off"><h3>${sector(s)} ${n}</h3>${d ? `<p>${d}</p>` : ""}<p class="spot-meta">${lienFerme()}</p></li>`;
   const spots = [
     ["Rocher Canon", "In the north of the forest, a popular area with varied circuits and a pine-wood feel.", "canon-saint-germain"],
     ["Rocher Saint-Germain", "An area close to the town of Fontainebleau, handy for a short session or half a day.", "canon-saint-germain"],
@@ -22,7 +23,7 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
   ];
   return {
     title: "Best Fontainebleau bouldering areas to visit",
-    description: "Bas Cuvier, Apremont, Franchard, Rocher Canon, 95.2, L'Éléphant… The best bouldering areas in Fontainebleau, reachable by shuttle from the station.",
+    description: "Bas Cuvier, Apremont, Franchard, Rocher Canon, Calvaire, L'Éléphant… The best bouldering areas in Fontainebleau, reachable by shuttle from the station.",
     h1: "Fontainebleau bouldering areas",
     crumb: "Bouldering areas",
     body: `
@@ -31,7 +32,7 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
     <div>
       <p class="kicker">${mark("white", "5")} Bouldering · sandstone · forest</p>
       <h1>Fontainebleau bouldering areas</h1>
-      <p class="lead">The Fontainebleau forest has hundreds of bouldering areas. These are the ones we drive climbers to, sorted by shuttle zone (the price depends on the zone: see the ${a("navette", "shuttle price grid")}), and they're <strong>all reachable by shuttle from our 3 stations</strong>: Melun, Bois-le-Roi and Fontainebleau-Avon.</p>
+      <p class="lead">The Fontainebleau forest has hundreds of bouldering areas. These are the ones we drive climbers to, sorted by shuttle zone (the price depends on the zone: see the ${a("navette", "shuttle price grid")}), and the open ones are <strong>reachable by shuttle from our 3 stations</strong>: Melun, Bois-le-Roi and Fontainebleau-Avon.</p>
       ${fireNote()}
       ${ctas({ label: "Book shuttle + crash pad", navette: true })}
     </div>
@@ -56,7 +57,10 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
   <div class="wrap">
     <div class="sec-h">${mark("blue", "2")}<h2>Other areas we'll take you to</h2></div>
     <ul class="spot-list">
-      ${spots.map(([n, d, id]) => { const s = id ? dest(id).secteur : null; return `<li class="spot-item"><h3>${s ? sector(s) : mark("white", "?")} ${n}</h3>${d ? `<p>${d}</p>` : ""}<p class="spot-meta">${s ? `Shuttle zone ${s} · ${shuttlePriceText(id)}` : "Shuttle from all 3 stations · price on request"} · <a ${bookAttrs({ navette: true, dest: id || "autre" })}>Book →</a></p></li>`; }).join("\n      ")}
+      ${spots.map(([n, d, id]) => {
+        if (spotFerme(n)) return carteFermee(n, d, dest(id).secteur);
+        const s = id ? dest(id).secteur : null; return `<li class="spot-item"><h3>${s ? sector(s) : mark("white", "?")} ${n}</h3>${d ? `<p>${d}</p>` : ""}<p class="spot-meta">${s ? `Shuttle zone ${s} · ${shuttlePriceText(id)}` : "Shuttle from all 3 stations · price on request"} · <a ${bookAttrs({ navette: true, dest: id || "autre" })}>Book →</a></p></li>`
+          + (n === partieFermee(id)?.nom ? carteFermee(nomPartie(partieFermee(id)), (partieFermee(id).parties || []).join(", "), s) : ""); }).join("\n      ")}
     </ul>
   </div>
 </section>

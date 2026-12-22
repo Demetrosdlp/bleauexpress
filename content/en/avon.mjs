@@ -39,7 +39,7 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
   <div class="wrap two">
     <div class="prose">
       <div class="sec-h">${mark("blue", "4")}<h2>Which areas from Fontainebleau-Avon?</h2></div>
-      <p>The BleauExpress shuttle runs from Fontainebleau-Avon station to <strong>every area in the forest</strong>: Calvaire and Rocher Saint-Germain, the Franchard and Apremont gorges, Bas Cuvier, the birthplace of bouldering, and the Trois Pignons further south-west. You can also visit the Elephant, the famous animal-shaped boulder. Up to ${P.grimpeurs} climbers per ride, pads included.</p>
+      <p>The BleauExpress shuttle runs from Fontainebleau-Avon station to <strong>every open area in the forest</strong>: Calvaire and Rocher Saint-Germain, the Franchard and Apremont gorges, Bas Cuvier, the birthplace of bouldering, and the Trois Pignons further south-west. You can also visit the Elephant, the famous animal-shaped boulder. Up to ${P.grimpeurs} climbers per ride, pads included.</p>
 
       <h2>Perfect for a first trip to Font</h2>
       <p>Coming for a few days? Crash mat hire works for the whole stay too: <strong>one pick-up and one return</strong>, ${eur(P.avon)} for the first day then <strong>+${eur(P.supp_avon)} per extra day</strong> (a weekend: ${eur(P.we_avon)}). Each morning, the shuttle can take you to a new area, no car or parking needed. The brush + guidebook option stays at ${eur(P.option)} per day.</p>

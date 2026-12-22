@@ -1,4 +1,4 @@
-export default ({ P, G, C, url, a, eur, mark, img, figure, priceTable, icon, ctas, trainLine, stationCards, map, bookBtn, waBtn, related, usps }) => ({
+export default ({ P, G, C, url, a, eur, mark, img, figure, priceTable, icon, ctas, trainLine, stationCards, map, bookBtn, waBtn, related, usps, siFerme }) => ({
   title: "Location crash pad & navette escalade Fontainebleau",
   description: `Crash pad remis en gare, navette jusqu'aux blocs, pas de caution en argent, annulation gratuite. Grimpe à Bleau sans voiture, dès ${P.min} €/jour.`,
   schema: ["location", "navette"],
@@ -68,7 +68,7 @@ export default ({ P, G, C, url, a, eur, mark, img, figure, priceTable, icon, cta
     <div class="sec-h">${mark("white", "5")}<h2>Où grimper à Bleau ?</h2></div>
     <div class="two">
       <div class="prose">
-        <p>Bas Cuvier, berceau du bloc où le premier circuit balisé est né en 1947. Les gorges d'Apremont et de Franchard, le Rocher Canon, le Rocher Saint-Germain, le Calvaire. Et plus loin, les Trois Pignons avec le 95.2, Cul de Chien, la Roche aux Sabots, la Canche aux Merciers ou Bois Rond, sans oublier L'Éléphant. Tous ces spots sont accessibles en navette depuis les trois gares.</p>
+        <p>Bas Cuvier, berceau du bloc où le premier circuit balisé est né en 1947. Les gorges d'Apremont et de Franchard, le Rocher Canon, le Rocher Saint-Germain, le Calvaire. Et plus loin, les Trois Pignons avec le 95.2${siFerme("95.2")}, Cul de Chien${siFerme("Cul de Chien")}, la Roche aux Sabots${siFerme("Roche aux Sabots")}, la Canche aux Merciers ou Bois Rond, sans oublier L'Éléphant. Tous les spots ouverts sont accessibles en navette depuis les trois gares.</p>
         <p>Débutant, tu trouveras des circuits faciles et des blocs bas pour apprendre à chuter sur un pad. Confirmé, tu as de quoi remplir des années de week-ends. On te conseille l'appli Boolder et le site bleau.info pour choisir ton circuit, et notre page ${a("spots", "spots d'escalade à Fontainebleau")} pour une première idée. Pour choisir le bon jour, lis ${a("gMeteo", "quand grimper à Bleau")} et vérifie les ${a("fermetures", "secteurs fermés")}.</p>
         <p>Bleau est une forêt fragile. Avant ta première session, prends deux minutes pour lire nos conseils pour ${a("responsable", "grimper responsable à Bleau")} : pas de grimpe sur grès humide, un pad porté et jamais traîné, peu de magnésie, et on repart avec ses déchets.</p>
       </div>

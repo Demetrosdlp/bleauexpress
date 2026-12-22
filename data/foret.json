@@ -1,9 +1,22 @@
 {
-  "_doc": "État des accès en forêt, affiché sur les pages « Fermetures et risque incendie » (FR + EN) et dans l'avertissement des pages spots, navette et débuter. miseAJour = date AAAA-MM-JJ affichée « Mise à jour le … » : la changer après chaque vérification sur la carte de l'ONF. avertissement = false pour retirer l'avertissement des autres pages quand tout est rouvert.",
+  "_doc": "PILOTAGE DES FERMETURES EN FORÊT. Tout rouvrir : fermeturesActives = false (les spots redeviennent réservables partout, les avertissements disparaissent). Rouvrir un seul spot : son « ferme » = false. Changer aussi miseAJour (date AAAA-MM-JJ affichée sur la page Fermetures). arrete = date de l'arrêté préfectoral et dernier jour annoncé ; rien ne rouvre tout seul à cette date. secteursFermes.destination = id de navette.destinations dans tarifs.json : la destination n'est plus réservable quand tous ses spots listés ici sont fermés (partiel = true : une partie seulement est fermée, la destination reste réservable).",
+  "fermeturesActives": true,
   "miseAJour": "2026-12-22",
-  "avertissement": true,
+  "arrete": { "date": "2026-08-28", "fin": "2027-09-01" },
+  "secteursFermes": [
+    { "nom": "91.1", "destination": "trois-pignons", "ferme": true },
+    { "nom": "95.2", "destination": "trois-pignons", "ferme": true },
+    { "nom": "Cul de Chien", "destination": "trois-pignons", "ferme": true },
+    { "nom": "Roche aux Sabots", "destination": "trois-pignons", "ferme": true },
+    { "nom": "Apremont", "destination": "cuvier-apremont", "ferme": true, "partiel": true, "parties": ["Belvédère", "Est", "Fond des Gorges", "Haut des Gorges", "Mare aux Biches", "Portes du Désert", "Vallon de la Solitude", "Vallon de Sully"] }
+  ],
+  "rouverts": ["Rocher de Corne-Biche"],
   "situation": {
     "fr": "La forêt est ouverte, sauf les zones brûlées en juillet 2026 et leurs abords, encore interdits par arrêté préfectoral. Dans son point du 23 octobre 2026, l'ONF parle d'environ 10 % de la forêt fermée au public.",
     "en": "The forest is open, except for the areas burnt in July 2026 and their surroundings, which are still off limits by order of the prefect. In its update of 23 October 2026, the ONF says about 10% of the forest is closed to the public."
+  },
+  "situationOuverte": {
+    "fr": "Aucune fermeture connue sur les spots desservis par la navette. Vérifie quand même la carte de l'ONF avant de partir.",
+    "en": "We know of no closure on the areas our shuttle serves. Do check the ONF map before you travel."
   }
 }

@@ -1,4 +1,4 @@
-export default ({ P, a, ext, eur, mark, figure, ctas, related, guideCards, shuttlePriceText, fireNote, versLangue }) => ({
+export default ({ P, a, ext, eur, mark, figure, ctas, related, guideCards, shuttlePriceText, fireNote, versLangue, siFerme, spotFerme, lienFerme }) => ({
   title: "First time bouldering in Fontainebleau",
   description: "First trip to Font? How the colour circuits work, how to pick an area, what gear to bring and the sandstone rules, explained simply.",
   h1: "First time bouldering in Fontainebleau: where to go and what to bring",
@@ -43,7 +43,7 @@ export default ({ P, a, ext, eur, mark, figure, ctas, related, guideCards, shutt
     <h2>Which area for your first time?</h2>
     <p>Almost every major area in Font has easy circuits. The choice mostly depends on the atmosphere you're after and the shuttle budget for your group. A few pointers among the areas we often drive climbers to:</p>
     <ul>
-      <li><strong>Roche aux Sabots</strong> (Trois Pignons): compact boulders and accessible circuits, often recommended for progressing. Shuttle: ${shuttlePriceText("trois-pignons")}.</li>
+      <li><strong>Roche aux Sabots</strong> (Trois Pignons): compact boulders and accessible circuits, often recommended for progressing. ${spotFerme("Roche aux Sabots") ? lienFerme() : `Shuttle: ${shuttlePriceText("trois-pignons")}`}.</li>
       <li><strong>Apremont</strong>: a big jumble of boulders near Barbizon, with circuits for every level. Shuttle: ${shuttlePriceText("cuvier-apremont")}.</li>
       <li><strong>Rocher Canon</strong>: in the north of the forest, popular for its varied circuits and pine-wood feel. Shuttle: ${shuttlePriceText("canon-saint-germain")}.</li>
       <li><strong>Bas Cuvier</strong>: the historic birthplace of bouldering, very busy, with sometimes polished sandstone. Worth a visit, with care. Shuttle: ${shuttlePriceText("cuvier-apremont")}.</li>

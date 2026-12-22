@@ -35,7 +35,7 @@
     closedDay: "Fermé", closedList: "Jours de fermeture : ",
     plusShuttle: "navette à confirmer", plusEarly: "supplément avant {h} à confirmer", onRequest: "sur demande",
     climber1: "grimpeur", climberN: "grimpeurs", ref: "Réf.", confirm: "Merci de me confirmer la dispo 🙏",
-    other: "autre spot", otherUi: "Autre spot, prix à confirmer", choose: "Choisis un spot", unknown: "Je ne sais pas encore",
+    shut: "fermé", other: "autre spot", otherUi: "Autre spot, prix à confirmer", choose: "Choisis un spot", unknown: "Je ne sais pas encore",
     dayNo: "Jour", dest: "Spot", outUi: "Départ vers les blocs", backUi: "Retour à la gare", what: "Ce jour-là",
     copy: "Copier sur les jours suivants", copied: "Copié ✓", kept: "pads gardés", early: "départ avant {h}", late: "retour après {h}",
     std: "Horaires standards : départs {a}, retours {b}.", pickSpot: "spot à choisir",
@@ -62,7 +62,7 @@
     closedDay: "Closed", closedList: "Closed on: ",
     plusShuttle: "shuttle to confirm", plusEarly: "before-{h} supplement to confirm", onRequest: "on request",
     climber1: "climber", climberN: "climbers", ref: "Ref.", confirm: "Could you confirm availability? 🙏",
-    other: "another area", otherUi: "Another area, price to confirm", choose: "Choose an area", unknown: "I don't know yet",
+    shut: "closed", other: "another area", otherUi: "Another area, price to confirm", choose: "Choose an area", unknown: "I don't know yet",
     dayNo: "Day", dest: "Area", outUi: "Departure to the boulders", backUi: "Return to the station", what: "On this day",
     copy: "Copy to the following days", copied: "Copied ✓", kept: "pads kept", early: "departure before {h}", late: "return after {h}",
     std: "Standard times: departures {a}, returns {b}.", pickSpot: "area to choose",
@@ -294,7 +294,9 @@
     var h = '<option value="">' + T.choose + "</option>", sect = null;
     CFG.dest.forEach(function (d) {
       if (d.secteur !== sect) { h += (sect === null ? "" : "</optgroup>") + '<optgroup label="' + (FR ? "Secteur " : "Zone ") + d.secteur + '">'; sect = d.secteur; }
-      h += '<option value="' + d.id + '">' + esc(d.name + " · " + eur(d.prix[stationId])) + "</option>";
+      /* spots fermés (data/foret.json) : visibles mais impossibles à choisir */
+      h += '<option value="' + d.id + '"' + (d.ferme ? " disabled" : "") + ">" + esc(d.name + " · " + (d.ferme ? T.shut : eur(d.prix[stationId]))) + "</option>";
+      if (d.partie) h += '<option value="" disabled>' + esc(d.partie + " · " + T.shut) + "</option>";
     });
     return h + "</optgroup>" + '<option value="autre">' + T.otherUi + "</option>";
   }
@@ -455,7 +457,7 @@
         step("fields");
         if (o.station) f.station.value = o.station;
         if (o.shuttle) S.days[0].mode = "both";
-        if (o.dest) S.days[0].dest = o.dest;
+        if (o.dest && !(find(CFG.dest, o.dest) || {}).ferme) S.days[0].dest = o.dest;
         render();
       },
       focus: function () { $('[aria-pressed="true"]').focus(); }

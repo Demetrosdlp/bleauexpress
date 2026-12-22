@@ -1,4 +1,4 @@
-export default ({ P, C, a, eur, eurDec, mark, figure, ctas, trainLine, todo, related, shuttleGrid, dest, fireNote }) => {
+export default ({ P, C, a, eur, eurDec, mark, figure, ctas, trainLine, todo, related, shuttleGrid, dest, fireNote, siFerme }) => {
   const fr2 = dest("franchard").prix["bois-le-roi"], cn = dest("canon-saint-germain").prix["melun"];
   return {
   title: `Bouldering shuttle Fontainebleau from €${P.navette} | BleauExpress`,
@@ -28,7 +28,7 @@ export default ({ P, C, a, eur, eurDec, mark, figure, ctas, trainLine, todo, rel
         <li><strong>Up to ${P.grimpeurs} climbers</strong> per trip.</li>
         <li><strong>Crash pads carried</strong>: yours or the ones you rent from us.</li>
         <li><strong>From all 3 stations</strong>: Melun, Bois-le-Roi and Fontainebleau-Avon.</li>
-        <li><strong>To every area</strong> in the forest, right to the boulders.</li>
+        <li><strong>To every open area</strong> in the forest, right to the boulders.</li>
         <li><strong>A lunchtime snack</strong> on request when you book.</li>
       </ul>
     </div>
@@ -90,7 +90,7 @@ export default ({ P, C, a, eur, eurDec, mark, figure, ctas, trainLine, todo, rel
   <div class="wrap">
     <div class="sec-h">${mark("blue", "3")}<h2>Where the shuttle takes you</h2></div>
     ${fireNote()}
-    <p>Every area is reachable from all 3 stations: Rocher Canon, Rocher Saint-Germain, Bas Cuvier, Apremont, Franchard, Rocher des Demoiselles, Drei Zinnen, Bois Rond, Canche aux Merciers, Rocher de la Reine, the Trois Pignons (91.1, 95.2, Roche aux Sabots, Cul de Chien), Beauvais, Dame Jouanne, the Elephant, Rocher Gréau, Petit Bois, Calvaire… More on our ${a("spots", "Fontainebleau bouldering areas")} page.</p>
+    <p>Every open area is reachable from all 3 stations: Rocher Canon, Rocher Saint-Germain, Bas Cuvier, Apremont, Franchard, Rocher des Demoiselles, Drei Zinnen, Bois Rond, Canche aux Merciers, Rocher de la Reine, 91.1${siFerme("91.1")}, 95.2${siFerme("95.2")}, Roche aux Sabots${siFerme("Roche aux Sabots")} and Cul de Chien${siFerme("Cul de Chien")} in the Trois Pignons, Beauvais, Dame Jouanne, the Elephant, Rocher Gréau, Petit Bois, Calvaire… More on our ${a("spots", "Fontainebleau bouldering areas")} page.</p>
     ${ctas({ label: "Book the shuttle", navette: true })}
     ${related([["pilier", "Crash pad rental Fontainebleau"], ["spots", "Bouldering areas"], ["faq", "FAQ"], ["responsable", "Responsible climbing"], ["gSansVoiture", "Bouldering in Font without a car"], ["gPads", "How many crash pads do you need?"]])}
   </div>

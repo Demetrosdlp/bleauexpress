@@ -1,4 +1,4 @@
-export default ({ P, C, url, a, eur, mark, img, figure, priceTable, icon, ctas, trainLine, stationCards, map, bookBtn, usps }) => ({
+export default ({ P, C, url, a, eur, mark, img, figure, priceTable, icon, ctas, trainLine, stationCards, map, bookBtn, usps, siFerme }) => ({
   title: "Crash pad rental & bouldering shuttle Fontainebleau",
   description: `Crash pad at the station, shuttle to the boulders, no cash deposit, free cancellation. Bouldering in Fontainebleau without a car, from €${P.min}/day.`,
   schema: ["location", "navette"],
@@ -68,7 +68,7 @@ export default ({ P, C, url, a, eur, mark, img, figure, priceTable, icon, ctas, 
     <div class="sec-h">${mark("white", "5")}<h2>Where to boulder in Font?</h2></div>
     <div class="two">
       <div class="prose">
-        <p>Bas Cuvier, the birthplace of bouldering, where the first marked circuit was created in 1947. The Apremont and Franchard gorges, Rocher Canon, Rocher Saint-Germain, Calvaire. Further out, the Trois Pignons with 95.2, Cul de Chien, Roche aux Sabots, Canche aux Merciers and Bois Rond, plus the famous Elephant boulder. Every area is reachable by shuttle from all three stations.</p>
+        <p>Bas Cuvier, the birthplace of bouldering, where the first marked circuit was created in 1947. The Apremont and Franchard gorges, Rocher Canon, Rocher Saint-Germain, Calvaire. Further out, the Trois Pignons with 95.2${siFerme("95.2")}, Cul de Chien${siFerme("Cul de Chien")}, Roche aux Sabots${siFerme("Roche aux Sabots")}, Canche aux Merciers and Bois Rond, plus the famous Elephant boulder. Every open area is reachable by shuttle from all three stations.</p>
         <p>New to bouldering? You'll find easy circuits and low boulders to learn how to fall safely on a pad. Experienced? There's enough here for a lifetime of trips. We recommend the Boolder app and bleau.info to choose a circuit, and our ${a("spots", "Fontainebleau bouldering areas")} page to get started. To pick the right day, read the ${a("gMeteo", "best time to climb in Fontainebleau")} and check the ${a("fermetures", "closed areas")}.</p>
         <p>Fontainebleau sandstone is fragile. Before your first session, take two minutes to read our tips on ${a("responsable", "responsible bouldering in Fontainebleau")}: no climbing on wet rock, carry your pad and never drag it, go easy on chalk, and leave no trace.</p>
       </div>

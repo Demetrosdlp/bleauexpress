@@ -1,4 +1,4 @@
-export default ({ a, ext, mark, ctas, related, foretDate, FORET, CARTE_ONF }) => ({
+export default ({ a, ext, mark, ctas, related, foretDate, FORET, CARTE_ONF, FERMES, listeFermes, jourLong }) => ({
   title: "Fontainebleau : fermetures et risque incendie",
   description: "Forêt de Fontainebleau fermée ou ouverte ? Où trouver l'info officielle de l'ONF, et ce qui se passe pour ta réservation : décalée ou annulée sans frais.",
   h1: "Fermetures et risque incendie en forêt de Fontainebleau",
@@ -10,7 +10,7 @@ export default ({ a, ext, mark, ctas, related, foretDate, FORET, CARTE_ONF }) =>
     <h1>Fermetures et risque incendie en forêt de Fontainebleau</h1>
     <p class="lead">Quand le risque d'incendie est élevé, l'accès à la forêt peut être limité ou interdit. C'est arrivé à l'été 2026. Avant chaque sortie, prends une minute pour vérifier, et si c'est fermé, ta réservation se décale ou s'annule sans frais.</p>
     <p class="mono"><strong>Mise à jour le <time datetime="${FORET.miseAJour}">${foretDate}</time></strong></p>
-    <div class="callout warn"><p><strong>La situation :</strong> ${FORET.situation.fr}</p></div>
+    <div class="callout warn"><p><strong>La situation :</strong> ${(FERMES.length ? FORET.situation : FORET.situationOuverte).fr}${FERMES.length ? ` L'arrêté date du <strong>${jourLong(FORET.arrete.date)}</strong> et la fermeture court <strong>jusqu'au ${jourLong(FORET.arrete.fin)}</strong>.` : ""}</p></div>
     <p><a class="btn btn-main" href="${CARTE_ONF}" rel="noopener" target="_blank">Voir la carte officielle de l'ONF</a></p>
     <p class="small">Cette page donne un repère, pas l'état en temps réel. Seules la carte de l'ONF, les arrêtés de la préfecture et la signalisation sur place font foi.</p>
   </div>
@@ -20,10 +20,14 @@ export default ({ a, ext, mark, ctas, related, foretDate, FORET, CARTE_ONF }) =>
   <div class="wrap narrow prose">
     <h2>Ce qui s'est passé à l'été 2026</h2>
     <p>D'après l'${ext("https://www.onf.fr/vivre-la-foret/+/2d66::feux-foret-fontainebleau-faisons-le-point.html", "Office national des forêts")}, des incendies se sont déclarés les 12 et 13 juillet 2026 dans les forêts des Trois-Pignons et de Fontainebleau. Ils ont touché 1 960 hectares. Le massif a été fermé pendant plusieurs semaines, puis a rouvert en grande partie le 22 août.</p>
-    <p>Les zones brûlées et leurs abords restent interdits par arrêté préfectoral. La raison est simple : le feu a détruit les racines, et des arbres qui semblent intacts peuvent tomber sans prévenir, longtemps après l'incendie.</p>
+    ${FERMES.length ? `<p>Les zones brûlées et leurs abords sont interdits par l'arrêté préfectoral du ${jourLong(FORET.arrete.date)}, jusqu'au ${jourLong(FORET.arrete.fin)}. La raison est simple : le feu a détruit les racines, et des arbres qui semblent intacts peuvent tomber sans prévenir, longtemps après l'incendie.</p>` : ""}
 
     <h2>Quels secteurs d'escalade sont concernés ?</h2>
-    <p>Une partie des Trois Pignons et d'Apremont est touchée, dont 91.1, 95.2, Cul de Chien et la Roche aux Sabots. La liste évolue au fil des travaux. Pour savoir si un secteur précis est ouvert :</p>
+    ${FERMES.length ? `<p>Parmi les spots de notre navette, ceux-ci sont fermés et ne peuvent pas être réservés :</p>
+    <ul>${listeFermes().map((x) => `<li>${x}</li>`).join("")}</ul>
+    <p>D'autres secteurs des Trois Pignons sont fermés eux aussi.</p>` : "<p>Aucun spot de notre navette n'est signalé fermé.</p>"}
+    ${FORET.rouverts.length ? `<p><strong>Déjà rouvert :</strong> ${FORET.rouverts.join(", ")}, aux Trois Pignons.</p>` : ""}
+    <p>La liste évolue au fil des travaux. Pour savoir si un secteur précis est ouvert :</p>
     <ul>
       <li>la ${ext(CARTE_ONF, "carte des secteurs ouverts et fermés")} de l'ONF ;</li>
       <li>la page « Secteurs » de ${ext("https://bleau.info/areas_by_region", "bleau.info")}, qui signale les sites d'escalade fermés.</li>

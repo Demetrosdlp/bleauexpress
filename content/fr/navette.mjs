@@ -1,4 +1,4 @@
-export default ({ P, T, url, a, eur, eurDec, mark, figure, icon, ctas, trainLine, todo, related, bookBtn, C, shuttleGrid, dest, fireNote }) => {
+export default ({ P, T, url, a, eur, eurDec, mark, figure, icon, ctas, trainLine, todo, related, bookBtn, C, shuttleGrid, dest, fireNote, siFerme }) => {
   const fr2 = dest("franchard").prix["bois-le-roi"], cn = dest("canon-saint-germain").prix["melun"];
   return {
   title: `Navette escalade Fontainebleau dès ${P.navette} € | BleauExpress`,
@@ -28,7 +28,7 @@ export default ({ P, T, url, a, eur, eurDec, mark, figure, icon, ctas, trainLine
         <li><strong>Jusqu'à ${P.grimpeurs} grimpeurs</strong> par trajet.</li>
         <li><strong>Le transport des crash pads</strong> : les tiens ou ceux que tu loues chez nous.</li>
         <li><strong>Au départ des 3 gares</strong> : Melun, Bois-le-Roi et Fontainebleau-Avon.</li>
-        <li><strong>Vers tous les spots</strong> de la forêt, au pied des blocs.</li>
+        <li><strong>Vers tous les spots ouverts</strong> de la forêt, au pied des blocs.</li>
         <li><strong>Un encas possible le midi</strong>, à demander en réservant.</li>
       </ul>
     </div>
@@ -90,7 +90,7 @@ export default ({ P, T, url, a, eur, eurDec, mark, figure, icon, ctas, trainLine
   <div class="wrap">
     <div class="sec-h">${mark("blue", "3")}<h2>Où la navette t'emmène</h2></div>
     ${fireNote()}
-    <p>Tous les spots sont accessibles depuis les 3 gares : Rocher Canon, Rocher Saint-Germain, Bas Cuvier, Apremont, Franchard, Rocher des Demoiselles, Drei Zinnen, Bois Rond, Canche aux Merciers, Rocher de la Reine, les Trois Pignons (91.1, 95.2, Roche aux Sabots, Cul de Chien), Beauvais, la Dame Jouanne, L'Éléphant, Rocher Gréau, Petit Bois, Calvaire… Plus de détails sur la page ${a("spots", "spots d'escalade à Fontainebleau")}.</p>
+    <p>Tous les spots ouverts sont accessibles depuis les 3 gares : Rocher Canon, Rocher Saint-Germain, Bas Cuvier, Apremont, Franchard, Rocher des Demoiselles, Drei Zinnen, Bois Rond, Canche aux Merciers, Rocher de la Reine, le 91.1${siFerme("91.1")}, le 95.2${siFerme("95.2")}, la Roche aux Sabots${siFerme("Roche aux Sabots")} et Cul de Chien${siFerme("Cul de Chien")} aux Trois Pignons, Beauvais, la Dame Jouanne, L'Éléphant, Rocher Gréau, Petit Bois, Calvaire… Plus de détails sur la page ${a("spots", "spots d'escalade à Fontainebleau")}.</p>
     ${ctas({ label: "Réserver la navette", navette: true })}
     ${related([["pilier", "Location crash pad Fontainebleau"], ["spots", "Spots d'escalade"], ["faq", "FAQ"], ["responsable", "Grimper responsable"], ["gSansVoiture", "Grimper à Fontainebleau sans voiture"], ["gPads", "Combien de crash pads prendre ?"]])}
   </div>

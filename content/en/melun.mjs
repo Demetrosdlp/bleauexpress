@@ -1,4 +1,4 @@
-export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, trainLine, stationCards, todo, related }) => ({
+export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, trainLine, stationCards, todo, related, siFerme }) => ({
   title: `Crash pad rental Melun station: €${P.melun}/day`,
   description: `Rent a crash pad for €${P.melun}/day at Melun train station, our lowest price. The easy way to go bouldering in Fontainebleau without a car. Book by phone.`,
   h1: "Crash pad rental at Melun station",
@@ -39,7 +39,7 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
   <div class="wrap two">
     <div class="prose">
       <div class="sec-h">${mark("red", "3")}<h2>Bouldering areas from Melun</h2></div>
-      <p>Melun lies north of the Fontainebleau forest. From the station, the BleauExpress shuttle takes you to <strong>every area</strong>: Bas Cuvier, Apremont, Franchard, Rocher Canon, Rocher Saint-Germain, Calvaire, and the Trois Pignons with 95.2, Cul de Chien or Roche aux Sabots. Your station doesn't limit your choice: pick an area and we'll take you there.</p>
+      <p>Melun lies north of the Fontainebleau forest. From the station, the BleauExpress shuttle takes you to <strong>every open area</strong>: Bas Cuvier, Apremont, Franchard, Rocher Canon, Rocher Saint-Germain, Calvaire, and the Trois Pignons with 95.2${siFerme("95.2")}, Cul de Chien${siFerme("Cul de Chien")} or Roche aux Sabots${siFerme("Roche aux Sabots")}. Your station doesn't limit your choice: pick an open area and we'll take you there.</p>
       <p>To plan your day, open Boolder or bleau.info and pick a circuit that suits your level. Our ${a("spots", "Fontainebleau bouldering areas")} page covers the classics.</p>
 
       <h2>A typical day from Melun</h2>

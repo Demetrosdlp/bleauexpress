@@ -72,6 +72,15 @@ function promoConditions(p, lang) {
 const FORET = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "foret.json"), "utf8"));
 if (!/^\d{4}-\d{2}-\d{2}$/.test(FORET.miseAJour) || isNaN(new Date(FORET.miseAJour))) throw new Error("foret.json : miseAJour doit être une date AAAA-MM-JJ");
 if (!FORET.situation?.fr || !FORET.situation?.en) throw new Error("foret.json : situation.fr et situation.en sont obligatoires");
+for (const k of ["date", "fin"]) if (!/^\d{4}-\d{2}-\d{2}$/.test(FORET.arrete?.[k])) throw new Error("foret.json : arrete." + k + " doit être une date AAAA-MM-JJ");
+if (typeof FORET.fermeturesActives !== "boolean" || !FORET.situationOuverte?.fr || !FORET.situationOuverte?.en) throw new Error("foret.json : fermeturesActives (true/false) et situationOuverte (fr, en) sont obligatoires");
+for (const s of FORET.secteursFermes) if (!s.nom || typeof s.ferme !== "boolean" || !T.navette.destinations.some((d) => d.id === s.destination)) throw new Error("foret.json : spot « " + s.nom + " » (ferme = true/false, destination connue de tarifs.json)");
+const FERMES = FORET.fermeturesActives ? FORET.secteursFermes.filter((s) => s.ferme) : [];
+const spotFerme = (nom) => FERMES.find((s) => s.nom === nom && !s.partiel);
+/* destination non réservable : tous ses spots suivis dans foret.json sont entièrement fermés */
+const destFermee = (id) => { const l = FORET.secteursFermes.filter((s) => s.destination === id && !s.partiel); return l.length > 0 && l.every((s) => FERMES.includes(s)); };
+const partieFermee = (id) => FERMES.find((s) => s.destination === id && s.partiel);
+const DEST_OUVERTES = T.navette.destinations.filter((d) => !destFermee(d.id));
 const H = T.navette.horaires;
 if (!(T.remise_forfait >= 0 && T.remise_forfait < 100)) throw new Error("tarifs.json : remise_forfait doit être un nombre de 0 à 99 (en %)");
 /* Raccourcis de prix utilisés dans les contenus */
@@ -79,8 +88,8 @@ const P = {
   melun: G["melun"].prix, bois: G["bois-le-roi"].prix, avon: G["fontainebleau-avon"].prix,
   min: Math.min(...Object.values(G).map((g) => g.prix)), max: Math.max(...Object.values(G).map((g) => g.prix)),
   option: T.location.optionBrosseTopo.prix,
-  navette: Math.min(...T.navette.destinations.flatMap((d) => Object.values(d.prix))),
-  navetteMax: Math.max(...T.navette.destinations.flatMap((d) => Object.values(d.prix))),
+  navette: Math.min(...DEST_OUVERTES.flatMap((d) => Object.values(d.prix))),
+  navetteMax: Math.max(...DEST_OUVERTES.flatMap((d) => Object.values(d.prix))),
   hors: T.navette.supplementHorsHoraires, tard: T.navette.supplementRetourApres1930,
   pads: T.stock.crashPads, grimpeurs: T.navette.grimpeursMax,
   /* plusieurs jours : jour supplémentaire et prix d'un week-end (2 jours) par gare */
@@ -293,7 +302,7 @@ function makeCtx(lang, pageId) {
   ];
   const map = () => `<figure class="map-box">
 <svg viewBox="0 0 520 420" role="img" aria-labelledby="map-t-${lang}">
-<title id="map-t-${lang}">${tr(lang, "Carte schématique : la ligne R depuis Paris dessert les gares de Melun, Bois-le-Roi et Fontainebleau-Avon, en bordure de la forêt de Fontainebleau. La navette BleauExpress relie les trois gares à tous les sites de bloc.", "Schematic map: line R from Paris serves Melun, Bois-le-Roi and Fontainebleau-Avon stations, on the edge of the Fontainebleau forest. The BleauExpress shuttle links all three stations to every bouldering area.")}</title>
+<title id="map-t-${lang}">${tr(lang, "Carte schématique : la ligne R depuis Paris dessert les gares de Melun, Bois-le-Roi et Fontainebleau-Avon, en bordure de la forêt de Fontainebleau. La navette BleauExpress relie les trois gares aux sites de bloc ouverts.", "Schematic map: line R from Paris serves Melun, Bois-le-Roi and Fontainebleau-Avon stations, on the edge of the Fontainebleau forest. The BleauExpress shuttle links all three stations to the open bouldering areas.")}</title>
 <defs><filter id="hand-${lang}"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
 <pattern id="trees-${lang}" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M8 3l4 8H4z" fill="none" stroke="#2e5e32" stroke-width="1" opacity=".5"/></pattern></defs>
 <g filter="url(#hand-${lang})" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -314,7 +323,7 @@ ${SPOTS.map(([n, x, y]) => `<path d="M${x} ${y} l7-12 7 12z" fill="#d8c6a0" stro
 <g font-family="Courier Prime, monospace" font-size="12" fill="currentColor"><path d="M410 372 h30" stroke="#e2621b" stroke-width="2" stroke-dasharray="6 6"/><text x="446" y="376">${tr(lang, "navette", "shuttle")}</text>
 <g transform="translate(480 330)" text-anchor="middle"><path d="M0-22 L5 0 L0-6 L-5 0Z"/><text y="14">N</text></g></g>
 </svg>
-<figcaption class="map-legend">${tr(lang, "Schéma dessiné à la main, pas à l'échelle, positions indicatives. Tous les spots sont accessibles en navette depuis les 3 gares.", "Hand-drawn sketch, not to scale, approximate positions. Every area is reachable by shuttle from all 3 stations.")}</figcaption>
+<figcaption class="map-legend">${tr(lang, "Schéma dessiné à la main, pas à l'échelle, positions indicatives. Les spots ouverts sont accessibles en navette depuis les 3 gares.", "Hand-drawn sketch, not to scale, approximate positions. Open areas are reachable by shuttle from all 3 stations.")}</figcaption>
 </figure>`;
 
   /* Navette : grille gare × destination (data/tarifs.json → navette.destinations) */
@@ -332,13 +341,22 @@ ${SPOTS.map(([n, x, y]) => `<path d="M${x} ${y} l7-12 7 12z" fill="#d8c6a0" stro
   };
   const dec = (n) => { const v = Math.round(n * 100) / 100; const s = Number.isInteger(v) ? String(v) : v.toFixed(2); return lang === "en" ? s : s.replace(".", ","); };
   const eurDec = (n) => (lang === "en" ? `€${dec(n)}` : `${dec(n)} €`);
+  /* Fermetures (data/foret.json) */
+  const jourLong = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).replace(/^1 /, lang === "fr" ? "1er " : "1 ");
+  const nomPartie = (s) => tr(lang, s.nom + ", partie brûlée", s.nom + ", burnt part", s.nom);
+  const texteFerme = () => lang === "fr" ? `Fermé — arrêté préfectoral jusqu'au ${jourLong(FORET.arrete.fin)}` : `Closed — prefect's order until ${jourLong(FORET.arrete.fin)}`;
+  const lienFerme = () => `<a class="ferme" href="${url("fermetures")}">${texteFerme()}</a>`;
+  /* « (fermé) » après un nom de spot dans une phrase ; vide quand le spot est ouvert */
+  const siFerme = (nom) => spotFerme(nom) ? ` (<a href="${url("fermetures")}">${tr(lang, "fermé", "closed")}</a>)` : "";
+  const ligneFermee = (nom, n) => `<tr class="off"><th scope="row">${nom}</th><td colspan="${n}">${lienFerme()}</td></tr>`;
+  const listeFermes = () => FERMES.map((s) => s.partiel ? `${nomPartie(s)}${s.parties?.length ? " (" + s.parties.join(", ") + ")" : ""}` : s.nom);
   const shuttleGrid = () => {
     const short = { melun: "Melun", "bois-le-roi": "Bois-<br>le-Roi", "fontainebleau-avon": "Fontaine-<br>bleau-Avon" };
     const cols = T.location.ordreGares;
     const body = [1, 2, 3, 4].map((n) => {
       const ds = DEST.filter((d) => d.secteur === n);
       if (!ds.length) return "";
-      return `<tbody><tr class="sect"><th colspan="${cols.length + 1}" scope="rowgroup"><span class="lbl">${sector(n)}<span>${tr(lang, "Secteur", "Zone")} ${n}</span></span></th></tr>${ds.map((d) => `<tr><th scope="row">${d.nom}</th>${cols.map((k) => `<td class="price">${prixPromo("navette", d.prix[k])}</td>`).join("")}</tr>`).join("")}</tbody>`;
+      return `<tbody><tr class="sect"><th colspan="${cols.length + 1}" scope="rowgroup"><span class="lbl">${sector(n)}<span>${tr(lang, "Secteur", "Zone")} ${n}</span></span></th></tr>${ds.map((d) => (destFermee(d.id) ? ligneFermee(d.nom, cols.length) : `<tr><th scope="row">${d.nom}</th>${cols.map((k) => `<td class="price">${prixPromo("navette", d.prix[k])}</td>`).join("")}</tr>`) + (partieFermee(d.id) ? ligneFermee(nomPartie(partieFermee(d.id)), cols.length) : "")).join("")}</tbody>`;
     }).join("");
     return `<div class="topo-scroll"><table class="topo topo-grid"><caption>${lang === "fr" ? `Navette · prix par groupe (1 à ${P.grimpeurs} grimpeurs), aller-retour, selon la gare de départ` : `Shuttle · price per group (1–${P.grimpeurs} climbers), return trip, by departure station`}</caption>
 <thead><tr><th scope="col">${tr(lang, "Spot", "Area")}</th>${cols.map((k) => `<th scope="col" class="price">${short[k]}</th>`).join("")}</tr></thead>${body}</table></div>${promoNote("navette")}`;
@@ -354,13 +372,13 @@ ${SPOTS.map(([n, x, y]) => `<path d="M${x} ${y} l7-12 7 12z" fill="#d8c6a0" stro
     ["cal", tr(lang, "Annulation gratuite", "Free cancellation", "Kostenlos stornierbar"), tr(lang, "par simple message", "just send a message", "eine Nachricht genügt")]
   ].map(([i, t, d]) => `<li>${icon(i)}<span><b>${t}</b><small>${d}</small></span></li>`).join("")}</ul>`;
   const CARTE_ONF = "https://www.onf.fr/vivre-la-foret/enjeux-foret/feux-foret/+/2d9a::foret-de-fontainebleau-carte-des-sentiers-et-routes-forestieres-accessibles.html";
-  const foretDate = new Date(FORET.miseAJour + "T12:00:00Z").toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).replace(/^1 /, lang === "fr" ? "1er " : "1 ");
-  const fireNote = () => !FORET.avertissement ? "" : `<div class="callout warn"><p><strong>${tr(lang, "Secteurs fermés après l'incendie de juillet 2026.", "Areas closed after the July 2026 fires.")}</strong> ${tr(lang, "Une partie des Trois Pignons (91.1, 95.2, Cul de Chien, Roche aux Sabots…) et d'Apremont est interdite d'accès par arrêté préfectoral. Vérifie avant de choisir ton spot :", "Parts of the Trois Pignons (91.1, 95.2, Cul de Chien, Roche aux Sabots…) and of Apremont are off limits by order of the prefect. Check before you choose an area:")} ${a("fermetures", tr(lang, "fermetures et risque incendie", "closures and fire risk"))}.</p></div>`;
+  const foretDate = jourLong(FORET.miseAJour);
+  const fireNote = () => !FERMES.length ? "" : `<div class="callout warn"><p><strong>${tr(lang, "Secteurs fermés après les incendies de juillet 2026.", "Areas closed after the July 2026 fires.")}</strong> ${tr(lang, `Accès interdit par arrêté préfectoral jusqu'au ${jourLong(FORET.arrete.fin)} : ${FERMES.map((s) => s.partiel ? nomPartie(s) : s.nom).join(" ; ")}. Les autres spots de la navette restent réservables. Le détail :`, `Off limits by order of the prefect until ${jourLong(FORET.arrete.fin)}: ${FERMES.map((s) => s.partiel ? nomPartie(s) : s.nom).join("; ")}. You can still book the shuttle to the other areas. Details:`)} ${a("fermetures", tr(lang, "fermetures et risque incendie", "closures and fire risk"))}.</p></div>`;
 
   const guideCards = (except) => `<div class="cards cards-3">${Object.entries(GUIDES).filter(([id, g]) => id !== except && g[lang]).map(([id, g]) => `<a class="card" href="${url(id)}"><span class="card-top">${mark("black", "G")}<b class="mono">${tr(lang, "Guide", "Guide")}</b></span><span class="card-t">${g[lang][0]}</span><span class="card-s">${g[lang][1]}</span></a>`).join("")}</div>`;
   const related = (ids, title) => `<nav class="related" aria-label="${title || (tr(lang, "À voir aussi", "See also"))}"><h2 class="h-small">${title || (tr(lang, "À voir aussi", "See also"))}</h2><ul>${ids.map(([id, label]) => `<li>${a(id, label)}</li>`).join("")}</ul></nav>`;
 
-  return { lang, l, T, P, goatcounter: DESK.goatcounter, G, C, url, a, ext, eur, todo, mark, img, figure, placeholder, priceTable, icon, bookBtn, bookAttrs, waBtn, callBtn, ctas, trainLine, stationCards, map, related, usps, fireNote, foretDate, FORET, CARTE_ONF, versLangue, guideCards, GUIDES, sector, stnMark, shuttlePriceText, shuttleGrid, shuttleFrom, dest, DEST, dec, eurDec, mapsUrl, rdvLink, PAGE_STATION, ICON_PHONE, ICON_WA, esc };
+  return { lang, l, T, P, goatcounter: DESK.goatcounter, G, C, url, a, ext, eur, todo, mark, img, figure, placeholder, priceTable, icon, bookBtn, bookAttrs, waBtn, callBtn, ctas, trainLine, stationCards, map, related, usps, fireNote, spotFerme, partieFermee, nomPartie, lienFerme, siFerme, listeFermes, jourLong, FERMES, foretDate, FORET, CARTE_ONF, versLangue, guideCards, GUIDES, sector, stnMark, shuttlePriceText, shuttleGrid, shuttleFrom, dest, DEST, dec, eurDec, mapsUrl, rdvLink, PAGE_STATION, ICON_PHONE, ICON_WA, esc };
 }
 
 /* ---------- JSON-LD ---------- */
@@ -412,7 +430,7 @@ function shuttleService(lang) {
     name: tr(lang, "Navette escalade gare → blocs de Fontainebleau", "Bouldering shuttle station → Fontainebleau boulders"),
     provider: { "@id": BIZ_ID },
     areaServed: ["Melun", "Bois-le-Roi", "Fontainebleau", "Avon"].map((n) => ({ "@type": "City", name: n })),
-    offers: { "@type": "AggregateOffer", priceCurrency: "EUR", lowPrice: P.navette, highPrice: P.navetteMax, offerCount: T.navette.destinations.length * T.location.ordreGares.length, availability: "https://schema.org/LimitedAvailability", description: lang === "fr" ? `Prix par groupe (1 à ${P.grimpeurs} grimpeurs), aller-retour, selon la gare et le spot` : `Price per group (1–${P.grimpeurs} climbers), return trip, depending on station and area`, url: SITE + R("navette", lang) }
+    offers: { "@type": "AggregateOffer", priceCurrency: "EUR", lowPrice: P.navette, highPrice: P.navetteMax, offerCount: DEST_OUVERTES.length * T.location.ordreGares.length, availability: "https://schema.org/LimitedAvailability", description: lang === "fr" ? `Prix par groupe (1 à ${P.grimpeurs} grimpeurs), aller-retour, selon la gare et le spot` : `Price per group (1–${P.grimpeurs} climbers), return trip, depending on station and area`, url: SITE + R("navette", lang) }
   };
 }
 
@@ -464,7 +482,7 @@ function layout(lang, id, page) {
       stdOut: H.aller.standards, stdBack: H.retour.standards, early: P.hors, late: P.tard,
       earlyBefore: H.supplementSiDepartAvant, requestBefore: H.surDemandeSiDepartAvant, lateAfter: H.supplementSiRetourApres
     },
-    dest: T.navette.destinations.map((d) => ({ id: d.id, name: d.nom, court: d.nom.replace(/\s*\(.*\)$/, ""), secteur: d.secteur, prix: d.prix }))
+    dest: T.navette.destinations.map((d) => ({ id: d.id, name: d.nom, court: d.nom.replace(/\s*\(.*\)$/, ""), secteur: d.secteur, prix: d.prix, ferme: destFermee(d.id), partie: partieFermee(d.id) ? partieFermee(d.id).nom + (bkLang === "fr" ? ", partie brûlée" : ", burnt part") : undefined }))
   });
 
   return `<!doctype html>

@@ -1,4 +1,5 @@
-export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, related, dest, shuttleFrom, shuttlePriceText, sector, bookAttrs, fireNote }) => {
+export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, related, dest, shuttleFrom, shuttlePriceText, sector, bookAttrs, fireNote, spotFerme, partieFermee, nomPartie, lienFerme }) => {
+  const carteFermee = (n, d, s) => `<li class="spot-item spot-off"><h3>${sector(s)} ${n}</h3>${d ? `<p>${d}</p>` : ""}<p class="spot-meta">${lienFerme()}</p></li>`;
   const spots = [
     ["Rocher Canon", "Au nord de la forêt, un massif apprécié pour ses circuits variés et son ambiance de pinède.", "canon-saint-germain"],
     ["Rocher Saint-Germain", "Un massif proche de la ville de Fontainebleau, pratique pour une session courte ou une demi-journée.", "canon-saint-germain"],
@@ -22,7 +23,7 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
   ];
   return {
     title: "Spots d'escalade à Fontainebleau : où grimper à Bleau ?",
-    description: "Bas Cuvier, Apremont, Franchard, Rocher Canon, 95.2, Éléphant… Les meilleurs spots de bloc de Fontainebleau accessibles en navette depuis la gare.",
+    description: "Bas Cuvier, Apremont, Franchard, Rocher Canon, Calvaire, Éléphant… Les meilleurs spots de bloc de Fontainebleau accessibles en navette depuis la gare.",
     h1: "Les spots d'escalade de Fontainebleau",
     crumb: "Spots d'escalade Fontainebleau",
     body: `
@@ -31,7 +32,7 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
     <div>
       <p class="kicker">${mark("white", "5")} Bloc · grès · forêt</p>
       <h1>Les spots d'escalade de Fontainebleau</h1>
-      <p class="lead">La forêt de Fontainebleau compte des centaines de sites de bloc. Voici ceux où on t'emmène, classés par secteur de navette (le prix dépend du secteur : voir la ${a("navette", "grille de la navette")}). Ils sont <strong>tous accessibles en navette depuis les 3 gares</strong> : Melun, Bois-le-Roi et Fontainebleau-Avon.</p>
+      <p class="lead">La forêt de Fontainebleau compte des centaines de sites de bloc. Voici ceux où on t'emmène, classés par secteur de navette (le prix dépend du secteur : voir la ${a("navette", "grille de la navette")}). Les spots ouverts sont <strong>accessibles en navette depuis les 3 gares</strong> : Melun, Bois-le-Roi et Fontainebleau-Avon.</p>
       ${fireNote()}
       ${ctas({ label: "Réserver navette + crash pad", navette: true })}
     </div>
@@ -56,7 +57,10 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
   <div class="wrap">
     <div class="sec-h">${mark("blue", "2")}<h2>Les autres spots où on t'emmène</h2></div>
     <ul class="spot-list">
-      ${spots.map(([n, d, id]) => { const s = id ? dest(id).secteur : null; return `<li class="spot-item"><h3>${s ? sector(s) : mark("white", "?")} ${n}</h3>${d ? `<p>${d}</p>` : ""}<p class="spot-meta">${s ? `Navette secteur ${s} · ${shuttlePriceText(id)}` : "Navette depuis les 3 gares · prix sur demande"} · <a ${bookAttrs({ navette: true, dest: id || "autre" })}>Réserver →</a></p></li>`; }).join("\n      ")}
+      ${spots.map(([n, d, id]) => {
+        if (spotFerme(n)) return carteFermee(n, d, dest(id).secteur);
+        const s = id ? dest(id).secteur : null; return `<li class="spot-item"><h3>${s ? sector(s) : mark("white", "?")} ${n}</h3>${d ? `<p>${d}</p>` : ""}<p class="spot-meta">${s ? `Navette secteur ${s} · ${shuttlePriceText(id)}` : "Navette depuis les 3 gares · prix sur demande"} · <a ${bookAttrs({ navette: true, dest: id || "autre" })}>Réserver →</a></p></li>`
+          + (n === partieFermee(id)?.nom ? carteFermee(nomPartie(partieFermee(id)), (partieFermee(id).parties || []).join(", "), s) : ""); }).join("\n      ")}
     </ul>
   </div>
 </section>

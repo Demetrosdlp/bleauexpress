@@ -1,4 +1,4 @@
-export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, trainLine, stationCards, todo, related }) => ({
+export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, trainLine, stationCards, todo, related, siFerme }) => ({
   title: `Crash pad rental Bois-le-Roi station: €${P.bois}/day`,
   description: `Pick up your crash pad at Bois-le-Roi station, on the train line from Paris Gare de Lyon, and head to the boulders. €${P.bois}/day, 7 days a week.`,
   h1: "Crash pad rental at Bois-le-Roi station",
@@ -39,7 +39,7 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
   <div class="wrap two">
     <div class="prose">
       <div class="sec-h">${mark("red", "3")}<h2>Bouldering from Bois-le-Roi</h2></div>
-      <p>From Bois-le-Roi station, the BleauExpress shuttle serves <strong>every bouldering area</strong>. Aim for northern classics like Rocher Canon, head to Apremont and Bas Cuvier, or go all the way to the Trois Pignons for 95.2, Canche aux Merciers or Bois Rond. Each ride is private, for up to ${P.grimpeurs} climbers, with pads in the boot.</p>
+      <p>From Bois-le-Roi station, the BleauExpress shuttle serves <strong>every open bouldering area</strong>. Aim for northern classics like Rocher Canon, head to Apremont and Bas Cuvier, or go all the way to the Trois Pignons for 95.2${siFerme("95.2")}, Canche aux Merciers or Bois Rond. Each ride is private, for up to ${P.grimpeurs} climbers, with pads in the boot.</p>
 
       <h2>Planning a group trip</h2>
       <p>Bois-le-Roi works well for groups. Say there are three of you: take two crash pads (${eur(2 * P.bois)} for the day) and the shuttle to the boulders. Two pads side by side cover the landing on most problems, and you take turns spotting. For taller boulders, a third pad is reassuring.</p>

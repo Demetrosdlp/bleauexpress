@@ -1,4 +1,4 @@
-export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable, icon, ctas, trainLine, stationCards, todo, related }) => ({
+export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable, icon, ctas, trainLine, stationCards, todo, related, siFerme }) => ({
   title: `Location crash pad Bois-le-Roi : retrait en gare, ${P.bois} €/j`,
   description: `Loue ton crash pad à la gare de Bois-le-Roi pour ${P.bois} €/jour et file grimper à Bleau sans voiture. Sangle incluse, 7j/7 de 8h à 20h. Réserve par téléphone.`,
   h1: "Location de crash pad à la gare de Bois-le-Roi",
@@ -39,7 +39,7 @@ export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable,
   <div class="wrap two">
     <div class="prose">
       <div class="sec-h">${mark("red", "3")}<h2>Grimper depuis Bois-le-Roi</h2></div>
-      <p>Depuis la gare de Bois-le-Roi, la navette BleauExpress dessert <strong>tous les sites de bloc</strong>. Tu peux viser les classiques du nord de la forêt comme le Rocher Canon, partir vers Apremont et le Bas Cuvier, ou pousser jusqu'aux Trois Pignons pour le 95.2, la Canche aux Merciers ou Bois Rond. Le trajet est privatisé, pour ${P.grimpeurs} grimpeurs maximum, avec les pads dans le coffre.</p>
+      <p>Depuis la gare de Bois-le-Roi, la navette BleauExpress dessert <strong>tous les sites de bloc ouverts</strong>. Tu peux viser les classiques du nord de la forêt comme le Rocher Canon, partir vers Apremont et le Bas Cuvier, ou pousser jusqu'aux Trois Pignons pour le 95.2${siFerme("95.2")}, la Canche aux Merciers ou Bois Rond. Le trajet est privatisé, pour ${P.grimpeurs} grimpeurs maximum, avec les pads dans le coffre.</p>
 
       <h2>Organiser une sortie à plusieurs</h2>
       <p>Bois-le-Roi se prête bien aux sorties en groupe. Un exemple : vous êtes trois, vous prenez deux crash pads (${eur(2 * P.bois)} la journée) et la navette pour aller au pied des blocs. Deux pads côte à côte couvrent bien la réception sur la plupart des blocs, et chacun pare à tour de rôle. Pour des blocs plus hauts, un troisième pad rassure.</p>

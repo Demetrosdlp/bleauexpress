@@ -37,7 +37,7 @@ export default (ctx) => {
     { q: "Can I book several days and mix pads and shuttle?",
       a: `<p>Yes, up to ${P.joursMax} days in a row. In the booking form, you choose for each day: pads only, shuttle only, pads + shuttle, or a rest day. You keep the same station and the same pads for the whole stay: pads are charged from the first to the last day you need them, rest days included. The shuttle is only charged on the days you take it, at the price for that area, for the whole group. Example from Bois-le-Roi, 3 days with 2 pads, and the shuttle to Franchard then Rocher Canon: ${eur(xp)} for pads + ${eur(xn)} for the shuttle = ${eur(xp + xn)}.</p>` },
     { q: "Where can I climb with a rented pad?",
-      a: `<p>Anywhere climbing is allowed in the Fontainebleau forest, on the marked areas maintained by COSIROC and the ONF: Bas Cuvier, Apremont, Franchard, Rocher Canon, the Trois Pignons… Every area is reachable by shuttle from all 3 stations. See our ${a("spots", "Fontainebleau bouldering areas")} page.</p>` }
+      a: `<p>Anywhere climbing is allowed in the Fontainebleau forest, on the marked areas maintained by COSIROC and the ONF: Bas Cuvier, Apremont, Franchard, Rocher Canon, the Trois Pignons… Every open area is reachable by shuttle from all 3 stations. See our ${a("spots", "Fontainebleau bouldering areas")} page.</p>` }
   ];
   return {
     title: "FAQ crash pad rental & shuttle Fontainebleau",

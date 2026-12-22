@@ -8,7 +8,7 @@ Remise sur les séjours de 3 jours et plus : `remise_forfait` (en %, 0 = désact
 Promos, jours de fermeture, bandeau et compteur de visites : `data/desk.json`, écrit par BleauExpress Desk (dépôt privé à part).
 Pousser sur `main` : GitHub reconstruit et publie le site automatiquement.
 
-Fermetures de la forêt : `data/foret.json` (date « Mise à jour le », situation FR + EN, `avertissement` à passer à `false` quand tout est rouvert).
+Fermetures de la forêt : `data/foret.json` (tout rouvrir : `fermeturesActives` à `false` ; un seul spot : son `ferme` à `false` ; penser à `miseAJour`).
 
 ## Commandes (Node ≥ 18, aucune dépendance)
 - `node scripts/build.mjs` : génère `_site/` et vérifie le SEO (H1, title, meta, alt, JSON-LD, liens). Met à jour `A-COMPLETER.md`.
