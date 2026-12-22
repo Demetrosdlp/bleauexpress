@@ -72,7 +72,7 @@ export default ({ P, C, a, eur, eurDec, mark, figure, ctas, trainLine, todo, rel
 
       <h2>How to book the shuttle</h2>
       <ol>
-        <li>Fill in the booking form ("Book the shuttle" button): date, station, area, time slots, number of climbers. It works out the price and prepares a WhatsApp message with a summary.</li>
+        <li>Fill in the booking form ("Book the shuttle" button): dates, station, number of climbers, then the area and times for each shuttle day. It works out the price and prepares a WhatsApp message with a summary.</li>
         <li>Hit Send in WhatsApp.</li>
         <li>I reply personally to confirm the time and pick-up point, usually within the hour, 8am–8pm. We speak English on WhatsApp and on the phone.</li>
       </ol>

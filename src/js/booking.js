@@ -1,13 +1,14 @@
 /*
- * BleauExpress — Réservation V1 (sans backend).
+ * BleauExpress — Réservation V2 « planning de séjour » (sans backend).
  * Module ISOLÉ : à remplacer plus tard par le vrai système (stock en temps réel).
  *
  * Entrées : <script id="be-booking-config" type="application/json"> (généré depuis data/tarifs.json :
- *           gares + prix, option, créneaux et suppléments, grille navette gare × destination)
+ *           gares, prix, option, horaires et suppléments navette, grille gare × spot, remise forfait)
  *           formulaires [data-booking-form] (dans <dialog id="be-booking"> et sur /contact/#reserver)
  *           liens [data-book] (data-station="melun"…, data-navette, data-dest="franchard"…) -> ouvrent le dialog
- * Sortie   : ouverture de WhatsApp (wa.me) avec un message structuré FR/EN + écran de confirmation.
- * Point d'extension : remplacer la fonction `send(request)` par un appel à l'API de réservation.
+ * Étapes   : formulaire -> récap (texte exact du message) -> WhatsApp -> confirmation.
+ * Point d'extension : `send(request, event)`. Aujourd'hui le lien WhatsApp s'ouvre tout seul ;
+ *           demain : event.preventDefault() puis appel à l'API avec l'objet `request` (voir read()).
  */
 (function () {
   "use strict";
@@ -16,175 +17,422 @@
   var CFG = JSON.parse(cfgEl.textContent);
   var FR = CFG.lang === "fr";
   var SEP = FR ? " : " : ": ";
+  var MAX = CFG.maxDays;
+  var PRESETS = { day: [1, 1], weekend: [2, 2], stay: [3, MAX], custom: [1, MAX] };
+
+  var T = FR ? {
+    wd: ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."],
+    mo: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+    hello: "Salut Matteo ! 👋", want: "Je voudrais réserver avec BleauExpress :",
+    arrival: "Arrivée", ret: "Retour", station: "Gare", around: "vers", hourTbc: "heure à confirmer",
+    pads: "Crash pads", pad1: "pad", padN: "pads", day1: "jour", dayN: "jours", option: "Brosse + topo", yes: "oui", no: "non",
+    shuttle: "Navette", planning: "Planning", dep: "départ", back: "retour",
+    modes: { pads: "pads seuls", shuttle: "navette seule", both: "pads + navette", rest: "repos" },
+    modesUi: { pads: "Pads seuls", shuttle: "Navette seule", both: "Pads + navette", rest: "Repos (pas de grimpe)" },
+    total: "Total estimé", ie: "soit", per: "/ pers.", perLong: "par personne", dPads: "pads", dOption: "topo", dShuttle: "navette", dDiscount: "remise",
+    plusShuttle: "navette à confirmer", plusEarly: "supplément avant {h} à confirmer", onRequest: "sur demande",
+    climber1: "grimpeur", climberN: "grimpeurs", ref: "Réf.", confirm: "Merci de me confirmer la dispo 🙏",
+    other: "autre spot", otherUi: "Autre spot, prix à confirmer", choose: "Choisis un spot", unknown: "Je ne sais pas encore",
+    dayNo: "Jour", dest: "Spot", outUi: "Départ vers les blocs", backUi: "Retour à la gare", what: "Ce jour-là",
+    copy: "Copier sur les jours suivants", copied: "Copié ✓", kept: "pads gardés", early: "départ avant {h}", late: "retour après {h}",
+    std: "Horaires standards : départs {a}, retours {b}.", pickSpot: "spot à choisir",
+    e: {
+      date: "Choisis ta date d'arrivée.", past: "La date d'arrivée est déjà passée.", order: "Le retour doit être le jour de l'arrivée ou après.",
+      max: "Un séjour fait " + MAX + " jours maximum. Pour plus long, écris-moi.", pads: "On loue " + CFG.maxPads + " crash pads au maximum.",
+      nothing: "Choisis des pads ou la navette pour au moins un jour.", climbers: "Indique le nombre de grimpeurs.",
+      tooMany: "La navette prend " + CFG.maxClimbers + " grimpeurs maximum. Réduis le groupe ou choisis « Pads seuls ».",
+      dest: "Choisis le spot de la navette", hours: "L'heure de retour de la navette doit être après le départ",
+      before: "La navette ne peut pas partir avant ton arrivée en gare", after: "La navette revient après ton heure de retour",
+      retHour: "L'heure de retour doit être après l'heure d'arrivée.", name: "Indique ton prénom."
+    }
+  } : {
+    wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    mo: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    hello: "Hi Matteo! 👋", want: "I'd like to book with BleauExpress:",
+    arrival: "Arrival", ret: "Return", station: "Station", around: "around", hourTbc: "time to confirm",
+    pads: "Crash pads", pad1: "pad", padN: "pads", day1: "day", dayN: "days", option: "Brush + guidebook", yes: "yes", no: "no",
+    shuttle: "Shuttle", planning: "Schedule", dep: "departure", back: "return",
+    modes: { pads: "pads only", shuttle: "shuttle only", both: "pads + shuttle", rest: "rest day" },
+    modesUi: { pads: "Pads only", shuttle: "Shuttle only", both: "Pads + shuttle", rest: "Rest day (no climbing)" },
+    total: "Estimated total", ie: "i.e.", per: "/ person", perLong: "per person", dPads: "pads", dOption: "guidebook", dShuttle: "shuttle", dDiscount: "discount",
+    plusShuttle: "shuttle to confirm", plusEarly: "before-{h} supplement to confirm", onRequest: "on request",
+    climber1: "climber", climberN: "climbers", ref: "Ref.", confirm: "Could you confirm availability? 🙏",
+    other: "another area", otherUi: "Another area, price to confirm", choose: "Choose an area", unknown: "I don't know yet",
+    dayNo: "Day", dest: "Area", outUi: "Departure to the boulders", backUi: "Return to the station", what: "On this day",
+    copy: "Copy to the following days", copied: "Copied ✓", kept: "pads kept", early: "departure before {h}", late: "return after {h}",
+    std: "Standard times: departures {a}, returns {b}.", pickSpot: "area to choose",
+    e: {
+      date: "Please pick your arrival date.", past: "The arrival date is in the past.", order: "Your return must be on or after your arrival day.",
+      max: "A stay is " + MAX + " days at most. For longer, message me.", pads: "We rent " + CFG.maxPads + " crash pads at most.",
+      nothing: "Choose pads or the shuttle for at least one day.", climbers: "Enter the number of climbers.",
+      tooMany: "The shuttle takes " + CFG.maxClimbers + " climbers at most. Reduce the group or choose \"Pads only\".",
+      dest: "Choose the shuttle area", hours: "The shuttle return must be after its departure",
+      before: "The shuttle can't leave before you arrive at the station", after: "The shuttle gets back after your return time",
+      retHour: "Your return time must be after your arrival time.", name: "Please enter your first name."
+    }
+  };
+
+  /* ---------- Utilitaires ---------- */
   function num(n) {
     var v = Math.round(n * 100) / 100, s = v % 1 === 0 ? String(v) : v.toFixed(2);
     return FR ? s.replace(".", ",") : s;
   }
-  var eur = function (n) { return FR ? num(n) + " €" : "€" + num(n); };
-  var T = FR ? {
-    head: "Réservation BleauExpress :", pads: "Crash pads", option: "Option brosse + topo", shuttle: "Navette",
-    total: "Total estimé", perPerson: "soit {x} par personne", toConfirm: "prix à confirmer", plusConfirm: "+ navette à confirmer",
-    days: "jours", day: "jour", until: "jusqu'au", duration: "Durée", shuttleFirst: "navette : 1 aller-retour le 1er jour (autres jours à préciser)",
-    needDate: "Choisis une date.", needName: "Indique ton prénom.", needSomething: "Choisis au moins un crash pad ou la navette.",
-    past: "La date est déjà passée.", onRequest: "supplément avant 7h à confirmer", none: "aucun", no: "non", yes: "oui",
-    date: "Date", station: "Gare", out: "aller", back: "retour", climbers: "grimpeur(s)", dest: "spot",
-    name: "Prénom", other: "autre spot (à préciser)", supp: "suppléments horaires", incl: "inclus", group: "pour le groupe, aller-retour",
-    confirm: "Merci de me confirmer la disponibilité 🙏"
-  } : {
-    head: "BleauExpress booking:", pads: "Crash pads", option: "Brush + guidebook option", shuttle: "Shuttle",
-    total: "Estimated total", perPerson: "i.e. {x} per person", toConfirm: "price to confirm", plusConfirm: "+ shuttle to confirm",
-    days: "days", day: "day", until: "until", duration: "Duration", shuttleFirst: "shuttle: 1 return trip on day 1 (tell us if you need other days)",
-    needDate: "Please pick a date.", needName: "Please enter your first name.", needSomething: "Choose at least one crash pad or the shuttle.",
-    past: "This date is in the past.", onRequest: "before-7am supplement to confirm", none: "none", no: "no", yes: "yes",
-    date: "Date", station: "Station", out: "outbound", back: "return", climbers: "climber(s)", dest: "area",
-    name: "First name", other: "another area (tell us which)", supp: "time supplements", incl: "included", group: "per group, return trip",
-    confirm: "Could you confirm availability? Thanks 🙏"
-  };
-
+  function eur(n) { return FR ? num(n) + " €" : "€" + num(n); }
+  function plural(n, one, many) { return n + " " + (n > 1 ? many : one); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function find(arr, id) { for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i]; return null; }
-  function station(id) { return find(CFG.stations, id) || CFG.stations[0]; }
+  function min(h) { return h ? +h.slice(0, 2) * 60 + +h.slice(3) : null; } // "09:30" -> 570
+  function hour(h) { // "09:30" -> 9h30 / 9:30am
+    var H = +h.slice(0, 2), M = h.slice(3);
+    return FR ? H + "h" + M : (H % 12 || 12) + ":" + M + (H < 12 ? "am" : "pm");
+  }
+  function hourShort(h) { return hour(h).replace(FR ? /h00$/ : /:00/, FR ? "h" : ""); }
+  /* Dates en ISO « AAAA-MM-JJ », calculées en UTC : aucun décalage de fuseau ni d'heure d'été */
+  function utc(iso) { return Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)); }
+  function isIso(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s); }
+  function addDays(iso, n) { return new Date(utc(iso) + n * 864e5).toISOString().slice(0, 10); }
+  function diff(a, b) { return Math.round((utc(b) - utc(a)) / 864e5); }
+  function weekday(iso) { return new Date(utc(iso)).getUTCDay(); }
+  function today() { var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+  function dayLabel(iso) { return T.wd[weekday(iso)] + " " + +iso.slice(8); }                 // sam. 10
+  function dateLabel(iso) { return dayLabel(iso) + " " + T.mo[+iso.slice(5, 7) - 1]; }         // sam. 10 janv.
+  function cleanName(s) { // retire la mise en forme WhatsApp et les demi-émojis (encodeURIComponent planterait)
+    return s.replace(/[*_~`]/g, "").replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "$1").replace(/\s+/g, " ").trim();
+  }
+  function reference(iso, name) {
+    var n = name.replace(/œ/gi, "oe").replace(/æ/gi, "ae").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toUpperCase().replace(/[^A-Z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    return "BX-" + iso.slice(5, 7) + iso.slice(8, 10) + (n ? "-" + n : "");
+  }
 
-  /* Lecture du formulaire -> objet « demande » (format réutilisable par le futur backend) */
-  function read(form) {
-    var f = form.elements, st = station(f.station.value);
+  /* ---------- Lecture du formulaire -> objet « demande » (format réutilisable par le futur backend) ---------- */
+  function read(form, S) {
+    var f = form.elements, st = find(CFG.stations, f.station.value) || CFG.stations[0];
+    var arr = isIso(f.date.value) ? f.date.value : "", n = S.days.length;
     var r = {
-      lang: CFG.lang, date: f.date.value, name: f.name.value.trim(),
-      station: st.id, stationName: st.name, pads: parseInt(f.pads.value, 10) || 0,
-      days: Math.min(Math.max(parseInt(f.days.value, 10) || 1, 1), CFG.maxDays || 7),
-      option: f.option.checked, shuttle: f.shuttle.checked,
-      dest: f.dest.value, out: f.out.value, back: f.back.value, climbers: parseInt(f.climbers.value, 10) || 1
+      lang: CFG.lang, name: cleanName(f.name.value), station: st.id, stationName: st.name,
+      arrival: { date: arr, time: f.arrTime.value }, ret: { date: arr ? addDays(arr, n - 1) : "", time: f.retTime.value },
+      climbers: parseInt(f.climbers.value, 10) || 0, pads: parseInt(f.pads.value, 10) || 0, days: [],
+      padDays: 0, padsPrice: 0, optionPrice: 0, shuttlePrice: 0, shuttleDays: 0, unknownPrice: false, onRequest: false
     };
-    r.padUnit = st.price + (r.days - 1) * (st.extra || 0); // 1er jour + jours supplémentaires
-    r.padsPrice = r.pads * r.padUnit;
-    r.optionPrice = r.option && r.pads > 0 ? CFG.option * r.days : 0;
-    r.shuttlePrice = 0; r.shuttleKnown = true; r.onRequest = false;
-    if (r.shuttle) {
-      var d = find(CFG.dest, r.dest), so = find(CFG.slots.aller, r.out), sb = find(CFG.slots.retour, r.back);
-      r.destName = d ? d.name : T.other;
-      r.shuttleBase = d ? d.prix[st.id] : null;
-      r.shuttleSupp = ((so && so.supplement) || 0) + ((sb && sb.supplement) || 0);
-      r.onRequest = !!(so && so.surDemande);
-      r.shuttleKnown = r.shuttleBase != null;
-      r.shuttlePrice = (r.shuttleBase || 0) + r.shuttleSupp;
-      r.outLabel = low(so ? so[CFG.lang] : r.out); r.backLabel = low(sb ? sb[CFG.lang] : r.back);
+    var first = -1, last = -1;
+    S.days.forEach(function (d, i) {
+      var mode = effective(d.mode, r.pads);
+      var day = { date: arr ? addDays(arr, i) : "", mode: mode, pads: mode === "pads" || mode === "both", shuttle: null, padsPrice: 0, optionPrice: 0 };
+      if (day.pads) { if (first < 0) first = i; last = i; }
+      if (mode === "shuttle" || mode === "both") {
+        var spot = find(CFG.dest, d.dest), H = CFG.hours, out = min(d.out), back = min(d.back);
+        var s = { dest: d.dest, destName: spot ? spot.court : T.other, out: d.out, back: d.back, base: spot ? spot.prix[st.id] : null };
+        s.onRequest = out !== null && out < min(H.requestBefore);
+        s.early = out !== null && !s.onRequest && out < min(H.earlyBefore) ? H.early : 0;
+        s.late = back !== null && back > min(H.lateAfter) ? H.late : 0;
+        s.price = (s.base || 0) + s.early + s.late;
+        day.shuttle = s; r.shuttleDays++; r.shuttlePrice += s.price;
+        if (s.base === null) r.unknownPrice = true;
+        if (s.onRequest) r.onRequest = true;
+      }
+      r.days.push(day);
+    });
+    r.option = f.option.checked && first >= 0;
+    if (first >= 0) { // location continue, du 1er au dernier jour avec pads, repos compris
+      r.padDays = last - first + 1;
+      for (var i = first; i <= last; i++) {
+        r.days[i].rented = true;
+        r.days[i].padsPrice = r.pads * (i === first ? st.price : st.extra);
+        r.days[i].optionPrice = r.option ? CFG.option : 0;
+        r.padsPrice += r.days[i].padsPrice; r.optionPrice += r.days[i].optionPrice;
+      }
     }
-    r.total = r.padsPrice + r.optionPrice + r.shuttlePrice;
-    r.complete = r.shuttleKnown && !r.onRequest;
-    r.perPerson = r.shuttle && r.climbers > 1 ? r.total / r.climbers : null;
+    var sub = r.padsPrice + r.optionPrice + r.shuttlePrice;
+    r.discount = CFG.discount > 0 && n >= CFG.discountMinDays ? Math.round(sub * CFG.discount) / 100 : 0;
+    r.total = sub - r.discount;
+    r.complete = !r.unknownPrice && !r.onRequest;
+    r.perPerson = r.climbers > 1 && r.complete && r.total > 0 ? r.total / r.climbers : null;
+    r.ref = arr ? reference(arr, r.name) : "";
     return r;
   }
+  /* 0 pad : les choix « pads » n'ont plus de sens, mais on garde l'intention si le client remet des pads */
+  function effective(mode, pads) { return pads > 0 ? mode : mode === "both" ? "shuttle" : mode === "pads" ? "rest" : mode; }
 
-  function shuttleText(r) {
-    var p = r.shuttleKnown ? eur(r.shuttlePrice) + " " + T.group : T.toConfirm;
-    if (r.shuttleKnown && r.shuttleSupp) p += " (" + T.supp + " +" + eur(r.shuttleSupp) + " " + T.incl + ")";
-    if (r.onRequest) p += " · " + T.onRequest;
-    return p;
-  }
   function totalText(r) {
-    var t = eur(r.total) + (r.shuttle && !r.shuttleKnown ? " " + T.plusConfirm : "");
-    if (r.perPerson && r.shuttleKnown) t += " (" + T.perPerson.replace("{x}", eur(r.perPerson)) + ")";
-    return t;
+    var early = T.plusEarly.replace("{h}", hourShort(CFG.hours.requestBefore));
+    var plus = r.unknownPrice ? T.plusShuttle : r.onRequest ? early : "";
+    if (!plus) return eur(r.total);
+    return r.total > 0 ? eur(r.total) + " + " + plus : plus;
   }
 
-  function render(form) {
-    var r = read(form), out = form.querySelector("[data-total]"), lines = [];
-    if (r.pads > 0) lines.push(T.pads + SEP + padsText(r));
-    if (r.optionPrice) lines.push(T.option + SEP + "+" + eur(r.optionPrice) + (r.days > 1 ? " (" + r.days + " " + T.days + ")" : ""));
-    if (r.shuttle) lines.push(T.shuttle + " (" + r.destName + ")" + SEP + shuttleText(r) + (r.days > 1 ? " · " + T.shuttleFirst : ""));
-    out.innerHTML = lines.map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("<br>") + (lines.length ? "<br>" : "") +
-      "<strong>" + esc(T.total + SEP + totalText(r)) + "</strong>";
-    return r;
-  }
-  function padsText(r) {
-    return r.pads + " × " + eur(r.padUnit) + (r.days > 1 ? " (" + r.days + " " + T.days + SEP + eur(station(r.station).price) + " + " + (r.days - 1) + " × " + eur(station(r.station).extra) + ")" : "") + " = " + eur(r.padsPrice);
-  }
-  function addDays(iso, n) { var d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
-  function low(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
-  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-
-  /* Message WhatsApp structuré : commence toujours par « Réservation BleauExpress : » / « BleauExpress booking: » */
+  /* ---------- Message WhatsApp ---------- */
   function message(r) {
-    var m = [T.head,
-      "• " + T.date + SEP + formatDate(r.date),
-      "• " + T.duration + SEP + (r.days > 1 ? r.days + " " + T.days + " (" + T.until + " " + formatDate(addDays(r.date, r.days - 1)) + ")" : "1 " + T.day),
-      "• " + T.station + SEP + r.stationName,
-      "• " + T.pads + SEP + (r.pads > 0 ? padsText(r) : T.none),
-      "• " + T.option + SEP + (r.optionPrice ? T.yes + " (+" + eur(r.optionPrice) + ")" : T.no)];
-    if (r.shuttle) {
-      m.push("• " + T.shuttle + SEP + T.dest + " " + r.destName + ", " + T.out + " " + r.outLabel + ", " + T.back + " " + r.backLabel +
-        ", " + r.climbers + " " + T.climbers + " · " + shuttleText(r) + (r.days > 1 ? " · " + T.shuttleFirst : ""));
+    var b = function (s) { return "*" + s + "*"; };
+    var at = function (t) { return t ? " " + T.around + " " + hour(t) : " · " + T.hourTbc; };
+    var time = function (label, t, req) { return label + (t ? " ~" + hour(t) + (req ? " (" + T.onRequest + ")" : "") : SEP + T.hourTbc); };
+    var times = function (s) { return time(T.dep, s.out, s.onRequest) + " · " + time(T.back, s.back); };
+    var single = r.days.length === 1, hasPads = r.padDays > 0;
+    var m = [T.hello, T.want, "",
+      "📅 " + b(T.arrival) + SEP + dateLabel(r.arrival.date) + at(r.arrival.time),
+      "🏁 " + b(T.ret) + SEP + dateLabel(r.ret.date) + at(r.ret.time),
+      "🚉 " + b(T.station) + SEP + r.stationName, "",
+      "🧗 " + b(T.pads) + SEP + (hasPads ? plural(r.pads, T.pad1, T.padN) + " · " + plural(r.padDays, T.day1, T.dayN) : T.no)];
+    if (hasPads) m.push("🧹 " + b(T.option) + SEP + (r.option ? T.yes : T.no));
+    if (single) {
+      var s = r.days[0].shuttle;
+      m.push("🚐 " + b(T.shuttle) + SEP + (s ? s.destName + " · " + times(s) : T.no));
     } else {
-      m.push("• " + T.shuttle + SEP + T.no);
+      m.push("", "🗓️ " + b(T.planning));
+      r.days.forEach(function (d) {
+        m.push(b(cap(dayLabel(d.date))) + " · " + T.modes[d.mode] + (d.shuttle ? " → " + d.shuttle.destName : ""));
+        if (d.shuttle) m.push("      " + times(d.shuttle));
+      });
     }
-    m.push("• " + T.total + SEP + totalText(r));
-    m.push("• " + T.name + SEP + r.name);
-    m.push("", T.confirm);
+    m.push("", "💶 " + b(T.total + SEP + totalText(r)));
+    var det = [];
+    if (r.perPerson) det.push(T.ie + " " + eur(r.perPerson) + " " + T.per);
+    if (r.padsPrice) det.push(T.dPads + " " + eur(r.padsPrice));
+    if (r.optionPrice) det.push(T.dOption + " " + eur(r.optionPrice));
+    if (r.shuttlePrice) det.push(T.dShuttle + " " + eur(r.shuttlePrice));
+    if (r.discount) det.push(T.dDiscount + " −" + eur(r.discount));
+    if (det.length) m.push("_" + det.join(" · ") + "_");
+    m.push("", r.name + " · " + plural(r.climbers, T.climber1, T.climberN), "_" + T.ref + " " + r.ref + "_", T.confirm);
     return m.join("\n");
   }
+  /* api.whatsapp.com et pas wa.me : la redirection de wa.me remplace les émojis par « � » */
+  function waLink(r) { return CFG.waSend + "&text=" + encodeURIComponent(message(r)); }
+  /* Envoi : V1 = le lien WhatsApp (href) s'ouvre normalement. À remplacer par l'API du futur système. */
+  function send(r, event) { /* V1 : rien à faire */ }
 
-  function formatDate(iso) {
-    try { return new Date(iso + "T12:00:00").toLocaleDateString(FR ? "fr-FR" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); }
-    catch (e) { return iso; }
+  /* Récap : même texte que le message ; les signes * et _ restent dans le texte mais sont masqués, avec gras et italique */
+  function bubble(el, text) {
+    el.innerHTML = esc(text).replace(/([*_])([^*_\n]+)\1/g, function (m, c, t) {
+      var k = '<span class="bk-mk">' + c + "</span>", tag = c === "*" ? "strong" : "em";
+      return "<" + tag + ">" + k + t + k + "</" + tag + ">";
+    });
   }
 
-  /* Envoi : V1 = WhatsApp. À remplacer par l'API du futur système de réservation. Renvoie le lien utilisé. */
-  function send(r) {
-    var link = CFG.wa + "?text=" + encodeURIComponent(message(r));
-    window.open(link, "_blank", "noopener");
-    return link;
+  /* ---------- Contrôles : renvoie { msg, el, live } ou null ; live = à montrer sans attendre l'envoi ---------- */
+  function validate(r, form, S) {
+    var f = form.elements, E = T.e, i, d, s, el;
+    var err = function (msg, el, live) { return { msg: msg, el: el, live: !!live }; };
+    if (S.retErr) return err(E[S.retErr], f.retDate, true);
+    if (r.arrival.date && r.arrival.date < today()) return err(E.past, f.date, true);
+    if (r.shuttleDays && r.climbers > CFG.maxClimbers) return err(E.tooMany, f.climbers, true);
+    if (r.pads > CFG.maxPads) return err(E.pads, f.pads, true);
+    if (r.days.length > MAX) return err(E.max, f.retDate, true);
+    if (r.days.length === 1 && r.arrival.time && r.ret.time && min(r.ret.time) <= min(r.arrival.time)) return err(E.retHour, f.retTime, true);
+    for (i = 0; i < r.days.length; i++) {
+      d = r.days[i]; s = d.shuttle; el = S.rows[i];
+      if (!s) continue;
+      var where = " (" + (d.date ? dateLabel(d.date) : T.dayNo + " " + (i + 1)) + ").";
+      if (s.out && s.back && min(s.back) <= min(s.out)) return err(E.hours + where, el.back, true);
+      if (i === 0 && s.out && r.arrival.time && min(s.out) < min(r.arrival.time)) return err(E.before + where, el.out, true);
+      /* dernière heure de la liste = « 20h ou plus tard » : pas d'erreur */
+      if (i === r.days.length - 1 && s.back && r.ret.time && r.ret.time !== CFG.hours.stationList.split("-")[1] && min(s.back) > min(r.ret.time)) return err(E.after + where, el.back, true);
+    }
+    if (!r.padDays && !r.shuttleDays) return err(E.nothing, S.rows[0].mode, true);
+    if (!r.arrival.date) return err(E.date, f.date);
+    for (i = 0; i < r.days.length; i++) {
+      d = r.days[i];
+      if (d.shuttle && !d.shuttle.dest) return err(E.dest + " (" + dateLabel(d.date) + ").", S.rows[i].dest);
+    }
+    if (r.climbers < 1) return err(E.climbers, f.climbers);
+    if (!r.name) return err(E.name, f.name);
+    return null;
   }
 
-  function validate(r) {
-    if (!r.date) return T.needDate;
-    var today = new Date(); today.setHours(0, 0, 0, 0);
-    if (new Date(r.date + "T12:00:00") < today) return T.past;
-    if (!r.pads && !r.shuttle) return T.needSomething;
-    if (!r.name) return T.needName;
-    return "";
+  /* ---------- Affichage ---------- */
+  function options(list) { return list.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + "</option>"; }).join(""); }
+  function hourOptions(range) {
+    var p = range.split("-"), out = [["", T.unknown]];
+    for (var t = min(p[0]); t <= min(p[1]); t += CFG.hours.step) {
+      var h = ("0" + Math.floor(t / 60)).slice(-2) + ":" + ("0" + t % 60).slice(-2);
+      out.push([h, hour(h)]);
+    }
+    return options(out);
+  }
+  function stdText() {
+    var fmt = function (l) { return l.map(function (x) { return x.split("-").map(hourShort).join("–"); }).join(" / "); };
+    var H = CFG.hours;
+    return T.std.replace("{a}", fmt(H.stdOut)).replace("{b}", fmt(H.stdBack)) + " " +
+      cap(T.early.replace("{h}", hourShort(H.earlyBefore))) + SEP + "+" + eur(H.early) + ", " +
+      T.late.replace("{h}", hourShort(H.lateAfter)) + SEP + "+" + eur(H.late) + ", " +
+      T.early.replace("{h}", hourShort(H.requestBefore)) + SEP + T.onRequest + ".";
+  }
+  function destOptions(stationId) {
+    var h = '<option value="">' + T.choose + "</option>", sect = null;
+    CFG.dest.forEach(function (d) {
+      if (d.secteur !== sect) { h += (sect === null ? "" : "</optgroup>") + '<optgroup label="' + (FR ? "Secteur " : "Zone ") + d.secteur + '">'; sect = d.secteur; }
+      h += '<option value="' + d.id + '">' + esc(d.name + " · " + eur(d.prix[stationId])) + "</option>";
+    });
+    return h + "</optgroup>" + '<option value="autre">' + T.otherUi + "</option>";
   }
 
-  function showDone(form, on, link) {
-    var fields = form.querySelector("[data-fields]"), done = form.querySelector("[data-done]");
-    fields.hidden = on; done.hidden = !on;
-    if (on) { done.querySelector("[data-reopen]").href = link; done.focus(); }
-    else form.elements.date.focus();
+  function makeRow() {
+    var el = document.createElement("fieldset");
+    el.className = "bk-day";
+    el.innerHTML = "<legend></legend>" +
+      "<label>" + T.what + '<select data-k="mode">' + options(["pads", "shuttle", "both", "rest"].map(function (m) { return [m, T.modesUi[m]]; })) + "</select></label>" +
+      '<div class="bk-day-nav" hidden><label>' + T.dest + '<select data-k="dest"></select></label>' +
+      '<div class="bk-grid"><label>' + T.outUi + '<select data-k="out">' + hourOptions(CFG.hours.outList) + "</select></label>" +
+      "<label>" + T.backUi + '<select data-k="back">' + hourOptions(CFG.hours.backList) + "</select></label></div>" +
+      '<p class="bk-hint">' + esc(stdText()) + "</p></div>" +
+      '<button type="button" class="bk-edit bk-copy">' + T.copy + "</button>";
+    var q = function (s) { return el.querySelector(s); };
+    return { el: el, legend: q("legend"), mode: q('[data-k="mode"]'), dest: q('[data-k="dest"]'), out: q('[data-k="out"]'), back: q('[data-k="back"]'), nav: q(".bk-day-nav"), copy: q(".bk-copy"), station: "" };
+  }
+
+  function detailHtml(r) {
+    var h = r.days.map(function (d, i) {
+      var p = [], sum = d.padsPrice + d.optionPrice;
+      if (d.rented) p.push((d.pads ? T.dPads : T.kept) + " " + r.pads + " × " + eur(d.padsPrice / r.pads));
+      if (d.optionPrice) p.push(T.dOption + " " + eur(d.optionPrice));
+      if (d.shuttle) {
+        var s = d.shuttle, sup = []; sum += s.price;
+        if (s.early) sup.push(T.early.replace("{h}", hourShort(CFG.hours.earlyBefore)) + " +" + eur(s.early));
+        if (s.late) sup.push(T.late.replace("{h}", hourShort(CFG.hours.lateAfter)) + " +" + eur(s.late));
+        if (s.onRequest) sup.push(T.plusEarly.replace("{h}", hourShort(CFG.hours.requestBefore)));
+        p.push(T.dShuttle + " " + (s.base === null ? "(" + (s.dest ? T.other + ", " + T.plusShuttle.replace(/^\S+ /, "") : T.pickSpot) + ")" : s.destName + " " + eur(s.base)) + (sup.length ? " (" + sup.join(", ") + ")" : ""));
+      }
+      if (!p.length) p.push(T.modes.rest);
+      return "<li><span><b>" + esc(d.date ? cap(dateLabel(d.date)) : T.dayNo + " " + (i + 1)) + "</b> " + esc(p.join(" · ")) + "</span><b>" + esc(eur(sum)) + "</b></li>";
+    }).join("");
+    if (r.discount) h += "<li><span>" + esc(cap(T.dDiscount) + " " + num(CFG.discount) + (FR ? " %" : "%")) + "</span><b>−" + esc(eur(r.discount)) + "</b></li>";
+    return h;
   }
 
   function setup(form) {
-    var d = form.elements.date, today = new Date();
-    d.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    var toggle = form.querySelector("[data-shuttle-toggle]"), fs = form.querySelector("[data-shuttle-fields]");
-    function syncShuttle() { fs.disabled = !toggle.checked; fs.hidden = !toggle.checked; }
-    toggle.addEventListener("change", syncShuttle);
-    form.addEventListener("input", function () { render(form); });
-    form.addEventListener("change", function () { render(form); });
+    var f = form.elements, $ = function (s) { return form.querySelector(s); };
+    var S = { days: [], rows: [], preset: "day", retErr: "", tried: false };
+    var box = $("[data-planning]"), presets = form.querySelectorAll("[data-preset]");
+    var review = $("[data-review]"), errBox = $("[data-error]"), current = null;
+
+    f.date.min = today();
+    f.arrTime.innerHTML = f.retTime.innerHTML = hourOptions(CFG.hours.stationList);
+
+    function setLength(n) {
+      while (S.days.length > n) { S.days.pop(); box.removeChild(S.rows.pop().el); }
+      while (S.days.length < n) {
+        var row = makeRow();
+        S.days.push({ mode: "pads", dest: "", out: "", back: "" }); S.rows.push(row); box.appendChild(row.el);
+      }
+      var p = PRESETS[S.preset];
+      if (n < p[0] || n > p[1]) S.preset = "custom";
+      S.retErr = "";
+      syncReturn();
+    }
+    function syncReturn() { f.retDate.value = isIso(f.date.value) ? addDays(f.date.value, S.days.length - 1) : ""; }
+
+    function render() {
+      var r = current = read(form, S), n = S.days.length;
+      f.retDate.min = r.arrival.date || today();
+      f.retDate.max = r.arrival.date ? addDays(r.arrival.date, MAX - 1) : "";
+      S.rows.forEach(function (row, i) {
+        var d = S.days[i], day = r.days[i];
+        row.legend.textContent = day.date ? cap(dateLabel(day.date)) : T.dayNo + " " + (i + 1);
+        if (row.station !== r.station) { row.station = r.station; row.dest.innerHTML = destOptions(r.station); }
+        [].forEach.call(row.mode.options, function (o) { o.disabled = !r.pads && (o.value === "pads" || o.value === "both"); });
+        row.mode.value = day.mode; row.dest.value = d.dest; row.out.value = d.out; row.back.value = d.back;
+        row.nav.hidden = !day.shuttle;
+        row.copy.hidden = i === n - 1;
+      });
+      [].forEach.call(presets, function (b) { b.setAttribute("aria-pressed", String(b.dataset.preset === S.preset)); });
+      $("[data-add]").hidden = n >= MAX;
+      $("[data-remove]").hidden = n < 2;
+      $("[data-detail]").innerHTML = detailHtml(r);
+      $("[data-total]").textContent = T.total + SEP + totalText(r);
+      $("[data-per]").textContent = r.perPerson ? T.ie + " " + eur(r.perPerson) + " " + T.perLong : "";
+      var e = validate(r, form, S), show = e && (e.live || S.tried);
+      errBox.hidden = !show; errBox.textContent = show ? e.msg : "";
+      review.disabled = !r.padDays && !r.shuttleDays;
+      return e;
+    }
+
+    function step(name) { // fields | recap | done
+      ["fields", "recap", "done"].forEach(function (k) { $("[data-" + k + "]").hidden = k !== name; });
+      if (name !== "fields") { var p = $("[data-" + name + "]"); p.focus({ preventScroll: true }); (form.closest("dialog") || form).scrollIntoView({ block: "start" }); if (form.closest("dialog")) form.closest("dialog").scrollTop = 0; }
+    }
+
+    function onChange(e) {
+      var t = e.target, k = t.dataset.k;
+      if (k) {
+        S.rows.forEach(function (row, i) { if (row.el.contains(t)) S.days[i][k] = t.value; });
+      } else if (t === f.date) {
+        S.retErr = ""; syncReturn();
+      } else if (t === f.retDate && isIso(t.value)) {
+        if (!isIso(f.date.value)) f.date.value = addDays(t.value, 1 - S.days.length);
+        else {
+          var n = diff(f.date.value, t.value) + 1;
+          if (n < 1) S.retErr = "order"; else if (n > MAX) S.retErr = "max"; else setLength(n);
+        }
+      }
+      render();
+    }
+    form.addEventListener("change", onChange);
+    form.addEventListener("input", function (e) { if (e.target === f.name || e.target === f.climbers) render(); });
+
+    form.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.preset) {
+        var p = PRESETS[S.preset = b.dataset.preset];
+        if (S.preset === "weekend" && !isIso(f.date.value)) f.date.value = addDays(today(), (6 - weekday(today())) || 7); // samedi prochain
+        setLength(Math.min(Math.max(S.days.length, p[0]), p[1]));
+        render();
+      } else if (b.hasAttribute("data-add")) {
+        setLength(S.days.length + 1); render(); S.rows[S.rows.length - 1].mode.focus();
+      } else if (b.hasAttribute("data-remove")) {
+        setLength(S.days.length - 1); render();
+        if (b.hidden) $("[data-add]").focus();
+      } else if (b.classList.contains("bk-copy")) {
+        var i = 0; while (S.rows[i].copy !== b) i++;
+        for (var j = i + 1; j < S.days.length; j++) S.days[j] = { mode: S.days[i].mode, dest: S.days[i].dest, out: S.days[i].out, back: S.days[i].back };
+        render();
+        b.textContent = T.copied; setTimeout(function () { b.textContent = T.copy; }, 1500);
+      } else if (b.hasAttribute("data-edit")) {
+        step("fields"); f.date.focus();
+      }
+    });
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var r = render(form), err = validate(r), box = form.querySelector("[data-error]");
-      box.hidden = !err; box.textContent = err;
-      if (!err) showDone(form, true, send(r));
+      S.tried = true;
+      var err = render();
+      if (err) { err.el.focus(); return; }
+      bubble($("[data-message]"), message(current));
+      $("[data-send]").href = $("[data-reopen]").href = waLink(current);
+      step("recap");
     });
-    form.querySelector("[data-edit]").addEventListener("click", function () { showDone(form, false); });
-    syncShuttle(); render(form);
+    $("[data-send]").addEventListener("click", function (e) {
+      send(current, e);
+      setTimeout(function () { step("done"); }, 0);
+    });
+
+    setLength(1); render();
+    return {
+      open: function (o) { // ouverture depuis un lien [data-book]
+        step("fields");
+        if (o.station) f.station.value = o.station;
+        if (o.shuttle) S.days[0].mode = "both";
+        if (o.dest) S.days[0].dest = o.dest;
+        render();
+      },
+      focus: function () { $('[aria-pressed="true"]').focus(); }
+    };
   }
 
-  var forms = document.querySelectorAll("[data-booking-form]");
-  for (var i = 0; i < forms.length; i++) setup(forms[i]);
+  var api = null, dlg = document.getElementById("be-booking");
+  [].forEach.call(document.querySelectorAll("[data-booking-form]"), function (form) {
+    var a = setup(form);
+    if (dlg && dlg.contains(form)) api = a;
+  });
 
-  var dlg = document.getElementById("be-booking");
-  if (!dlg || typeof dlg.showModal !== "function") return; // sans <dialog> : les liens mènent à /contact/#reserver
-  var dform = dlg.querySelector("[data-booking-form]");
+  if (!api || typeof dlg.showModal !== "function") return; // sans <dialog> : les liens mènent à /contact/#reserver
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("[data-book]");
     if (!a) return;
     e.preventDefault();
-    showDone(dform, false);
-    if (a.dataset.station) dform.elements.station.value = a.dataset.station;
-    if (a.hasAttribute("data-navette") || a.dataset.dest) { dform.elements.shuttle.checked = true; dform.elements.shuttle.dispatchEvent(new Event("change", { bubbles: true })); }
-    if (a.dataset.dest) dform.elements.dest.value = a.dataset.dest;
-    render(dform);
+    api.open({ station: a.dataset.station, dest: a.dataset.dest, shuttle: a.hasAttribute("data-navette") || !!a.dataset.dest });
     dlg.showModal();
-    dform.elements.date.focus();
+    api.focus();
   });
   dlg.querySelector("[data-close]").addEventListener("click", function () { dlg.close(); });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });

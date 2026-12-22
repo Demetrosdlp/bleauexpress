@@ -72,7 +72,7 @@ export default ({ P, T, url, a, eur, eurDec, mark, figure, icon, ctas, trainLine
 
       <h2>Comment réserver la navette</h2>
       <ol>
-        <li>Remplis le formulaire (bouton « Réserver la navette ») : date, gare, spot, créneaux, nombre de grimpeurs. Il calcule le prix et prépare un message WhatsApp avec le récap.</li>
+        <li>Remplis le formulaire (bouton « Réserver la navette ») : dates, gare, nombre de grimpeurs, puis le spot et les heures pour chaque jour de navette. Il calcule le prix et prépare un message WhatsApp avec le récap.</li>
         <li>Tu appuies sur Envoyer dans WhatsApp.</li>
         <li>Je te réponds personnellement pour confirmer l'horaire et le point de prise en charge, en général dans l'heure entre 8h et 20h.</li>
       </ol>

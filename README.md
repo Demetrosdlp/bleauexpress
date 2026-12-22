@@ -4,6 +4,7 @@ Location de crash pads & navette escalade à Fontainebleau. FR + EN, hébergé s
 
 ## Modifier un prix, un horaire, le stock
 Tout est dans **`data/tarifs.json`** (source unique : pages, `<title>`, meta, JSON-LD, formulaire).
+Remise sur les séjours de 3 jours et plus : `remise_forfait` (en %, 0 = désactivée).
 Pousser sur `main` : GitHub reconstruit et publie le site automatiquement.
 
 ## Commandes (Node ≥ 18, aucune dépendance)
@@ -15,6 +16,6 @@ Pousser sur `main` : GitHub reconstruit et publie le site automatiquement.
 ## Arborescence
 - `content/fr/*.mjs`, `content/en/*.mjs` : textes des pages
 - `src/css/site.css` : styles (inlinés dans chaque page au build)
-- `src/js/booking.js` : réservation V1 (WhatsApp), module isolé, à remplacer par le futur backend
+- `src/js/booking.js` : réservation « planning de séjour » (WhatsApp), module isolé, à remplacer par le futur backend
 - `assets/` : polices (OFL), images, favicons
 - `scripts/` : build, serveur local, images

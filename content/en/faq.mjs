@@ -1,13 +1,15 @@
 export default (ctx) => {
-  const { P, C, G, a, eur, mark, todo, ctas, related, mapsUrl } = ctx;
+  const { P, C, G, a, eur, mark, todo, ctas, related, mapsUrl, dest } = ctx;
   const rdv = ["melun", "bois-le-roi", "fontainebleau-avon"].map((k) => `<a href="${mapsUrl(k)}" rel="noopener" target="_blank">${G[k].nom}</a>`).join(" · ");
+  /* worked example: 3 days at Bois-le-Roi, 2 pads, shuttle on 2 days out of 3 */
+  const xp = 2 * (P.bois + 2 * P.supp_bois), xn = dest("franchard").prix["bois-le-roi"] + dest("canon-saint-germain").prix["bois-le-roi"];
   const faq = [
     { q: "How much does it cost to rent a crash pad in Fontainebleau?",
       a: `<p>Prices are per day and depend on the pick-up station: ${eur(P.melun)} at Melun, ${eur(P.bois)} at Bois-le-Roi and ${eur(P.avon)} at Fontainebleau-Avon. The difference covers our travel costs. A carry strap is included, and the brush + guidebook option is ${eur(P.option)} extra per day. Details on our ${a("pilier", "crash pad rental Fontainebleau")} page.</p>` },
     { q: "Where and when do I pick up my crash pad?",
       a: `<p>Right at your chosen station: Melun, Bois-le-Roi or Fontainebleau-Avon. Times are flexible, between 8am and 8pm, 7 days a week: we agree on the time when you book. At Melun, we meet at the rear exit of the station; at Bois-le-Roi, at the rear exit, car park side; at Fontainebleau-Avon, the meeting point is confirmed by message when you book. On Google Maps: ${rdv}. Returning the pad is arranged with you by message, I'm flexible.</p>` },
     { q: "How do I book?",
-      a: `<p>The easiest way is the "Book" button on this site. Choose the date, station and number of pads, see the price, and a pre-filled WhatsApp message goes to BleauExpress. You can also call <a href="tel:${C.telLien}">${C.telInternational}</a>. Your booking is confirmed by message or phone. Our stock is small (${P.pads} crash pads), so book ahead.</p>` },
+      a: `<p>The easiest way is the "Book" button on this site. Choose your dates, station and number of pads, plan each day and see the price. Check your summary, then send it as a pre-filled WhatsApp message. You can also call <a href="tel:${C.telLien}">${C.telInternational}</a>. Your booking is confirmed by message or phone. Our stock is small (${P.pads} crash pads), so book ahead.</p>` },
     { q: "When will I get an answer?",
       a: `<p>I reply personally, usually within the hour, between 8am and 8pm. Requests sent in the evening are handled first thing the next morning. If it's urgent, call me on <a href="tel:${C.telLien}">${C.telInternational}</a>. We speak English on WhatsApp and on the phone.</p>` },
     { q: "How many crash pads do 2 or 3 climbers need?",
@@ -27,7 +29,9 @@ export default (ctx) => {
     { q: "Is there a deposit?",
       a: `<p>No cash deposit. For crash pads, I just ask you to show an ID when you pick them up. Nothing needed for the shuttle.</p>` },
     { q: "Can I rent a crash pad for several days?",
-      a: `<p>Yes, up to ${P.joursMax} days in a row, with one pick-up and one return. The first day is at the station price, then each extra day is +${eur(P.supp_melun)} at Melun, +${eur(P.supp_bois)} at Bois-le-Roi and +${eur(P.supp_avon)} at Fontainebleau-Avon. For a weekend, that's ${eur(P.we_melun)}, ${eur(P.we_bois)} or ${eur(P.we_avon)} per pad. The brush + guidebook option stays at ${eur(P.option)} per day. Pick the number of days in the booking form.</p>` },
+      a: `<p>Yes, up to ${P.joursMax} days in a row, with one pick-up and one return. The first day is at the station price, then each extra day is +${eur(P.supp_melun)} at Melun, +${eur(P.supp_bois)} at Bois-le-Roi and +${eur(P.supp_avon)} at Fontainebleau-Avon. For a weekend, that's ${eur(P.we_melun)}, ${eur(P.we_bois)} or ${eur(P.we_avon)} per pad. The brush + guidebook option stays at ${eur(P.option)} per day. Pick your arrival and return dates in the booking form.</p>` },
+    { q: "Can I book several days and mix pads and shuttle?",
+      a: `<p>Yes, up to ${P.joursMax} days in a row. In the booking form, you choose for each day: pads only, shuttle only, pads + shuttle, or a rest day. You keep the same station and the same pads for the whole stay: pads are charged from the first to the last day you need them, rest days included. The shuttle is only charged on the days you take it, at the price for that area, for the whole group. Example from Bois-le-Roi, 3 days with 2 pads, and the shuttle to Franchard then Rocher Canon: ${eur(xp)} for pads + ${eur(xn)} for the shuttle = ${eur(xp + xn)}.</p>` },
     { q: "Where can I climb with a rented pad?",
       a: `<p>Anywhere climbing is allowed in the Fontainebleau forest, on the marked areas maintained by COSIROC and the ONF: Bas Cuvier, Apremont, Franchard, Rocher Canon, the Trois Pignons… Every area is reachable by shuttle from all 3 stations. See our ${a("spots", "Fontainebleau bouldering areas")} page.</p>` }
   ];

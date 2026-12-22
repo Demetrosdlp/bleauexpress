@@ -31,6 +31,8 @@ const BASE = TEST ? SITE_CFG.cheminTest.replace(/\/$/, "") : "";
 const IMGS = JSON.parse(fs.readFileSync(path.join(ROOT, "assets", "img", "manifest.json"), "utf8"));
 const G = T.location.gares;
 const C = T.contact;
+const H = T.navette.horaires;
+if (!(T.remise_forfait >= 0 && T.remise_forfait < 100)) throw new Error("tarifs.json : remise_forfait doit être un nombre de 0 à 99 (en %)");
 /* Raccourcis de prix utilisés dans les contenus */
 const P = {
   melun: G["melun"].prix, bois: G["bois-le-roi"].prix, avon: G["fontainebleau-avon"].prix,
@@ -158,7 +160,7 @@ function makeCtx(lang, pageId) {
       return `<tr${o.highlight === k ? ' class="hl"' : ""}><th scope="row"><span class="lbl">${stnMark(k)}<span>${label}</span></span></th><td class="price">${eur(G[k].prix)}<small>${l.perDay}</small></td></tr>`;
     }).join("");
     const hk = o.highlight && G[o.highlight] ? o.highlight : null;
-    const extra = `<tr class="extra"><th scope="row"><span class="lbl">${mark("white", "+")}<span>${lang === "fr" ? "Jour supplémentaire" : "Extra day"}<span class="sub">${hk ? (lang === "fr" ? `même pad, un seul retrait et retour · week-end ${eur(G[hk].prix + G[hk].jourSupplementaire)}` : `same pad, one pick-up and return · weekend ${eur(G[hk].prix + G[hk].jourSupplementaire)}`) : T.location.ordreGares.map((k) => `${stationName(k)} +${eur(G[k].jourSupplementaire)}`).join(" · ")}</span></span></span></th><td class="price">${hk ? "+" + eur(G[hk].jourSupplementaire) : (lang === "fr" ? "dès +" : "from +") + eur(Math.min(...Object.values(G).map((g) => g.jourSupplementaire)))}</td></tr>`;
+    const extra = `<tr class="extra"><th scope="row"><span class="lbl">${mark("white", "+")}<span>${lang === "fr" ? "Séjour sur plusieurs jours" : "Stay of several days"}<span class="sub">${lang === "fr" ? "par jour supplémentaire : " : "per extra day: "}${hk ? (lang === "fr" ? `même pad, un seul retrait et retour · week-end ${eur(G[hk].prix + G[hk].jourSupplementaire)}` : `same pad, one pick-up and return · weekend ${eur(G[hk].prix + G[hk].jourSupplementaire)}`) : T.location.ordreGares.map((k) => `${stationName(k)} +${eur(G[k].jourSupplementaire)}`).join(" · ")}</span></span></span></th><td class="price">${hk ? "+" + eur(G[hk].jourSupplementaire) : (lang === "fr" ? "dès +" : "from +") + eur(Math.min(...Object.values(G).map((g) => g.jourSupplementaire)))}</td></tr>`;
     const nav = o.navette === false ? "" : `<tr><th scope="row"><span class="lbl">${mark("black", "N")}<span>${lang === "fr" ? "Navette" : "Shuttle"}<span class="sub">${lang === "fr" ? `aller-retour · prix par groupe (1 à ${P.grimpeurs})` : `return trip · price per group (1–${P.grimpeurs})`}</span></span></span></th><td class="price">${l.from} ${eur(P.navette)}</td></tr>`;
     const cap = lang === "fr" ? "Crash pad · prix/jour, retrait en gare" : "Crash pad · price per day, station pick-up";
     return `<table class="topo"><caption>${cap}</caption><tbody>${rows}${extra}${nav}</tbody></table>
@@ -348,12 +350,19 @@ function layout(lang, id, page) {
   const ogImg = SITE + "/assets/img/og-bleauexpress.jpg";
   const noindex = TEST ? '\n<meta name="robots" content="noindex, nofollow">' : page.noindex ? '\n<meta name="robots" content="noindex, follow">' : "";
   const bookingCfg = JSON.stringify({
-    lang, wa: C.whatsapp, tel: C.telAffiche, telLien: C.telLien,
+    lang,
+    /* pas wa.me : sa redirection remplace les émojis par « � » */
+    waSend: "https://api.whatsapp.com/send?phone=" + C.telLien.replace(/\D/g, ""),
     stations: T.location.ordreGares.map((k) => ({ id: k, name: G[k].nom, price: G[k].prix, extra: G[k].jourSupplementaire })),
     maxDays: P.joursMax,
-    option: P.option, maxPads: P.pads, shuttleFrom: P.navette, maxClimbers: P.grimpeurs,
-    slots: T.navette.creneaux,
-    dest: T.navette.destinations.map((d) => ({ id: d.id, name: d.nom, prix: d.prix }))
+    option: P.option, maxPads: P.pads, maxClimbers: P.grimpeurs,
+    discount: T.remise_forfait, discountMinDays: T.remise_forfait_jours_min,
+    hours: {
+      step: T.reservation.pasMinutes, stationList: T.reservation.heuresGare, outList: H.aller.liste, backList: H.retour.liste,
+      stdOut: H.aller.standards, stdBack: H.retour.standards, early: P.hors, late: P.tard,
+      earlyBefore: H.supplementSiDepartAvant, requestBefore: H.surDemandeSiDepartAvant, lateAfter: H.supplementSiRetourApres
+    },
+    dest: T.navette.destinations.map((d) => ({ id: d.id, name: d.nom, court: d.nom.replace(/\s*\(.*\)$/, ""), secteur: d.secteur, prix: d.prix }))
   });
 
   return `<!doctype html>
@@ -445,45 +454,44 @@ ${bookingDialog(lang)}
 `;
 }
 
-/* Formulaire de réservation V1 (dialog). Logique : src/js/booking.js (module isolé, remplaçable). */
+/* Formulaire de réservation « planning de séjour » (dialog). Logique : src/js/booking.js (module isolé, remplaçable). */
 function bookingDialog(lang, inline = false) {
   const fr = lang === "fr";
   const e = (n) => (fr ? n + " €" : "€" + n);
   const stations = T.location.ordreGares.map((k) => `<option value="${k}">${G[k].nom} · ${fr ? G[k].prix + " €/jour" : "€" + G[k].prix + "/day"}</option>`).join("");
   const pads = Array.from({ length: P.pads + 1 }, (_, i) => `<option value="${i}"${i === 1 ? " selected" : ""}>${i === 0 ? (fr ? "Aucun (navette seule)" : "None (shuttle only)") : i}</option>`).join("");
-  const slot = (arr) => arr.map((s) => `<option value="${s.id}">${s[lang]}${s.supplement ? ` (+${e(s.supplement)})` : ""}</option>`).join("");
-  const climbers = Array.from({ length: P.grimpeurs }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
-  const dests = [1, 2, 3, 4].map((n) => {
-    const ds = T.navette.destinations.filter((d) => d.secteur === n);
-    return ds.length ? `<optgroup label="${fr ? "Secteur" : "Zone"} ${n}">${ds.map((d) => `<option value="${d.id}">${esc(d.nom)}</option>`).join("")}</optgroup>` : "";
-  }).join("") + `<option value="autre">${fr ? "Autre spot / je ne sais pas encore (prix à confirmer)" : "Another area / not sure yet (price to confirm)"}</option>`;
+  const presets = [["day", fr ? "Journée" : "One day"], ["weekend", fr ? "Week-end" : "Weekend"], ["stay", fr ? "Séjour" : "Longer stay"], ["custom", fr ? "Sur mesure" : "Custom"]]
+    .map(([id, label]) => `<button type="button" data-preset="${id}" aria-pressed="false">${label}</button>`).join("");
   const telShown = fr ? C.telAffiche : C.telInternational;
   const form = `<form class="bk" data-booking-form novalidate>
  <div class="bk-fields" data-fields>
+  <div class="bk-presets" role="group" aria-label="${fr ? "Formule" : "Type of stay"}">${presets}</div>
   <div class="bk-grid">
-    <label>${fr ? "Date (1er jour)" : "Date (first day)"}<input type="date" name="date" required></label>
-    <label>${fr ? "Nombre de jours" : "Number of days"}<select name="days">${Array.from({ length: P.joursMax }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("")}</select></label>
-    <label>${fr ? "Gare de retrait" : "Pick-up station"}<select name="station" required>${stations}</select></label>
-    <label>Crash pads<select name="pads">${pads}</select></label>
+    <label>${fr ? "Date d'arrivée" : "Arrival date"}<input type="date" name="date" required></label>
+    <label>${fr ? "Heure d'arrivée en gare" : "Arrival time at the station"}<select name="arrTime"></select></label>
+    <label>${fr ? "Date de retour" : "Return date"}<input type="date" name="retDate"></label>
+    <label>${fr ? "Heure de retour" : "Return time"}<select name="retTime"></select></label>
+    <label>${fr ? "Gare (pour tout le séjour)" : "Station (for the whole stay)"}<select name="station" required>${stations}</select></label>
+    <label>${fr ? "Crash pads (gardés tout le séjour)" : "Crash pads (kept for the whole stay)"}<select name="pads">${pads}</select></label>
+    <label>${fr ? "Nombre de grimpeurs" : "Number of climbers"}<input type="number" name="climbers" min="1" max="${P.grimpeurs}" value="1" inputmode="numeric" required></label>
     <label>${fr ? "Prénom" : "First name"}<input type="text" name="name" autocomplete="given-name" required maxlength="40"></label>
   </div>
-  <p class="bk-hint">${fr ? `Plusieurs jours : un seul retrait et un seul retour, jour supplémentaire ${T.location.ordreGares.map((k) => `+${G[k].jourSupplementaire} € à ${G[k].nom}`).join(", ")}.` : `Several days: one pick-up and one return, extra day ${T.location.ordreGares.map((k) => `+€${G[k].jourSupplementaire} at ${G[k].nom}`).join(", ")}.`}</p>
-  <label class="bk-check"><input type="checkbox" name="option"> ${fr ? `Option brosse + topo (+${P.option} €/jour)` : `Brush + guidebook option (+€${P.option}/day)`}</label>
-  <label class="bk-check"><input type="checkbox" name="shuttle" data-shuttle-toggle> ${fr ? `Je veux aussi la navette (dès ${P.navette} € par groupe, aller-retour)` : `I also want the shuttle (from €${P.navette} per group, return trip)`}</label>
-  <fieldset class="bk-shuttle" data-shuttle-fields disabled hidden>
-    <legend>${fr ? "Navette" : "Shuttle"}</legend>
-    <label class="bk-wide">${fr ? "Spot de destination" : "Destination area"}<select name="dest">${dests}</select></label>
-    <div class="bk-grid">
-      <label>${fr ? "Aller (départ gare)" : "Outbound (from station)"}<select name="out">${slot(T.navette.creneaux.aller)}</select></label>
-      <label>${fr ? "Retour (vers la gare)" : "Return (to station)"}<select name="back">${slot(T.navette.creneaux.retour)}</select></label>
-      <label>${fr ? "Grimpeurs" : "Climbers"}<select name="climbers">${climbers}</select></label>
-    </div>
-  </fieldset>
-  <output class="bk-total" data-total aria-live="polite"></output>
+  <label class="bk-check"><input type="checkbox" name="option"> ${fr ? `Option brosse + topo (+${P.option} €/jour de location)` : `Brush + guidebook option (+€${P.option}/rental day)`}</label>
+  <p class="bk-sub">${fr ? "Ton planning" : "Your schedule"}</p>
+  <div class="bk-planning" data-planning></div>
+  <div class="bk-row"><button type="button" class="bk-add" data-add>${fr ? "+ Ajouter un jour" : "+ Add a day"}</button><button type="button" class="bk-edit" data-remove hidden>${fr ? "Retirer le dernier jour" : "Remove the last day"}</button></div>
+  <p class="bk-hint">${fr ? `Jusqu'à ${P.joursMax} jours d'affilée. Pads : un seul retrait et un seul retour, jours de repos compris ; jour supplémentaire ${T.location.ordreGares.map((k) => `+${e(G[k].jourSupplementaire)} à ${G[k].nom}`).join(", ")}. Navette : prix par groupe, aller-retour, pour chaque jour choisi.` : `Up to ${P.joursMax} days in a row. Pads: one pick-up and one return, rest days included; extra day ${T.location.ordreGares.map((k) => `+${e(G[k].jourSupplementaire)} at ${G[k].nom}`).join(", ")}. Shuttle: price per group, return trip, for each day you choose.`}</p>
+  <div class="bk-total"><ul data-detail></ul><p aria-live="polite"><strong data-total></strong> <span data-per></span></p></div>
   <p class="bk-err" data-error role="alert" hidden></p>
-  <button type="submit" class="btn btn-wa bk-send">${fr ? "Envoyer ma demande sur WhatsApp" : "Send my request on WhatsApp"}</button>
+  <button type="submit" class="btn btn-main bk-send" data-review>${fr ? "Voir le récap" : "Review my request"}</button>
   <p class="bk-fast">${fr ? "Je te réponds personnellement, en général dans l'heure entre 8h et 20h." : "I reply personally, usually within the hour, 8am–8pm. We speak English."}</p>
   <p class="bk-alt">${fr ? `ou appelle le <a href="tel:${C.telLien}">${C.telAffiche}</a>. Petit stock (${P.pads} pads, une seule navette) : pense à réserver à l'avance.` : `or call <a href="tel:${C.telLien}">${C.telInternational}</a>. Small stock (${P.pads} pads, one shuttle): book ahead.`}</p>
+ </div>
+ <div class="bk-recap" data-recap hidden tabindex="-1">
+  <p class="bk-done-t">${fr ? "Ton message, prêt à envoyer" : "Your message, ready to send"}</p>
+  <div class="bk-bubble" data-message></div>
+  <a class="btn btn-wa bk-send" data-send href="${C.whatsapp}" rel="noopener" target="_blank">${fr ? "Envoyer sur WhatsApp" : "Send on WhatsApp"}</a>
+  <button type="button" class="bk-edit" data-edit>${fr ? "← Modifier ma demande" : "← Edit my request"}</button>
  </div>
  <div class="bk-done" data-done hidden tabindex="-1">
   <p class="bk-done-t">${fr ? "Ta demande est prête dans WhatsApp, appuie sur Envoyer 👍" : "Your request is ready in WhatsApp, just hit Send 👍"}</p>

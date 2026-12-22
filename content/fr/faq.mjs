@@ -1,13 +1,15 @@
 export default (ctx) => {
-  const { P, C, G, a, eur, mark, todo, ctas, related, mapsUrl } = ctx;
+  const { P, C, G, a, eur, mark, todo, ctas, related, mapsUrl, dest } = ctx;
   const rdv = ["melun", "bois-le-roi", "fontainebleau-avon"].map((k) => `<a href="${mapsUrl(k)}" rel="noopener" target="_blank">${G[k].nom}</a>`).join(" · ");
+  /* exemple chiffré : 3 jours à Bois-le-Roi, 2 pads, navette 2 jours sur 3 */
+  const xp = 2 * (P.bois + 2 * P.supp_bois), xn = dest("franchard").prix["bois-le-roi"] + dest("canon-saint-germain").prix["bois-le-roi"];
   const faq = [
     { q: "Combien coûte la location d'un crash pad à Fontainebleau ?",
       a: `<p>Le prix est à la journée et dépend de la gare de retrait : ${eur(P.melun)} à Melun, ${eur(P.bois)} à Bois-le-Roi et ${eur(P.avon)} à Fontainebleau-Avon. La différence couvre nos frais de déplacement. La sangle de portage est incluse. L'option brosse + topo coûte ${eur(P.option)} de plus par jour. Détails sur la page ${a("pilier", "location crash pad Fontainebleau")}.</p>` },
     { q: "Où et quand je récupère mon crash pad ?",
       a: `<p>Directement à la gare que tu as choisie : Melun, Bois-le-Roi ou Fontainebleau-Avon. Les horaires sont flexibles, entre 8h et 20h, 7j/7 : on cale l'heure ensemble à la réservation. À Melun, on se retrouve à la sortie arrière de la gare ; à Bois-le-Roi, à la sortie arrière, côté parking ; à Fontainebleau-Avon, le point de rendez-vous est précisé par message à la réservation. Sur Google Maps : ${rdv}. Le retour du pad se cale avec toi par message, je suis arrangeant.</p>` },
     { q: "Comment réserver ?",
-      a: `<p>Le plus simple : le bouton « Réserver » du site. Tu choisis la date, la gare et le nombre de pads, le prix s'affiche, et un message WhatsApp pré-rempli part vers BleauExpress. Tu peux aussi appeler le <a href="tel:${C.telLien}">${C.telAffiche}</a>. La réservation est confirmée par message ou par appel. Le stock est petit (${P.pads} crash pads), alors pense à réserver à l'avance.</p>` },
+      a: `<p>Le plus simple : le bouton « Réserver » du site. Tu choisis tes dates, la gare et le nombre de pads, tu composes ton planning jour par jour, et le prix s'affiche. Tu relis ton récap, puis il part dans un message WhatsApp pré-rempli. Tu peux aussi appeler le <a href="tel:${C.telLien}">${C.telAffiche}</a>. La réservation est confirmée par message ou par appel. Le stock est petit (${P.pads} crash pads), alors pense à réserver à l'avance.</p>` },
     { q: "Quand vais-je avoir une réponse ?",
       a: `<p>Je te réponds personnellement, en général dans l'heure, entre 8h et 20h. Les demandes envoyées le soir sont traitées dès le lendemain matin. En cas d'urgence, appelle-moi au <a href="tel:${C.telLien}">${C.telAffiche}</a>.</p>` },
     { q: "Combien de crash pads prendre pour 2 ou 3 grimpeurs ?",
@@ -27,7 +29,9 @@ export default (ctx) => {
     { q: "Y a-t-il une caution ?",
       a: `<p>Pas de caution en argent. Pour les crash pads, je te demande simplement de présenter une pièce d'identité au retrait. Rien à prévoir pour la navette.</p>` },
     { q: "Je peux louer un crash pad plusieurs jours ?",
-      a: `<p>Oui, jusqu'à ${P.joursMax} jours d'affilée, avec un seul retrait et un seul retour. Le premier jour est au prix de la gare, puis chaque jour supplémentaire coûte +${eur(P.supp_melun)} à Melun, +${eur(P.supp_bois)} à Bois-le-Roi et +${eur(P.supp_avon)} à Fontainebleau-Avon. Exemple pour un week-end : ${eur(P.we_melun)}, ${eur(P.we_bois)} ou ${eur(P.we_avon)} le pad. L'option brosse + topo reste à ${eur(P.option)} par jour. Choisis le nombre de jours dans le formulaire de réservation.</p>` },
+      a: `<p>Oui, jusqu'à ${P.joursMax} jours d'affilée, avec un seul retrait et un seul retour. Le premier jour est au prix de la gare, puis chaque jour supplémentaire coûte +${eur(P.supp_melun)} à Melun, +${eur(P.supp_bois)} à Bois-le-Roi et +${eur(P.supp_avon)} à Fontainebleau-Avon. Exemple pour un week-end : ${eur(P.we_melun)}, ${eur(P.we_bois)} ou ${eur(P.we_avon)} le pad. L'option brosse + topo reste à ${eur(P.option)} par jour. Choisis tes dates d'arrivée et de retour dans le formulaire de réservation.</p>` },
+    { q: "Je peux réserver plusieurs jours et mélanger pads et navette ?",
+      a: `<p>Oui, jusqu'à ${P.joursMax} jours d'affilée. Dans le formulaire, tu choisis pour chaque jour : pads seuls, navette seule, pads + navette ou repos. Tu gardes la même gare et les mêmes pads pendant tout le séjour : ils se paient du premier au dernier jour où tu en as besoin, jours de repos compris. La navette se paie seulement les jours où tu la prends, au prix du spot, pour tout le groupe. Exemple depuis Bois-le-Roi, 3 jours avec 2 pads, et la navette vers Franchard puis Rocher Canon : ${eur(xp)} de pads + ${eur(xn)} de navette = ${eur(xp + xn)}.</p>` },
     { q: "Où grimper avec un crash pad loué ?",
       a: `<p>Partout où l'escalade est autorisée en forêt de Fontainebleau, sur les sites balisés (COSIROC / ONF) : Bas Cuvier, Apremont, Franchard, Rocher Canon, les Trois Pignons… Tous les spots sont accessibles en navette depuis les 3 gares. Voir notre page ${a("spots", "spots d'escalade à Fontainebleau")}.</p>` }
   ];

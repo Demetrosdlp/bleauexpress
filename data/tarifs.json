@@ -54,7 +54,7 @@
       "sangle de portage"
     ],
     "plusieursJours": {
-      "_doc": "Location de plusieurs jours d'affilée : prix du 1er jour (gares.*.prix) + gares.*.jourSupplementaire par jour en plus. Un seul retrait et un seul retour. L'option brosse + topo reste facturée par jour. Le formulaire propose 1 à joursMax jours.",
+      "_doc": "Location de plusieurs jours d'affilée : prix du 1er jour (gares.*.prix) + gares.*.jourSupplementaire par jour en plus. Compté du premier au dernier jour avec pads, jours de repos compris. Un seul retrait et un seul retour. L'option brosse + topo reste facturée par jour. Le formulaire propose 1 à joursMax jours.",
       "joursMax": 7
     }
   },
@@ -185,53 +185,37 @@
         }
       }
     ],
-    "creneaux": {
-      "aller": [
-        {
-          "id": "8h-11h",
-          "fr": "8h – 11h",
-          "en": "8am – 11am",
-          "supplement": 0
-        },
-        {
-          "id": "14h-16h",
-          "fr": "14h – 16h",
-          "en": "2pm – 4pm",
-          "supplement": 0
-        },
-        {
-          "id": "7h-8h",
-          "fr": "Avant 8h",
-          "en": "Before 8am",
-          "supplement": 5
-        },
-        {
-          "id": "avant-7h",
-          "fr": "Avant 7h (sur demande)",
-          "en": "Before 7am (on request)",
-          "supplement": null,
-          "surDemande": true
-        }
-      ],
-      "retour": [
-        {
-          "id": "16h30-19h30",
-          "fr": "16h30 – 19h30",
-          "en": "4:30pm – 7:30pm",
-          "supplement": 0
-        },
-        {
-          "id": "apres-19h30",
-          "fr": "Après 19h30",
-          "en": "After 7:30pm",
-          "supplement": 8
-        }
-      ]
-    },
     "supplementHorsHoraires": 5,
     "supplementRetourApres1930": 8,
+    "horaires": {
+      "_doc": "standards = créneaux affichés en indication ; liste = première et dernière heure proposées dans le formulaire (par pas de reservation.pasMinutes). Les seuils déclenchent les suppléments ci-dessus.",
+      "aller": {
+        "standards": [
+          "08:00-11:00",
+          "14:00-16:00"
+        ],
+        "liste": "06:00-18:00"
+      },
+      "retour": {
+        "standards": [
+          "16:30-19:30"
+        ],
+        "liste": "12:00-22:00"
+      },
+      "supplementSiDepartAvant": "08:00",
+      "surDemandeSiDepartAvant": "07:00",
+      "supplementSiRetourApres": "19:30"
+    },
     "supplements": "Par groupe : départ avant 8h = supplementHorsHoraires ; retour après 19h30 = supplementRetourApres1930 ; départ avant 7h = sur demande, sans montant fixe."
   },
+  "reservation": {
+    "_doc": "Heures d'arrivée et de retour en gare proposées dans le formulaire.",
+    "pasMinutes": 30,
+    "heuresGare": "07:00-20:00"
+  },
+  "_doc_remise": "remise_forfait = remise en % appliquée au total des séjours d'au moins remise_forfait_jours_min jours. 0 = désactivée (rien ne s'affiche). Exemple : 10 = -10 %.",
+  "remise_forfait": 0,
+  "remise_forfait_jours_min": 3,
   "stock": {
     "_doc": "Pour le futur système de réservation (stock en temps réel). Une location de N jours bloque le(s) pad(s) sur TOUTE la durée (du retrait au retour). Côté site V1 : sert de maximum dans le formulaire.",
     "crashPads": 5,
