@@ -1,6 +1,6 @@
-export default ({ a, mark, guideCards, ctas, related, P, eur }) => ({
+export default ({ a, mark, guideCards, ctas, related, P, eur, url, versLangue }) => ({
   title: "Guides pour grimper à Fontainebleau | BleauExpress",
-  description: "Nos guides pour grimper à Bleau : venir sans voiture depuis Paris, débuter le bloc, choisir le nombre de crash pads. Conseils simples et tarifs à jour.",
+  description: `Nos guides pour grimper à Bleau : venir en train, choisir la saison, débuter, louer son crash pad et savoir combien en prendre. Tarifs à jour.`,
   h1: "Guides pour grimper à Fontainebleau",
   crumb: "Guides",
   body: `
@@ -15,6 +15,12 @@ export default ({ a, mark, guideCards, ctas, related, P, eur }) => ({
 <section class="band">
   <div class="wrap">
     ${guideCards()}
+    <h2 class="h-small" style="margin-top:28px">Pages pratiques</h2>
+    <div class="cards cards-3">
+      <a class="card" href="${url("paris")}"><span class="card-top">${mark("orange", "P")}</span><span class="card-t">Location crash pad depuis Paris</span><span class="card-s">Voyage les mains libres : le pad t'attend à la descente du train.</span></a>
+      <a class="card" href="${url("fermetures")}"><span class="card-top">${mark("red", "!")}</span><span class="card-t">Fermetures et risque incendie</span><span class="card-s">La forêt est-elle ouverte ? Où vérifier, et ce que devient ta réservation.</span></a>
+    </div>
+    <p style="margin-top:18px">Auf Deutsch: ${versLangue("pilier", "de", "Crashpad-Verleih in Fontainebleau")} · ${versLangue("gDebuter", "de", "Bouldern in Fontainebleau für Anfänger")}</p>
   </div>
 </section>
 <section>

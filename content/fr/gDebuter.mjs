@@ -1,4 +1,4 @@
-export default ({ P, a, ext, eur, mark, figure, ctas, related, guideCards, shuttlePriceText }) => ({
+export default ({ P, a, ext, eur, mark, figure, ctas, related, guideCards, shuttlePriceText, fireNote, versLangue }) => ({
   title: "Débuter le bloc à Bleau : secteurs et matériel",
   description: "Première fois à Fontainebleau ? Les circuits de couleur, comment choisir un secteur, le matériel à prévoir et les règles du grès, expliqués simplement.",
   h1: "Débuter le bloc à Bleau : quel secteur choisir et quel matériel",
@@ -48,6 +48,7 @@ export default ({ P, a, ext, eur, mark, figure, ctas, related, guideCards, shutt
       <li><strong>Rocher Canon</strong> : un massif au nord de la forêt, apprécié pour ses circuits variés et son ambiance de pinède. Navette : ${shuttlePriceText("canon-saint-germain")}.</li>
       <li><strong>Bas Cuvier</strong> : le berceau historique du bloc, très fréquenté et au grès parfois patiné. À voir au moins une fois, avec soin. Navette : ${shuttlePriceText("cuvier-apremont")}.</li>
     </ul>
+    ${fireNote()}
     <p>Ces repères ne remplacent pas un topo : le niveau d'un circuit se vérifie dans Boolder ou sur bleau.info. Tous ces secteurs, et bien d'autres, sont détaillés sur notre page ${a("spots", "spots d'escalade à Fontainebleau")}, et tous sont accessibles en ${a("navette", "navette escalade")} depuis les trois gares.</p>
   </div>
 </section>

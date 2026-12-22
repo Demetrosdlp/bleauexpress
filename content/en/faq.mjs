@@ -4,7 +4,7 @@ export default (ctx) => {
   /* worked example: 3 days at Bois-le-Roi, 2 pads, shuttle on 2 days out of 3 */
   const xp = 2 * (P.bois + 2 * P.supp_bois), xn = dest("franchard").prix["bois-le-roi"] + dest("canon-saint-germain").prix["bois-le-roi"];
   const faq = [
-    { q: "How much does it cost to rent a crash pad in Fontainebleau?",
+    { q: "How much does crash pad hire cost in Fontainebleau?",
       a: `<p>Prices are per day and depend on the pick-up station: ${eur(P.melun)} at Melun, ${eur(P.bois)} at Bois-le-Roi and ${eur(P.avon)} at Fontainebleau-Avon. The difference covers our travel costs. A carry strap is included, and the brush + guidebook option is ${eur(P.option)} extra per day. Details on our ${a("pilier", "crash pad rental Fontainebleau")} page.</p>` },
     { q: "Where and when do I pick up my crash pad?",
       a: `<p>Right at your chosen station: Melun, Bois-le-Roi or Fontainebleau-Avon. Times are flexible, between 8am and 8pm, 7 days a week: we agree on the time when you book. At Melun, we meet at the rear exit of the station; at Bois-le-Roi, at the rear exit, car park side; at Fontainebleau-Avon, the meeting point is confirmed by message when you book. On Google Maps: ${rdv}. Returning the pad is arranged with you by message, I'm flexible.</p>` },
@@ -12,12 +12,16 @@ export default (ctx) => {
       a: `<p>The easiest way is the "Book" button on this site. Choose your dates, station and number of pads, plan each day and see the price. Check your summary, then send it as a pre-filled WhatsApp message. You can also call <a href="tel:${C.telLien}">${C.telInternational}</a>. Your booking is confirmed by message or phone. Our stock is small (${P.pads} crash pads), so book ahead.</p>` },
     { q: "When will I get an answer?",
       a: `<p>I reply personally, usually within the hour, between 8am and 8pm. Requests sent in the evening are handled first thing the next morning. If it's urgent, call me on <a href="tel:${C.telLien}">${C.telInternational}</a>. We speak English on WhatsApp and on the phone.</p>` },
+    { q: "Is crash mat hire the same as crash pad rental?",
+      a: `<p>Yes. Crash mat, crash pad or bouldering mat: they're all names for the thick folding mat you put under a boulder to cushion falls. Crash mat hire at BleauExpress includes the carry strap, and you collect it at the station. Coming from the city? See ${a("paris", "crash pad hire from Paris")}.</p>` },
     { q: "How many crash pads do 2 or 3 climbers need?",
       a: `<p>For 2 or 3 climbers, two crash pads cover the landing zone well on most boulders. Take a third for high boulders or uneven landings. The more pads on the ground, the safer your falls. We can rent up to ${P.pads} pads in total.</p>` },
     { q: "I'm new to bouldering. Is this for me?",
       a: `<p>Yes! BleauExpress is for beginners and experienced climbers alike. In Font, circuits are colour-coded by difficulty and many boulders are low, perfect for learning. Take the brush + guidebook option to find a suitable circuit, or install the Boolder app. Please also read our tips on ${a("responsable", "responsible climbing")}.</p>` },
     { q: "It rained. Can we still climb?",
-      a: `<p>No: never climb on wet sandstone. When wet, Fontainebleau sandstone becomes fragile and holds break, which can't be undone. Wait for the rock to dry. If it rains, we reschedule or cancel at no cost: just send me a message.</p>` },
+      a: `<p>No: never climb on wet sandstone. When wet, Fontainebleau sandstone becomes fragile and holds break, which can't be undone. Wait for the rock to dry. If it rains, we reschedule or cancel at no cost: just send me a message. More in our guide to the ${a("gMeteo", "best time to climb in Fontainebleau")}.</p>` },
+    { q: "Is the forest open? What if it's closed because of the fire risk?",
+      a: `<p>Access can be restricted when the fire risk is high, and some areas are still closed after the July 2026 fires. Check our ${a("fermetures", "closures and fire risk")} page, which links to the official map. If the forest is closed, we reschedule or cancel at no cost.</p>` },
     { q: "Can I cancel?",
       a: `<p>Yes, free of charge and with no conditions: just let me know by message. If it rains, we reschedule or cancel at no cost. This applies to both crash pad rental and the shuttle.</p>` },
     { q: "Can I combine the shuttle and a crash pad rental?",

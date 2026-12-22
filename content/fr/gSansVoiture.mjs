@@ -32,7 +32,7 @@ export default ({ P, G, a, eur, eurDec, mark, figure, ctas, trainLine, priceTabl
     <p>Quelle gare choisir ? Ça dépend surtout de ton budget pour le crash pad et du spot visé. ${a("melun", "Melun")} est la gare la plus proche de Paris et la moins chère pour la location. ${a("boisleroi", "Bois-le-Roi")} est un village en lisière de forêt, à mi-chemin. ${a("avon", "Fontainebleau-Avon")} est la gare de la ville de Fontainebleau, la plus connue des visiteurs.</p>
 
     <h2>2. Le crash pad : récupéré directement en gare</h2>
-    <p>Pas besoin d'acheter un pad ni de le transporter depuis Paris. Avec la ${a("pilier", "location de crash pad à Fontainebleau")}, on se retrouve à la gare choisie, à l'heure qui t'arrange entre 8h et 20h. Le prix est à la journée et dépend de la gare :</p>
+    <p>Pas besoin d'acheter un pad ni de le transporter : la ${a("paris", "location de crash pad depuis Paris")} se fait à la descente du train. Avec la ${a("pilier", "location de crash pad à Fontainebleau")}, on se retrouve à la gare choisie, à l'heure qui t'arrange entre 8h et 20h. Le prix est à la journée et dépend de la gare :</p>
     ${priceTable({ links: true, navette: false })}
     <p>La sangle de portage est incluse. En option, une brosse et un topo pour ${eur(P.option)} de plus par jour. Tu viens plusieurs jours ? Un seul retrait et un seul retour, avec un supplément par jour : un week-end revient à ${eur(P.we_melun)} à Melun, ${eur(P.we_bois)} à Bois-le-Roi ou ${eur(P.we_avon)} à Fontainebleau-Avon. Pas de caution en argent : une pièce d'identité suffit au retrait.</p>
     <p>Le stock est petit (${P.pads} crash pads au total), alors réserve à l'avance, surtout pour les week-ends.</p>
@@ -54,7 +54,7 @@ export default ({ P, G, a, eur, eurDec, mark, figure, ctas, trainLine, priceTabl
       <li><strong>Direction les blocs :</strong> la navette vous dépose au pied du secteur choisi.</li>
       <li><strong>Le soir :</strong> retour navette vers la gare, puis train pour Paris. Le retour du pad se cale avec toi par message, je suis arrangeant.</li>
     </ol>
-    <p>Il a plu ? On ne grimpe pas sur du grès humide : il est fragile mouillé et les prises cassent. Préviens-moi par message, on décale ou on annule sans frais. L'annulation est gratuite et sans conditions.</p>
+    <p>Il a plu ? On ne grimpe pas sur du grès humide : il est fragile mouillé et les prises cassent. Préviens-moi par message, on décale ou on annule sans frais. L'annulation est gratuite et sans conditions. Pour choisir ton jour, lis ${a("gMeteo", "quand grimper à Bleau")}.</p>
   </div>
 </section>
 

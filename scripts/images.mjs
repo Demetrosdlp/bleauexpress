@@ -49,6 +49,8 @@ fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(manifest, null,
 const logo = path.join(SRC, "BLEAU_EXPRESS__2_-removebg-preview.png");
 ff(["-i", logo, "-vf", "crop=480:260:10:110,scale=120:-2", "-c:v", "libwebp", "-quality", "85", path.join(OUT, "logo-bleauexpress.webp")]);
 ff(["-i", logo, "-vf", "crop=480:260:10:110,scale=512:-2", path.join(OUT, "logo-bleauexpress.png")]);
+/* Signature mail : 160x160, fond vert sauge */
+ff(["-f", "lavfi", "-i", "color=0xB9C7A9:s=640x640", "-i", logo, "-filter_complex", "[1]crop=430:276:38:112,scale=564:-2:flags=lanczos[l];[0][l]overlay=(W-w)/2:(H-h)/2,scale=160:160:flags=lanczos,format=rgb24", "-frames:v", "1", path.join(OUT, "logo-signature.png")]);
 ff(["-i", path.join(SRC, "BLEAU EXPRESS.png"), "-vf", "scale=180:180", path.join(ROOT, "assets", "apple-touch-icon.png")]);
 ff(["-i", path.join(SRC, "BLEAU EXPRESS.png"), "-vf", "scale=48:48", path.join(ROOT, "assets", "favicon-48.png")]);
 

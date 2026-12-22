@@ -24,7 +24,7 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
     <div class="prose">
       <div class="sec-h">${mark("blue", "2")}<h2>Bois-le-Roi, the sweet spot</h2></div>
       <p>Between Melun and Fontainebleau-Avon, Bois-le-Roi ticks a lot of boxes. The train ride from Paris Gare de Lyon is short, the station is small and easy, and you're in forest country as soon as you step off the platform. A crash pad costs ${eur(P.bois)} a day here. That's more than Melun, because we drive out to you, and less than Fontainebleau-Avon, which is further from our base.</p>
-      <p>It's a favourite with day-trippers who want to keep travel time down. Get off the train, collect your pad, and start your session.</p>
+      <p>It's a good choice for crash pad hire if you're on a day trip and want to keep travel time down. Get off the train, collect your pad, and start your session.</p>
       <h2>Getting to Bois-le-Roi by train</h2>
       <p>Bois-le-Roi is on Transilien line R from Paris Gare de Lyon, no change needed. Allow ≈ ${P.min_bois} minutes depending on the train. Not every train stops at every station, so double-check that "Bois-le-Roi" is listed when you buy your ticket or in the SNCF Connect app, and see same-day timetables on <a href="https://www.transilien.com/" rel="noopener" target="_blank">transilien.com</a>.</p>
       <p><strong>Where we meet:</strong> Rear exit, car park side. ${rdvLink("bois-le-roi")}</p>
@@ -46,7 +46,7 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
       <p>If nobody has gear, add the brush + guidebook option (+${eur(P.option)}/day). A soft brush removes excess chalk without damaging the sandstone, and the guidebook saves you a morning hunting for the start of the circuit.</p>
 
       <h2>What to bring for the day</h2>
-      <p>We take care of the pads. You bring your climbing shoes, chalk, plenty of water and food for the day, because there are no shops at the boulders. A light jacket helps too, since the forest is often cooler than Paris. Pack a bag for your rubbish: everything goes home with you.</p>
+      <p>Crash mat hire covers the bulky part. You bring your climbing shoes, chalk, plenty of water and food for the day, because there are no shops at the boulders. A light jacket helps too, since the forest is often cooler than Paris. Pack a bag for your rubbish: everything goes home with you.</p>
 
       <h2>Times and returns</h2>
       <p>We're available 7 days a week, 8am to 8pm. Pick-up and return times are agreed with you: early to make the most of cool conditions, or later if you arrive mid-morning. Shuttle returns run between 4:30 and 7:30pm. After 7:30pm there's a ${eur(P.tard)} supplement per group.</p>

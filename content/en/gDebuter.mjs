@@ -1,4 +1,4 @@
-export default ({ P, a, ext, eur, mark, figure, ctas, related, guideCards, shuttlePriceText }) => ({
+export default ({ P, a, ext, eur, mark, figure, ctas, related, guideCards, shuttlePriceText, fireNote, versLangue }) => ({
   title: "First time bouldering in Fontainebleau",
   description: "First trip to Font? How the colour circuits work, how to pick an area, what gear to bring and the sandstone rules, explained simply.",
   h1: "First time bouldering in Fontainebleau: where to go and what to bring",
@@ -48,6 +48,7 @@ export default ({ P, a, ext, eur, mark, figure, ctas, related, guideCards, shutt
       <li><strong>Rocher Canon</strong>: in the north of the forest, popular for its varied circuits and pine-wood feel. Shuttle: ${shuttlePriceText("canon-saint-germain")}.</li>
       <li><strong>Bas Cuvier</strong>: the historic birthplace of bouldering, very busy, with sometimes polished sandstone. Worth a visit, with care. Shuttle: ${shuttlePriceText("cuvier-apremont")}.</li>
     </ul>
+    ${fireNote()}
     <p>These pointers don't replace a guidebook: check circuit levels in Boolder or on bleau.info. All these areas, and more, are on our ${a("spots", "Fontainebleau bouldering areas")} page, and all are reachable by ${a("navette", "bouldering shuttle")} from the three stations.</p>
   </div>
 </section>
@@ -81,6 +82,7 @@ export default ({ P, a, ext, eur, mark, figure, ctas, related, guideCards, shutt
   <div class="wrap">
     <h2 class="h-small">Read also</h2>
     ${guideCards("gDebuter")}
+    <p style="margin-top:14px">${versLangue("gDebuter", "de", "Auf Deutsch: Bouldern in Fontainebleau für Anfänger")}</p>
     ${related([["pilier", "Crash pad rental Fontainebleau"], ["spots", "Bouldering areas"], ["navette", "Bouldering shuttle"], ["faq", "FAQ"]])}
   </div>
 </section>`

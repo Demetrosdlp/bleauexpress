@@ -11,7 +11,7 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
     <div>
       <p class="kicker">${stnMark("fontainebleau-avon")} Fontainebleau-Avon station · ${eur(P.avon)}/day</p>
       <h1><em>Crash pad rental</em> at Fontainebleau-Avon station</h1>
-      <p class="lead">Fontainebleau-Avon is the stop everyone knows when coming from Paris: the station for the town of Fontainebleau, its château and its forest. We hand over your crash pad there for <strong>${eur(P.avon)} a day</strong>, carry strap included.</p>
+      <p class="lead">Fontainebleau-Avon is the stop everyone knows when coming from Paris: the station for the town of Fontainebleau, its château and its forest. Crash pad hire here costs <strong>${eur(P.avon)} a day</strong>, carry strap included, and we hand you the pad at the station.</p>
       ${trainLine("fontainebleau-avon")}
       ${ctas({ label: `Book at Fontainebleau-Avon · ${eur(P.avon)}/day`, station: "fontainebleau-avon" })}
     </div>
@@ -42,7 +42,7 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
       <p>The BleauExpress shuttle runs from Fontainebleau-Avon station to <strong>every area in the forest</strong>: Calvaire and Rocher Saint-Germain, the Franchard and Apremont gorges, Bas Cuvier, the birthplace of bouldering, and the Trois Pignons further south-west. You can also visit the Elephant, the famous animal-shaped boulder. Up to ${P.grimpeurs} climbers per ride, pads included.</p>
 
       <h2>Perfect for a first trip to Font</h2>
-      <p>Coming for a few days? Rent your pad for the whole stay: <strong>one pick-up and one return</strong>, ${eur(P.avon)} for the first day then <strong>+${eur(P.supp_avon)} per extra day</strong> (a weekend: ${eur(P.we_avon)}). Each morning, the shuttle can take you to a new area, no car or parking needed. The brush + guidebook option stays at ${eur(P.option)} per day.</p>
+      <p>Coming for a few days? Crash mat hire works for the whole stay too: <strong>one pick-up and one return</strong>, ${eur(P.avon)} for the first day then <strong>+${eur(P.supp_avon)} per extra day</strong> (a weekend: ${eur(P.we_avon)}). Each morning, the shuttle can take you to a new area, no car or parking needed. The brush + guidebook option stays at ${eur(P.option)} per day.</p>
       <p>Beginner? Font is the perfect place to learn: circuits are colour-coded by difficulty and many boulders are low. With a crash pad, a brush and a guidebook (option +${eur(P.option)}/day), you have everything you need for a great first day.</p>
 
       <h2>When to come</h2>

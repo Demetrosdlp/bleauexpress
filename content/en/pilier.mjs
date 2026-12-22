@@ -1,6 +1,6 @@
-export default ({ P, C, url, a, eur, mark, figure, priceTable, icon, ctas, trainLine, stationCards, map, todo, related }) => ({
+export default ({ P, C, url, a, eur, mark, figure, priceTable, icon, ctas, trainLine, stationCards, map, todo, related, usps, versLangue }) => ({
   title: `Crash pad rental Fontainebleau from €${P.min} | BleauExpress`,
-  description: `Daily crash pad rental for bouldering in Fontainebleau: pick-up at the train station, carry strap included, brush + guidebook option. 7 days a week.`,
+  description: `Crash pad hire in Fontainebleau from €${P.min}/day: station pick-up, shuttle to the boulders, no cash deposit, free cancellation. Open every day.`,
   h1: "Crash pad rental in Fontainebleau",
   crumb: "Crash pad rental Fontainebleau",
   schema: ["location"],
@@ -10,7 +10,8 @@ export default ({ P, C, url, a, eur, mark, figure, priceTable, icon, ctas, train
     <div>
       <p class="kicker">${mark("orange", "1")} Daily rental · station pick-up · 7 days a week</p>
       <h1><em>Crash pad rental</em> in Fontainebleau: station pick-up from ${eur(P.min)}/day</h1>
-      <p class="lead">Coming to Font by train? Rent a crash pad for the day and collect it right at Melun, Bois-le-Roi or Fontainebleau-Avon station. No car, no hassle, carry strap included.</p>
+      ${usps()}
+      <p class="lead">Coming to Font by train? Rent a crash pad for the day and collect it right at Melun, Bois-le-Roi or Fontainebleau-Avon station. No car, no hassle, carry strap included. Call it crash pad hire or crash mat hire: it's the same thick folding mat, ready when you get off the train.</p>
       ${trainLine()}
       ${ctas({ label: "Book my crash pad" })}
     </div>
@@ -54,7 +55,7 @@ export default ({ P, C, url, a, eur, mark, figure, priceTable, icon, ctas, train
   <div class="wrap two">
     <div class="prose">
       <div class="sec-h">${mark("black", "4")}<h2>Why rent instead of buying or bringing one?</h2></div>
-      <p>Crash pads are bulky, heavy and expensive, and they're a nightmare on planes and on the Paris metro. If you're visiting Paris, or you only come to Font a few times a year, renting a crash pad in Fontainebleau means you can climb safely without lugging gear around. You arrive empty-handed and leave empty-handed.</p>
+      <p>Crash pads are bulky, heavy and expensive, and they're a nightmare on planes and on the Paris metro. If you're visiting Paris, or you only come to Font a few times a year, renting a crash pad in Fontainebleau means you can climb safely without lugging gear around. You arrive empty-handed and leave empty-handed. Staying in the capital? Here's how ${a("paris", "crash pad hire from Paris")} works.</p>
       <p>It's the go-to option for international climbers on a Paris trip, students, and anyone who wants to try bouldering in Fontainebleau without a car.</p>
       <h2>How many pads do I need?</h2>
       <p>In bouldering, the more pads on the ground, the better your landing zone is covered. For 2 or 3 climbers, two pads are comfortable: enough to cover falls while you take turns spotting. For higher boulders or uneven landings, take one more. We only have ${P.pads} crash pads in total, so <strong>book ahead</strong>, especially for weekends and holidays.</p>
@@ -75,6 +76,7 @@ export default ({ P, C, url, a, eur, mark, figure, priceTable, icon, ctas, train
     <div class="sec-h">${mark("orange", "5")}<h2>Choose your station</h2></div>
     ${stationCards()}
     ${ctas({ label: "Book my crash pad" })}
+    <p style="margin-top:14px">${versLangue("pilier", "de", "Auf Deutsch: Crashpad-Verleih in Fontainebleau")}</p>
     ${related([["navette", "Bouldering shuttle Fontainebleau"], ["spots", "Bouldering areas"], ["faq", "Crash pad rental FAQ"], ["responsable", "Responsible climbing"], ["contact", "Contact"], ["gPads", "How many crash pads do you need?"], ["gSansVoiture", "Bouldering in Font without a car"]])}
   </div>
 </section>`

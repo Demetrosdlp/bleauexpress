@@ -18,6 +18,8 @@ export default (ctx) => {
       a: `<p>Oui ! BleauExpress s'adresse aux débutants comme aux confirmés. À Bleau, les circuits sont balisés par couleur selon la difficulté, et beaucoup de blocs sont bas, parfaits pour apprendre. Prends l'option brosse + topo pour trouver un circuit adapté, ou installe l'appli Boolder. Pense aussi à lire nos conseils pour ${a("responsable", "grimper responsable")}.</p>` },
     { q: "Il a plu, est-ce qu'on peut grimper ?",
       a: `<p>Non : on ne grimpe jamais sur du grès humide. Mouillé, le grès de Fontainebleau devient fragile et les prises cassent, et c'est irréversible. Il faut attendre que le rocher sèche. En cas de pluie, on décale ou on annule sans frais : préviens-moi simplement par message.</p>` },
+    { q: "La forêt est-elle ouverte ? Et si elle ferme à cause du risque incendie ?",
+      a: `<p>L'accès peut être limité quand le risque d'incendie est élevé, et certains secteurs restent fermés depuis les incendies de juillet 2026. Vérifie sur notre page ${a("fermetures", "fermetures et risque incendie")}, qui renvoie à la carte officielle. Si la forêt est fermée, on décale ou on annule sans frais.</p>` },
     { q: "Je peux annuler ?",
       a: `<p>Oui, gratuitement et sans conditions : il suffit de me prévenir par message. En cas de pluie, on décale ou on annule sans frais. C'est valable pour la location de crash pad comme pour la navette.</p>` },
     { q: "Peut-on combiner la navette et la location de crash pad ?",

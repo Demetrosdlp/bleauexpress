@@ -1,6 +1,6 @@
-export default ({ a, mark, guideCards, ctas, related, P, eur }) => ({
+export default ({ a, mark, guideCards, ctas, related, P, eur, url, versLangue }) => ({
   title: "Fontainebleau bouldering guides | BleauExpress",
-  description: "Our guides to bouldering in Fontainebleau: getting there from Paris without a car, your first time in Font, how many crash pads to bring.",
+  description: `Guides to bouldering in Fontainebleau: trains from Paris, the best season, your first time in Font, and how many crash pads to bring.`,
   h1: "Fontainebleau bouldering guides",
   crumb: "Guides",
   body: `
@@ -15,6 +15,12 @@ export default ({ a, mark, guideCards, ctas, related, P, eur }) => ({
 <section class="band">
   <div class="wrap">
     ${guideCards()}
+    <h2 class="h-small" style="margin-top:28px">Practical pages</h2>
+    <div class="cards cards-3">
+      <a class="card" href="${url("paris")}"><span class="card-top">${mark("orange", "P")}</span><span class="card-t">Crash pad hire from Paris</span><span class="card-s">Travel hands free: your pad is waiting as you step off the train.</span></a>
+      <a class="card" href="${url("fermetures")}"><span class="card-top">${mark("red", "!")}</span><span class="card-t">Closures and fire risk</span><span class="card-s">Is the forest open? Where to check, and what happens to your booking.</span></a>
+    </div>
+    <p style="margin-top:18px">Auf Deutsch: ${versLangue("pilier", "de", "Crashpad-Verleih in Fontainebleau")} · ${versLangue("gDebuter", "de", "Bouldern in Fontainebleau für Anfänger")}</p>
   </div>
 </section>
 <section>

@@ -1,6 +1,6 @@
-export default ({ P, C, url, a, eur, mark, img, figure, priceTable, icon, ctas, trainLine, stationCards, map, bookBtn }) => ({
+export default ({ P, C, url, a, eur, mark, img, figure, priceTable, icon, ctas, trainLine, stationCards, map, bookBtn, usps }) => ({
   title: "Crash pad rental & bouldering shuttle Fontainebleau",
-  description: `Rent a crash pad at the train station and get a shuttle to the boulders. Bouldering in Fontainebleau without a car, from Paris by train. From €${P.min}/day.`,
+  description: `Crash pad at the station, shuttle to the boulders, no cash deposit, free cancellation. Bouldering in Fontainebleau without a car, from €${P.min}/day.`,
   schema: ["location", "navette"],
   preload: `<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/location-crash-pad-fontainebleau-bloc-gres-480.webp 480w, /assets/img/location-crash-pad-fontainebleau-bloc-gres-800.webp 800w, /assets/img/location-crash-pad-fontainebleau-bloc-gres-1200.webp 1200w" imagesizes="(min-width: 900px) 50vw, 100vw" fetchpriority="high">\n`,
   body: `
@@ -13,6 +13,7 @@ export default ({ P, C, url, a, eur, mark, img, figure, priceTable, icon, ctas, 
     <div class="hero-txt">
       <p class="kicker">${mark("orange", "1")} No car needed · 30-40 min from Paris · 7 days a week</p>
       <h1><em>Crash pad rental</em> & bouldering shuttle in Fontainebleau</h1>
+      ${usps()}
       ${trainLine()}
       ${priceTable({ links: true })}
       ${ctas({ label: "Book my crash pad" })}
@@ -35,7 +36,7 @@ export default ({ P, C, url, a, eur, mark, img, figure, priceTable, icon, ctas, 
   <div class="wrap two">
     <div class="prose">
       <div class="sec-h">${mark("red", "3")}<h2>Your crash pad is waiting at the station</h2></div>
-      <p>Fontainebleau, or "Bleau" or "Font" as climbers call it, is the world's most famous bouldering forest, and it's only a short train ride from Paris. The hard part has always been getting there without a car, and without dragging a huge crash pad through the metro. BleauExpress fixes that. Take the train from Paris Gare de Lyon, get off at Melun, Bois-le-Roi or Fontainebleau-Avon, and your crash pad is there.</p>
+      <p>Fontainebleau, or "Bleau" or "Font" as climbers call it, is the world's most famous bouldering forest, and it's only a short train ride from Paris. The hard part has always been getting there without a car, and without dragging a huge crash pad through the metro. BleauExpress fixes that. Take the train from Paris Gare de Lyon, get off at Melun, Bois-le-Roi or Fontainebleau-Avon, and your crash pad is there. Starting from the city? See ${a("paris", "crash pad hire from Paris")}.</p>
       <p>Our ${a("pilier", "crash pad rental in Fontainebleau")} works by the day, with pick-up at the station. The price depends on the station, because we come to you: ${eur(P.melun)}/day at Melun, closest to our base, ${eur(P.bois)}/day at Bois-le-Roi and ${eur(P.avon)}/day at Fontainebleau-Avon. A carry strap is always included. For ${eur(P.option)} more per day, add a brush and a guidebook so you can clean holds gently and find your circuit straight away.</p>
       <p>Each station has its own page with directions, price and a sample day: ${a("melun", "crash pad rental in Melun")}, ${a("boisleroi", "crash pad rental in Bois-le-Roi")} and ${a("avon", "crash pad rental at Fontainebleau-Avon")}.</p>
     </div>
@@ -68,7 +69,7 @@ export default ({ P, C, url, a, eur, mark, img, figure, priceTable, icon, ctas, 
     <div class="two">
       <div class="prose">
         <p>Bas Cuvier, the birthplace of bouldering, where the first marked circuit was created in 1947. The Apremont and Franchard gorges, Rocher Canon, Rocher Saint-Germain, Calvaire. Further out, the Trois Pignons with 95.2, Cul de Chien, Roche aux Sabots, Canche aux Merciers and Bois Rond, plus the famous Elephant boulder. Every area is reachable by shuttle from all three stations.</p>
-        <p>New to bouldering? You'll find easy circuits and low boulders to learn how to fall safely on a pad. Experienced? There's enough here for a lifetime of trips. We recommend the Boolder app and bleau.info to choose a circuit, and our ${a("spots", "Fontainebleau bouldering areas")} page to get started.</p>
+        <p>New to bouldering? You'll find easy circuits and low boulders to learn how to fall safely on a pad. Experienced? There's enough here for a lifetime of trips. We recommend the Boolder app and bleau.info to choose a circuit, and our ${a("spots", "Fontainebleau bouldering areas")} page to get started. To pick the right day, read the ${a("gMeteo", "best time to climb in Fontainebleau")} and check the ${a("fermetures", "closed areas")}.</p>
         <p>Fontainebleau sandstone is fragile. Before your first session, take two minutes to read our tips on ${a("responsable", "responsible bouldering in Fontainebleau")}: no climbing on wet rock, carry your pad and never drag it, go easy on chalk, and leave no trace.</p>
       </div>
       <div class="cards" style="grid-template-columns:1fr 1fr;margin-top:0">

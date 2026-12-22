@@ -1,4 +1,4 @@
-export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, related, dest, shuttleFrom, shuttlePriceText, sector, bookAttrs }) => {
+export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, related, dest, shuttleFrom, shuttlePriceText, sector, bookAttrs, fireNote }) => {
   const spots = [
     ["Rocher Canon", "Au nord de la forêt, un massif apprécié pour ses circuits variés et son ambiance de pinède.", "canon-saint-germain"],
     ["Rocher Saint-Germain", "Un massif proche de la ville de Fontainebleau, pratique pour une session courte ou une demi-journée.", "canon-saint-germain"],
@@ -32,6 +32,7 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
       <p class="kicker">${mark("white", "5")} Bloc · grès · forêt</p>
       <h1>Les spots d'escalade de Fontainebleau</h1>
       <p class="lead">La forêt de Fontainebleau compte des centaines de sites de bloc. Voici ceux où on t'emmène, classés par secteur de navette (le prix dépend du secteur : voir la ${a("navette", "grille de la navette")}). Ils sont <strong>tous accessibles en navette depuis les 3 gares</strong> : Melun, Bois-le-Roi et Fontainebleau-Avon.</p>
+      ${fireNote()}
       ${ctas({ label: "Réserver navette + crash pad", navette: true })}
     </div>
     ${map()}

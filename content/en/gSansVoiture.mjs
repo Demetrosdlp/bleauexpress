@@ -28,11 +28,11 @@ export default ({ P, G, a, eur, eurDec, mark, figure, ctas, trainLine, priceTabl
     <h2>1. The train from Paris Gare de Lyon</h2>
     <p>Transilien line R leaves from Paris Gare de Lyon and stops, with no change, at the three stations where we hand over your crash pad:</p>
     ${trainLine()}
-    <p>These are approximate journey times: always check same-day timetables on transilien.com or in the SNCF Connect app, in case of engineering works or disruption. You can buy tickets in the app or at the station machines. Melun is also served by RER D, a useful back-up if line R is disrupted.</p>
+    <p>These are approximate journey times: always check same-day timetables on transilien.com or in the SNCF Connect app, in case of engineering works or disruption. You can buy tickets in the app or at the station machines. Melun is also served by RER D, a useful back-up if line R is disrupted. More on platforms, tickets and stations in ${a("gTrain", "from Paris to Fontainebleau by train")}.</p>
     <p>Which station? Mostly a question of crash pad budget and the area you want to climb. ${a("melun", "Melun")} is the closest to Paris and the cheapest for rental. ${a("boisleroi", "Bois-le-Roi")} is a village on the edge of the forest, halfway along the line. ${a("avon", "Fontainebleau-Avon")} is the station for the town of Fontainebleau, the one most visitors know.</p>
 
     <h2>2. The crash pad: picked up at the station</h2>
-    <p>No need to buy a pad or bring one from home. With our ${a("pilier", "crash pad rental in Fontainebleau")}, we meet you at your chosen station at a time that suits you, between 8am and 8pm. Prices are per day and depend on the station:</p>
+    <p>No need to buy a pad or bring one from home: see ${a("paris", "crash pad hire from Paris")}. With our ${a("pilier", "crash pad rental in Fontainebleau")}, we meet you at your chosen station at a time that suits you, between 8am and 8pm. Prices are per day and depend on the station:</p>
     ${priceTable({ links: true, navette: false })}
     <p>A carry strap is included. A brush and a guidebook are available for ${eur(P.option)} extra per day. Staying a few days? One pick-up, one return, and a small charge per extra day: a weekend comes to ${eur(P.we_melun)} at Melun, ${eur(P.we_bois)} at Bois-le-Roi or ${eur(P.we_avon)} at Fontainebleau-Avon. No cash deposit: just show an ID at pick-up.</p>
     <p>Our stock is small (${P.pads} crash pads in total), so book ahead, especially for weekends.</p>
@@ -54,7 +54,7 @@ export default ({ P, G, a, eur, eurDec, mark, figure, ctas, trainLine, priceTabl
       <li><strong>To the boulders:</strong> the shuttle drops you at your chosen area.</li>
       <li><strong>Evening:</strong> shuttle back to the station, then the train to Paris. Returning the pad is arranged with you by message, I'm flexible.</li>
     </ol>
-    <p>Rain? Nobody climbs on wet sandstone: it's fragile when wet and holds break. Just message me and we'll reschedule or cancel at no cost. Cancellation is free, no conditions.</p>
+    <p>Rain? Nobody climbs on wet sandstone: it's fragile when wet and holds break. Just message me and we'll reschedule or cancel at no cost. Cancellation is free, no conditions. To choose your day, read the ${a("gMeteo", "best time to climb in Fontainebleau")}.</p>
   </div>
 </section>
 

@@ -1,6 +1,6 @@
-export default ({ P, G, url, a, eur, mark, figure, priceTable, icon, ctas, trainLine, stationCards, map, todo, related }) => ({
+export default ({ P, G, url, a, eur, mark, figure, priceTable, icon, ctas, trainLine, stationCards, map, todo, related, usps }) => ({
   title: `Location crash pad Fontainebleau dès ${P.min} € | BleauExpress`,
-  description: `Location de crashpad à la journée pour grimper à Bleau : retrait en gare, sangle incluse, option brosse + topo. Melun ${P.melun} €, Bois-le-Roi ${P.bois} €, Avon ${P.avon} €.`,
+  description: `Location de crash pad à Fontainebleau dès ${P.min} €/jour : retrait en gare, navette jusqu'aux blocs, pas de caution en argent, annulation gratuite.`,
   h1: "Location de crash pad à Fontainebleau",
   crumb: "Location crash pad Fontainebleau",
   schema: ["location"],
@@ -10,6 +10,7 @@ export default ({ P, G, url, a, eur, mark, figure, priceTable, icon, ctas, train
     <div>
       <p class="kicker">${mark("orange", "1")} Crashpad à la journée · retrait en gare · 7j/7</p>
       <h1>Location de <em>crash pad</em> à Fontainebleau : retrait en gare, dès ${eur(P.min)}/jour</h1>
+      ${usps()}
       <p class="lead">Tu viens grimper à Bleau en train ? Loue ton crash pad à la journée et récupère-le directement à la gare de Melun, de Bois-le-Roi ou de Fontainebleau-Avon. Sans voiture, sans galère, avec la sangle de portage incluse.</p>
       ${trainLine()}
       ${ctas({ label: "Réserver mon crash pad" })}
@@ -54,7 +55,7 @@ export default ({ P, G, url, a, eur, mark, figure, priceTable, icon, ctas, train
   <div class="wrap two">
     <div class="prose">
       <div class="sec-h">${mark("black", "4")}<h2>Pourquoi louer plutôt qu'acheter ?</h2></div>
-      <p>Un crash pad, c'est encombrant, lourd et cher. Si tu habites Paris et que tu viens à Bleau quelques fois par an, le stocker dans ton appart et le trimballer dans le RER n'a pas beaucoup de sens. La location de crashpad à Fontainebleau te permet de grimper en sécurité sans t'encombrer : tu arrives les mains libres et tu repars les mains libres.</p>
+      <p>Un crash pad, c'est encombrant, lourd et cher. Si tu habites Paris et que tu viens à Bleau quelques fois par an, le stocker dans ton appart et le trimballer dans le RER n'a pas beaucoup de sens. La location de crashpad à Fontainebleau te permet de grimper en sécurité sans t'encombrer : tu arrives les mains libres et tu repars les mains libres. Le détail est sur la page ${a("paris", "location de crash pad depuis Paris")}, et notre ${a("gComparatif", "comparatif des façons de louer un pad")} t'aide à choisir.</p>
       <p>C'est aussi la solution pour les grimpeurs de passage et les touristes. Tu découvres le bloc à Bleau pendant un séjour à Paris ? Tu n'as pas à acheter un pad que tu ne pourras pas ramener dans l'avion.</p>
       <h2>Combien de pads prendre ?</h2>
       <p>Au bloc, plus il y a de pads au sol, mieux la zone de réception est couverte. Pour 2 ou 3 grimpeurs, deux pads, c'est confortable pour couvrir la chute et parer à tour de rôle. Sur les blocs hauts ou avec des réceptions cabossées, prends-en un de plus. Comme on a un petit stock de ${P.pads} crash pads au total, <strong>pense à réserver à l'avance</strong>, surtout pour les week-ends et les vacances.</p>

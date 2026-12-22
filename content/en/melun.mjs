@@ -11,7 +11,7 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
     <div>
       <p class="kicker">${stnMark("melun")} Melun station · ${eur(P.melun)}/day · best price</p>
       <h1><em>Crash pad rental</em> at Melun station</h1>
-      <p class="lead">Melun is our home station and your cheapest crash pad: <strong>${eur(P.melun)} a day</strong>, carry strap included. Step off the train, grab your pad and head off bouldering in Fontainebleau.</p>
+      <p class="lead">Melun is our home station and your cheapest crash pad: <strong>${eur(P.melun)} a day</strong>, carry strap included. It's the simplest crash pad hire for a day trip from Paris: step off the train, grab your pad and head off bouldering in Fontainebleau.</p>
       ${trainLine("melun")}
       ${ctas({ label: `Book in Melun · ${eur(P.melun)}/day`, station: "melun" })}
     </div>
@@ -24,7 +24,7 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
     <div class="prose">
       <div class="sec-h">${mark("blue", "2")}<h2>Why Melun is the cheapest</h2></div>
       <p>Our rental price depends on how far we travel to bring you the pad. BleauExpress is based right next to Melun station, so there's no long drive to pass on to you. That's why a crash pad costs ${eur(P.melun)} a day here, compared with ${eur(P.bois)} at Bois-le-Roi and ${eur(P.avon)} at Fontainebleau-Avon.</p>
-      <p>For groups, the difference adds up quickly. Three pads for your crew come to ${eur(3 * P.melun)} for the day in Melun, which leaves room in the budget for lunch or the ${a("navette", "shuttle to the boulders")}.</p>
+      <p>For groups, the difference adds up quickly. Crash mat hire for a whole crew stays affordable: three pads come to ${eur(3 * P.melun)} for the day in Melun, which leaves room in the budget for lunch or the ${a("navette", "shuttle to the boulders")}.</p>
       <h2>Getting to Melun from Paris</h2>
       <p>Melun is on Transilien line R from Paris Gare de Lyon, with direct trains taking ≈ ${P.min_melun} minutes. It's the quickest of our three stations from Paris. Melun is also served by RER D, handy if you're staying in the north or south-east of Paris. Always check same-day timetables on <a href="https://www.transilien.com/" rel="noopener" target="_blank">transilien.com</a> or in the SNCF Connect app, especially at weekends.</p>
       <p><strong>Meeting point at the station:</strong> Rear exit of the station. ${rdvLink("melun")}</p>

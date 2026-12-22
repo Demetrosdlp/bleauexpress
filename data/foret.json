@@ -1,0 +1,9 @@
+{
+  "_doc": "État des accès en forêt, affiché sur les pages « Fermetures et risque incendie » (FR + EN) et dans l'avertissement des pages spots, navette et débuter. miseAJour = date AAAA-MM-JJ affichée « Mise à jour le … » : la changer après chaque vérification sur la carte de l'ONF. avertissement = false pour retirer l'avertissement des autres pages quand tout est rouvert.",
+  "miseAJour": "2026-12-22",
+  "avertissement": true,
+  "situation": {
+    "fr": "La forêt est ouverte, sauf les zones brûlées en juillet 2026 et leurs abords, encore interdits par arrêté préfectoral. Dans son point du 23 octobre 2026, l'ONF parle d'environ 10 % de la forêt fermée au public.",
+    "en": "The forest is open, except for the areas burnt in July 2026 and their surroundings, which are still off limits by order of the prefect. In its update of 23 October 2026, the ONF says about 10% of the forest is closed to the public."
+  }
+}

@@ -1,4 +1,4 @@
-export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, related, dest, shuttleFrom, shuttlePriceText, sector, bookAttrs }) => {
+export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, related, dest, shuttleFrom, shuttlePriceText, sector, bookAttrs, fireNote }) => {
   const spots = [
     ["Rocher Canon", "In the north of the forest, a popular area with varied circuits and a pine-wood feel.", "canon-saint-germain"],
     ["Rocher Saint-Germain", "An area close to the town of Fontainebleau, handy for a short session or half a day.", "canon-saint-germain"],
@@ -32,6 +32,7 @@ export default ({ P, a, ext, eur, mark, figure, placeholder, ctas, map, todo, re
       <p class="kicker">${mark("white", "5")} Bouldering · sandstone · forest</p>
       <h1>Fontainebleau bouldering areas</h1>
       <p class="lead">The Fontainebleau forest has hundreds of bouldering areas. These are the ones we drive climbers to, sorted by shuttle zone (the price depends on the zone: see the ${a("navette", "shuttle price grid")}), and they're <strong>all reachable by shuttle from our 3 stations</strong>: Melun, Bois-le-Roi and Fontainebleau-Avon.</p>
+      ${fireNote()}
       ${ctas({ label: "Book shuttle + crash pad", navette: true })}
     </div>
     ${map()}
