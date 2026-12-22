@@ -192,7 +192,8 @@
     if (r.optionPrice) det.push(T.dOption + " " + eur(r.optionPrice));
     if (r.shuttlePrice) det.push(T.dShuttle + " " + eur(r.shuttlePrice));
     if (r.discount) det.push(T.dDiscount + " −" + eur(r.discount));
-    if (det.length) m.push("_" + det.join(" · ") + "_");
+    /* un seul poste et un seul grimpeur : le total suffit */
+    if (det.length > 1 || (det.length && r.climbers > 1)) m.push("_" + det.join(" · ") + "_");
     m.push("", r.name + " · " + plural(r.climbers, T.climber1, T.climberN), "_" + T.ref + " " + r.ref + "_", T.confirm);
     return m.join("\n");
   }
