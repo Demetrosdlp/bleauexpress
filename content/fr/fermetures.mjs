@@ -10,9 +10,9 @@ export default ({ a, ext, mark, ctas, related, foretDate, FORET, CARTE_ONF, FERM
     <h1>Fermetures et risque incendie en forêt de Fontainebleau</h1>
     <p class="lead">Quand le risque d'incendie est élevé, l'accès à la forêt peut être limité ou interdit. C'est arrivé à l'été 2026. Avant chaque sortie, prends une minute pour vérifier, et si c'est fermé, ta réservation se décale ou s'annule sans frais.</p>
     <p class="mono"><strong>Mise à jour le <time datetime="${FORET.miseAJour}">${foretDate}</time></strong></p>
-    <div class="callout warn"><p><strong>La situation :</strong> ${(FERMES.length ? FORET.situation : FORET.situationOuverte).fr}${FERMES.length ? ` L'arrêté date du <strong>${jourLong(FORET.arrete.date)}</strong> et la fermeture court <strong>jusqu'au ${jourLong(FORET.arrete.fin)}</strong>.` : ""}</p></div>
+    <div class="callout warn"><p><strong>La situation :</strong> ${(FERMES.length ? FORET.situation : FORET.situationOuverte).fr}${FERMES.length ? ` Arrêté <strong>n°${FORET.arrete.numero} du ${jourLong(FORET.arrete.date)}</strong> (préfecture de Seine-et-Marne) : la fermeture court <strong>jusqu'au ${jourLong(FORET.arrete.fin)}</strong>.` : ""}</p></div>
     <p><a class="btn btn-main" href="${CARTE_ONF}" rel="noopener" target="_blank">Voir la carte officielle de l'ONF</a></p>
-    <p class="small">Cette page donne un repère, pas l'état en temps réel. Seules la carte de l'ONF, les arrêtés de la préfecture et la signalisation sur place font foi.</p>
+    <p class="small">Cette page donne un repère, pas l'état en temps réel. Seules la carte de l'ONF, les arrêtés de la préfecture et la signalisation sur place font foi. La source à consulter avant de partir : ${ext(CARTE_ONF, "la page de l'ONF")}.</p>
   </div>
 </section>
 
@@ -20,7 +20,7 @@ export default ({ a, ext, mark, ctas, related, foretDate, FORET, CARTE_ONF, FERM
   <div class="wrap narrow prose">
     <h2>Ce qui s'est passé à l'été 2026</h2>
     <p>D'après l'${ext("https://www.onf.fr/vivre-la-foret/+/2d66::feux-foret-fontainebleau-faisons-le-point.html", "Office national des forêts")}, des incendies se sont déclarés les 12 et 13 juillet 2026 dans les forêts des Trois-Pignons et de Fontainebleau. Ils ont touché 1 960 hectares. Le massif a été fermé pendant plusieurs semaines, puis a rouvert en grande partie le 22 août.</p>
-    ${FERMES.length ? `<p>Les zones brûlées et leurs abords sont interdits par l'arrêté préfectoral du ${jourLong(FORET.arrete.date)}, jusqu'au ${jourLong(FORET.arrete.fin)}. La raison est simple : le feu a détruit les racines, et des arbres qui semblent intacts peuvent tomber sans prévenir, longtemps après l'incendie.</p>` : ""}
+    ${FERMES.length ? `<p>Les zones brûlées et leurs abords sont interdits par l'arrêté préfectoral n°${FORET.arrete.numero} du ${jourLong(FORET.arrete.date)}, jusqu'au ${jourLong(FORET.arrete.fin)}. La raison est simple : le feu a détruit les racines, et des arbres qui semblent intacts peuvent tomber sans prévenir, longtemps après l'incendie.</p>` : ""}
 
     <h2>Quels secteurs d'escalade sont concernés ?</h2>
     ${FERMES.length ? `<p>Parmi les spots de notre navette, ceux-ci sont fermés et ne peuvent pas être réservés :</p>

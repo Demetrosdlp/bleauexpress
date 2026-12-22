@@ -73,6 +73,7 @@ const FORET = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "foret.json"), 
 if (!/^\d{4}-\d{2}-\d{2}$/.test(FORET.miseAJour) || isNaN(new Date(FORET.miseAJour))) throw new Error("foret.json : miseAJour doit être une date AAAA-MM-JJ");
 if (!FORET.situation?.fr || !FORET.situation?.en) throw new Error("foret.json : situation.fr et situation.en sont obligatoires");
 for (const k of ["date", "fin"]) if (!/^\d{4}-\d{2}-\d{2}$/.test(FORET.arrete?.[k])) throw new Error("foret.json : arrete." + k + " doit être une date AAAA-MM-JJ");
+if (!/^[\w/-]+$/.test(FORET.arrete.numero || "")) throw new Error("foret.json : arrete.numero manquant");
 if (typeof FORET.fermeturesActives !== "boolean" || !FORET.situationOuverte?.fr || !FORET.situationOuverte?.en) throw new Error("foret.json : fermeturesActives (true/false) et situationOuverte (fr, en) sont obligatoires");
 for (const s of FORET.secteursFermes) if (!s.nom || typeof s.ferme !== "boolean" || !T.navette.destinations.some((d) => d.id === s.destination)) throw new Error("foret.json : spot « " + s.nom + " » (ferme = true/false, destination connue de tarifs.json)");
 const FERMES = FORET.fermeturesActives ? FORET.secteursFermes.filter((s) => s.ferme) : [];
@@ -80,6 +81,7 @@ const spotFerme = (nom) => FERMES.find((s) => s.nom === nom && !s.partiel);
 /* destination non réservable : tous ses spots suivis dans foret.json sont entièrement fermés */
 const destFermee = (id) => { const l = FORET.secteursFermes.filter((s) => s.destination === id && !s.partiel); return l.length > 0 && l.every((s) => FERMES.includes(s)); };
 const partieFermee = (id) => FERMES.find((s) => s.destination === id && s.partiel);
+const libellePartie = (s, lang) => s.libelle?.[lang === "fr" ? "fr" : "en"] || s.nom + (lang === "fr" ? ", partie brûlée" : ", burnt part");
 const DEST_OUVERTES = T.navette.destinations.filter((d) => !destFermee(d.id));
 const H = T.navette.horaires;
 if (!(T.remise_forfait >= 0 && T.remise_forfait < 100)) throw new Error("tarifs.json : remise_forfait doit être un nombre de 0 à 99 (en %)");
@@ -343,7 +345,7 @@ ${SPOTS.map(([n, x, y]) => `<path d="M${x} ${y} l7-12 7 12z" fill="#d8c6a0" stro
   const eurDec = (n) => (lang === "en" ? `€${dec(n)}` : `${dec(n)} €`);
   /* Fermetures (data/foret.json) */
   const jourLong = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).replace(/^1 /, lang === "fr" ? "1er " : "1 ");
-  const nomPartie = (s) => tr(lang, s.nom + ", partie brûlée", s.nom + ", burnt part", s.nom);
+  const nomPartie = (s) => libellePartie(s, lang);
   const texteFerme = () => lang === "fr" ? `Fermé — arrêté préfectoral jusqu'au ${jourLong(FORET.arrete.fin)}` : `Closed — prefect's order until ${jourLong(FORET.arrete.fin)}`;
   const lienFerme = () => `<a class="ferme" href="${url("fermetures")}">${texteFerme()}</a>`;
   /* « (fermé) » après un nom de spot dans une phrase ; vide quand le spot est ouvert */
@@ -474,7 +476,7 @@ function layout(lang, id, page) {
     stations: T.location.ordreGares.map((k) => ({ id: k, name: G[k].nom, price: G[k].prix, extra: G[k].jourSupplementaire })),
     maxDays: P.joursMax,
     promos: DESK.promos.map(({ nom, unite, valeur, cible, debut, fin, jours, sejourMin }) => ({ nom, unite, valeur, cible, debut, fin, jours, sejourMin })),
-    closed: DESK.fermetures,
+    closed: DESK.fermetures, spotsFermes: FERMES.length > 0,
     option: P.option, maxPads: P.pads, maxClimbers: P.grimpeurs,
     discount: T.remise_forfait, discountMinDays: T.remise_forfait_jours_min,
     hours: {
@@ -482,7 +484,7 @@ function layout(lang, id, page) {
       stdOut: H.aller.standards, stdBack: H.retour.standards, early: P.hors, late: P.tard,
       earlyBefore: H.supplementSiDepartAvant, requestBefore: H.surDemandeSiDepartAvant, lateAfter: H.supplementSiRetourApres
     },
-    dest: T.navette.destinations.map((d) => ({ id: d.id, name: d.nom, court: d.nom.replace(/\s*\(.*\)$/, ""), secteur: d.secteur, prix: d.prix, ferme: destFermee(d.id), partie: partieFermee(d.id) ? partieFermee(d.id).nom + (bkLang === "fr" ? ", partie brûlée" : ", burnt part") : undefined }))
+    dest: T.navette.destinations.map((d) => ({ id: d.id, name: d.nom, court: d.nom.replace(/\s*\(.*\)$/, ""), secteur: d.secteur, prix: d.prix, ferme: destFermee(d.id), partie: partieFermee(d.id) ? libellePartie(partieFermee(d.id), bkLang) : undefined }))
   });
 
   return `<!doctype html>

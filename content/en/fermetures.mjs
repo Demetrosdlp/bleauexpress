@@ -10,9 +10,9 @@ export default ({ a, ext, mark, ctas, related, foretDate, FORET, CARTE_ONF, FERM
     <h1>Fontainebleau forest closures and fire risk</h1>
     <p class="lead">When the fire risk is high, access to the forest can be restricted or banned. It happened in summer 2026. Take a minute to check before every trip. If the forest is closed, we reschedule or cancel your booking at no cost.</p>
     <p class="mono"><strong>Updated on <time datetime="${FORET.miseAJour}">${foretDate}</time></strong></p>
-    <div class="callout warn"><p><strong>Current situation:</strong> ${(FERMES.length ? FORET.situation : FORET.situationOuverte).en}${FERMES.length ? ` The order is dated <strong>${jourLong(FORET.arrete.date)}</strong> and the closure runs <strong>until ${jourLong(FORET.arrete.fin)}</strong>.` : ""}</p></div>
+    <div class="callout warn"><p><strong>Current situation:</strong> ${(FERMES.length ? FORET.situation : FORET.situationOuverte).en}${FERMES.length ? ` Order <strong>no. ${FORET.arrete.numero} of ${jourLong(FORET.arrete.date)}</strong> (Seine-et-Marne prefecture): the closure runs <strong>until ${jourLong(FORET.arrete.fin)}</strong>.` : ""}</p></div>
     <p><a class="btn btn-main" href="${CARTE_ONF}" rel="noopener" target="_blank">See the official ONF map (in French)</a></p>
-    <p class="small">This page is a pointer, not a live status. Only the ONF map, the prefect's orders and the signs on site are authoritative. The ONF is the French national forestry office.</p>
+    <p class="small">This page is a pointer, not a live status. Only the ONF map, the prefect's orders and the signs on site are authoritative. Before you go, check ${ext(CARTE_ONF, "the ONF page")} (the French national forestry office).</p>
   </div>
 </section>
 
@@ -20,7 +20,7 @@ export default ({ a, ext, mark, ctas, related, foretDate, FORET, CARTE_ONF, FERM
   <div class="wrap narrow prose">
     <h2>What happened in summer 2026</h2>
     <p>According to the ${ext("https://www.onf.fr/vivre-la-foret/+/2d66::feux-foret-fontainebleau-faisons-le-point.html", "ONF")}, fires broke out on 12 and 13 July 2026 in the Trois-Pignons and Fontainebleau forests and affected 1,960 hectares. The whole forest was closed for several weeks, and most of it reopened on 22 August.</p>
-    ${FERMES.length ? `<p>The burnt areas and their surroundings are off limits under the prefect's order of ${jourLong(FORET.arrete.date)}, until ${jourLong(FORET.arrete.fin)}. The reason is simple: the fire destroyed the roots, and trees that look healthy can fall without warning long after the flames are out.</p>` : ""}
+    ${FERMES.length ? `<p>The burnt areas and their surroundings are off limits under the prefect's order no. ${FORET.arrete.numero} of ${jourLong(FORET.arrete.date)}, until ${jourLong(FORET.arrete.fin)}. The reason is simple: the fire destroyed the roots, and trees that look healthy can fall without warning long after the flames are out.</p>` : ""}
 
     <h2>Which bouldering areas are affected?</h2>
     ${FERMES.length ? `<p>Among the areas our shuttle serves, these are closed and can't be booked:</p>

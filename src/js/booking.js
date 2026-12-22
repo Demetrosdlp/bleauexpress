@@ -35,7 +35,7 @@
     closedDay: "Fermé", closedList: "Jours de fermeture : ",
     plusShuttle: "navette à confirmer", plusEarly: "supplément avant {h} à confirmer", onRequest: "sur demande",
     climber1: "grimpeur", climberN: "grimpeurs", ref: "Réf.", confirm: "Merci de me confirmer la dispo 🙏",
-    shut: "fermé", other: "autre spot", otherUi: "Autre spot, prix à confirmer", choose: "Choisis un spot", unknown: "Je ne sais pas encore",
+    shut: "fermé", openOnly: "secteurs ouverts uniquement", otherHelp: "Les secteurs fermés par arrêté ne sont pas desservis.", other: "autre spot", otherUi: "Autre spot, prix à confirmer", choose: "Choisis un spot", unknown: "Je ne sais pas encore",
     dayNo: "Jour", dest: "Spot", outUi: "Départ vers les blocs", backUi: "Retour à la gare", what: "Ce jour-là",
     copy: "Copier sur les jours suivants", copied: "Copié ✓", kept: "pads gardés", early: "départ avant {h}", late: "retour après {h}",
     std: "Horaires standards : départs {a}, retours {b}.", pickSpot: "spot à choisir",
@@ -62,7 +62,7 @@
     closedDay: "Closed", closedList: "Closed on: ",
     plusShuttle: "shuttle to confirm", plusEarly: "before-{h} supplement to confirm", onRequest: "on request",
     climber1: "climber", climberN: "climbers", ref: "Ref.", confirm: "Could you confirm availability? 🙏",
-    shut: "closed", other: "another area", otherUi: "Another area, price to confirm", choose: "Choose an area", unknown: "I don't know yet",
+    shut: "closed", openOnly: "open sectors only", otherHelp: "We don't drive to areas closed by official order.", other: "another area", otherUi: "Another area, price to confirm", choose: "Choose an area", unknown: "I don't know yet",
     dayNo: "Day", dest: "Area", outUi: "Departure to the boulders", backUi: "Return to the station", what: "On this day",
     copy: "Copy to the following days", copied: "Copied ✓", kept: "pads kept", early: "departure before {h}", late: "return after {h}",
     std: "Standard times: departures {a}, returns {b}.", pickSpot: "area to choose",
@@ -295,7 +295,7 @@
     CFG.dest.forEach(function (d) {
       if (d.secteur !== sect) { h += (sect === null ? "" : "</optgroup>") + '<optgroup label="' + (FR ? "Secteur " : "Zone ") + d.secteur + '">'; sect = d.secteur; }
       /* spots fermés (data/foret.json) : visibles mais impossibles à choisir */
-      h += '<option value="' + d.id + '"' + (d.ferme ? " disabled" : "") + ">" + esc(d.name + " · " + (d.ferme ? T.shut : eur(d.prix[stationId]))) + "</option>";
+      h += '<option value="' + d.id + '"' + (d.ferme ? " disabled" : "") + ">" + esc(d.name + (d.partie && !d.ferme ? " · " + T.openOnly : "") + " · " + (d.ferme ? T.shut : eur(d.prix[stationId]))) + "</option>";
       if (d.partie) h += '<option value="" disabled>' + esc(d.partie + " · " + T.shut) + "</option>";
     });
     return h + "</optgroup>" + '<option value="autre">' + T.otherUi + "</option>";
@@ -306,13 +306,13 @@
     el.className = "bk-day";
     el.innerHTML = "<legend></legend>" +
       "<label>" + T.what + '<select data-k="mode">' + options(["pads", "shuttle", "both", "rest"].map(function (m) { return [m, T.modesUi[m]]; })) + "</select></label>" +
-      '<div class="bk-day-nav" hidden><label>' + T.dest + '<select data-k="dest"></select></label>' +
+      '<div class="bk-day-nav" hidden><label>' + T.dest + '<select data-k="dest"></select></label><p class="bk-hint" data-other hidden>' + T.otherHelp + "</p>" +
       '<div class="bk-grid"><label>' + T.outUi + '<select data-k="out">' + hourOptions(CFG.hours.outList) + "</select></label>" +
       "<label>" + T.backUi + '<select data-k="back">' + hourOptions(CFG.hours.backList) + "</select></label></div>" +
       '<p class="bk-hint">' + esc(stdText()) + "</p></div>" +
       '<button type="button" class="bk-edit bk-copy">' + T.copy + "</button>";
     var q = function (s) { return el.querySelector(s); };
-    return { el: el, legend: q("legend"), mode: q('[data-k="mode"]'), dest: q('[data-k="dest"]'), out: q('[data-k="out"]'), back: q('[data-k="back"]'), nav: q(".bk-day-nav"), copy: q(".bk-copy"), station: "" };
+    return { el: el, legend: q("legend"), mode: q('[data-k="mode"]'), dest: q('[data-k="dest"]'), out: q('[data-k="out"]'), back: q('[data-k="back"]'), nav: q(".bk-day-nav"), other: q("[data-other]"), copy: q(".bk-copy"), station: "" };
   }
 
   function detailHtml(r) {
@@ -376,6 +376,7 @@
         [].forEach.call(row.mode.options, function (o) { o.disabled = !r.pads && (o.value === "pads" || o.value === "both"); });
         row.mode.value = day.mode; row.dest.value = d.dest; row.out.value = d.out; row.back.value = d.back;
         row.nav.hidden = !day.shuttle;
+        row.other.hidden = !(CFG.spotsFermes && d.dest === "autre");
         row.copy.hidden = i === n - 1;
       });
       [].forEach.call(presets, function (b) { b.setAttribute("aria-pressed", String(b.dataset.preset === S.preset)); });

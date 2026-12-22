@@ -1,14 +1,15 @@
 {
-  "_doc": "PILOTAGE DES FERMETURES EN FORÊT. Tout rouvrir : fermeturesActives = false (les spots redeviennent réservables partout, les avertissements disparaissent). Rouvrir un seul spot : son « ferme » = false. Changer aussi miseAJour (date AAAA-MM-JJ affichée sur la page Fermetures). arrete = date de l'arrêté préfectoral et dernier jour annoncé ; rien ne rouvre tout seul à cette date. secteursFermes.destination = id de navette.destinations dans tarifs.json : la destination n'est plus réservable quand tous ses spots listés ici sont fermés (partiel = true : une partie seulement est fermée, la destination reste réservable).",
+  "_doc": "PILOTAGE DES FERMETURES EN FORÊT. Tout rouvrir : fermeturesActives = false (les spots redeviennent réservables partout, les avertissements disparaissent). Rouvrir un seul spot : son « ferme » = false. Changer aussi miseAJour (date AAAA-MM-JJ affichée sur la page Fermetures). arrete = date de l'arrêté préfectoral et dernier jour annoncé ; rien ne rouvre tout seul à cette date. secteursFermes.destination = id de navette.destinations dans tarifs.json : la destination n'est plus réservable quand tous ses spots listés ici sont fermés (partiel = true : une partie seulement est fermée, la destination reste réservable avec la mention « secteurs ouverts uniquement » ; libelle = nom affiché de la partie fermée, sinon « X, partie brûlée »).",
   "fermeturesActives": true,
   "miseAJour": "2026-12-22",
-  "arrete": { "date": "2026-08-28", "fin": "2027-09-01" },
+  "arrete": { "numero": "2026/CAB/SIDPC/1386", "date": "2026-08-28", "fin": "2027-09-01" },
   "secteursFermes": [
     { "nom": "91.1", "destination": "trois-pignons", "ferme": true },
     { "nom": "95.2", "destination": "trois-pignons", "ferme": true },
     { "nom": "Cul de Chien", "destination": "trois-pignons", "ferme": true },
     { "nom": "Roche aux Sabots", "destination": "trois-pignons", "ferme": true },
-    { "nom": "Apremont", "destination": "cuvier-apremont", "ferme": true, "partiel": true, "parties": ["Belvédère", "Est", "Fond des Gorges", "Haut des Gorges", "Mare aux Biches", "Portes du Désert", "Vallon de la Solitude", "Vallon de Sully"] }
+    { "nom": "Apremont", "destination": "cuvier-apremont", "ferme": true, "partiel": true, "parties": ["Belvédère", "Est", "Fond des Gorges", "Haut des Gorges", "Mare aux Biches", "Portes du Désert", "Vallon de la Solitude", "Vallon de Sully"] },
+    { "nom": "Bois Rond", "destination": "bois-rond", "ferme": true, "partiel": true, "libelle": { "fr": "Bois Rond, secteurs Auberge et Le Moine", "en": "Bois Rond, Auberge and Le Moine sectors" } }
   ],
   "rouverts": ["Rocher de Corne-Biche"],
   "situation": {
