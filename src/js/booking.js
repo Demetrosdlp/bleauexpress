@@ -3,7 +3,8 @@
  * Module ISOLÉ : à remplacer plus tard par le vrai système (stock en temps réel).
  *
  * Entrées : <script id="be-booking-config" type="application/json"> (généré depuis data/tarifs.json :
- *           gares, prix, option, horaires et suppléments navette, grille gare × spot, remise forfait)
+ *           gares, prix, option, horaires et suppléments navette, grille gare × spot, remise forfait
+ *           et depuis data/desk.json : promos en cours, jours de fermeture)
  *           formulaires [data-booking-form] (dans <dialog id="be-booking"> et sur /contact/#reserver)
  *           liens [data-book] (data-station="melun"…, data-navette, data-dest="franchard"…) -> ouvrent le dialog
  * Étapes   : formulaire -> récap (texte exact du message) -> WhatsApp -> confirmation.
@@ -29,7 +30,9 @@
     shuttle: "Navette", planning: "Planning", dep: "départ", back: "retour",
     modes: { pads: "pads seuls", shuttle: "navette seule", both: "pads + navette", rest: "repos" },
     modesUi: { pads: "Pads seuls", shuttle: "Navette seule", both: "Pads + navette", rest: "Repos (pas de grimpe)" },
-    total: "Total estimé", ie: "soit", per: "/ pers.", perLong: "par personne", dPads: "pads", dOption: "topo", dShuttle: "navette", dDiscount: "remise",
+    total: "Total estimé", ie: "soit", per: "/ pers.", perLong: "par personne", dPads: "pads", dOption: "topo", dShuttle: "navette", dDiscount: "remise", promo: "Promo",
+    on: { pads: "sur les pads", navette: "sur la navette", tout: "sur les pads et la navette" }, each: { pads: "par pad et par jour", navette: "par trajet navette", tout: "par pad et par jour, et par trajet navette" },
+    closedDay: "Fermé", closedList: "Jours de fermeture : ",
     plusShuttle: "navette à confirmer", plusEarly: "supplément avant {h} à confirmer", onRequest: "sur demande",
     climber1: "grimpeur", climberN: "grimpeurs", ref: "Réf.", confirm: "Merci de me confirmer la dispo 🙏",
     other: "autre spot", otherUi: "Autre spot, prix à confirmer", choose: "Choisis un spot", unknown: "Je ne sais pas encore",
@@ -43,7 +46,7 @@
       tooMany: "La navette prend " + CFG.maxClimbers + " grimpeurs maximum. Réduis le groupe ou choisis « Pads seuls ».",
       dest: "Choisis le spot de la navette", hours: "L'heure de retour de la navette doit être après le départ",
       before: "La navette ne peut pas partir avant ton arrivée en gare", after: "La navette revient après ton heure de retour",
-      retHour: "L'heure de retour doit être après l'heure d'arrivée.", name: "Indique ton prénom."
+      retHour: "L'heure de retour doit être après l'heure d'arrivée.", closed: "BleauExpress est fermé ce jour-là, choisis une autre date", name: "Indique ton prénom."
     }
   } : {
     wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
@@ -54,7 +57,9 @@
     shuttle: "Shuttle", planning: "Schedule", dep: "departure", back: "return",
     modes: { pads: "pads only", shuttle: "shuttle only", both: "pads + shuttle", rest: "rest day" },
     modesUi: { pads: "Pads only", shuttle: "Shuttle only", both: "Pads + shuttle", rest: "Rest day (no climbing)" },
-    total: "Estimated total", ie: "i.e.", per: "/ person", perLong: "per person", dPads: "pads", dOption: "guidebook", dShuttle: "shuttle", dDiscount: "discount",
+    total: "Estimated total", ie: "i.e.", per: "/ person", perLong: "per person", dPads: "pads", dOption: "guidebook", dShuttle: "shuttle", dDiscount: "discount", promo: "Promo",
+    on: { pads: "on pads", navette: "on the shuttle", tout: "on pads and the shuttle" }, each: { pads: "per pad per day", navette: "per shuttle trip", tout: "per pad per day and per shuttle trip" },
+    closedDay: "Closed", closedList: "Closed on: ",
     plusShuttle: "shuttle to confirm", plusEarly: "before-{h} supplement to confirm", onRequest: "on request",
     climber1: "climber", climberN: "climbers", ref: "Ref.", confirm: "Could you confirm availability? 🙏",
     other: "another area", otherUi: "Another area, price to confirm", choose: "Choose an area", unknown: "I don't know yet",
@@ -68,7 +73,7 @@
       tooMany: "The shuttle takes " + CFG.maxClimbers + " climbers at most. Reduce the group or choose \"Pads only\".",
       dest: "Choose the shuttle area", hours: "The shuttle return must be after its departure",
       before: "The shuttle can't leave before you arrive at the station", after: "The shuttle gets back after your return time",
-      retHour: "Your return time must be after your arrival time.", name: "Please enter your first name."
+      retHour: "Your return time must be after your arrival time.", closed: "BleauExpress is closed on that day, please pick another date", name: "Please enter your first name."
     }
   };
 
@@ -94,6 +99,7 @@
   function addDays(iso, n) { return new Date(utc(iso) + n * 864e5).toISOString().slice(0, 10); }
   function diff(a, b) { return Math.round((utc(b) - utc(a)) / 864e5); }
   function weekday(iso) { return new Date(utc(iso)).getUTCDay(); }
+  function isClosed(iso) { return CFG.closed.indexOf(iso) >= 0; }
   function today() { var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
   function dayLabel(iso) { return T.wd[weekday(iso)] + " " + +iso.slice(8); }                 // sam. 10
   function dateLabel(iso) { return dayLabel(iso) + " " + T.mo[+iso.slice(5, 7) - 1]; }         // sam. 10 janv.
@@ -118,8 +124,9 @@
     };
     var first = -1, last = -1;
     S.days.forEach(function (d, i) {
-      var mode = effective(d.mode, r.pads);
-      var day = { date: arr ? addDays(arr, i) : "", mode: mode, pads: mode === "pads" || mode === "both", shuttle: null, padsPrice: 0, optionPrice: 0 };
+      var date = arr ? addDays(arr, i) : "", closed = isClosed(date);
+      var mode = closed ? "rest" : effective(d.mode, r.pads);
+      var day = { date: date, closed: closed, mode: mode, pads: mode === "pads" || mode === "both", shuttle: null, padsPrice: 0, optionPrice: 0 };
       if (day.pads) { if (first < 0) first = i; last = i; }
       if (mode === "shuttle" || mode === "both") {
         var spot = find(CFG.dest, d.dest), H = CFG.hours, out = min(d.out), back = min(d.back);
@@ -146,11 +153,33 @@
     }
     var sub = r.padsPrice + r.optionPrice + r.shuttlePrice;
     r.discount = CFG.discount > 0 && n >= CFG.discountMinDays ? Math.round(sub * CFG.discount) / 100 : 0;
-    r.total = sub - r.discount;
+    /* une seule remise à la fois : la promo ou le forfait le plus avantageux, jamais de cumul */
+    r.promo = null;
+    CFG.promos.forEach(function (p) {
+      var off = promoOff(p, r, st);
+      if (off > 0 && (off > r.discount || (off === r.discount && !r.promo))) { r.discount = off; r.promo = p; }
+    });
+    r.total = Math.round((sub - r.discount) * 100) / 100;
     r.complete = !r.unknownPrice && !r.onRequest;
     r.perPerson = r.climbers > 1 && r.complete && r.total > 0 ? r.total / r.climbers : null;
     r.ref = arr ? reference(arr, r.name) : "";
     return r;
+  }
+  /* Réduction d'une promo : seulement les jours du séjour compris dans ses dates et ses jours de semaine.
+     En € : par pad et par jour, et par trajet navette. L'option brosse + topo et les suppléments horaires n'en profitent pas. */
+  function promoOff(p, r, st) {
+    if (r.days.length < p.sejourMin) return 0;
+    var off = 0, cut = function (price) { return p.unite === "%" ? price * p.valeur / 100 : Math.min(p.valeur, price); };
+    r.days.forEach(function (d) {
+      if (!d.date || d.date < p.debut || d.date > p.fin || p.jours.indexOf((weekday(d.date) + 6) % 7) < 0) return;
+      if (p.cible !== "navette" && d.rented) off += r.pads * cut(d.padsPrice / r.pads);
+      if (p.cible !== "pads" && d.shuttle && d.shuttle.base) off += cut(d.shuttle.base);
+    });
+    return Math.round(off * 100) / 100;
+  }
+  function promoText(r) {
+    var p = r.promo, v = p.unite === "%" ? num(p.valeur) + (FR ? " %" : "%") + " " + T.on[p.cible] : eur(p.valeur) + " " + T.each[p.cible];
+    return SEP + "−" + v + " (−" + eur(r.discount) + ")";
   }
   /* 0 pad : les choix « pads » n'ont plus de sens, mais on garde l'intention si le client remet des pads */
   function effective(mode, pads) { return pads > 0 ? mode : mode === "both" ? "shuttle" : mode === "pads" ? "rest" : mode; }
@@ -186,12 +215,13 @@
       });
     }
     m.push("", "💶 " + b(T.total + SEP + totalText(r)));
+    if (r.promo) m.push("🏷️ " + b(T.promo + " " + r.promo.nom) + promoText(r));
     var det = [];
     if (r.perPerson) det.push(T.ie + " " + eur(r.perPerson) + " " + T.per);
     if (r.padsPrice) det.push(T.dPads + " " + eur(r.padsPrice));
     if (r.optionPrice) det.push(T.dOption + " " + eur(r.optionPrice));
     if (r.shuttlePrice) det.push(T.dShuttle + " " + eur(r.shuttlePrice));
-    if (r.discount) det.push(T.dDiscount + " −" + eur(r.discount));
+    if (r.discount && !r.promo) det.push(T.dDiscount + " −" + eur(r.discount));
     /* un seul poste et un seul grimpeur : le total suffit */
     if (det.length > 1 || (det.length && r.climbers > 1)) m.push("_" + det.join(" · ") + "_");
     m.push("", r.name + " · " + plural(r.climbers, T.climber1, T.climberN), "_" + T.ref + " " + r.ref + "_", T.confirm);
@@ -216,6 +246,8 @@
     var err = function (msg, el, live) { return { msg: msg, el: el, live: !!live }; };
     if (S.retErr) return err(E[S.retErr], f.retDate, true);
     if (r.arrival.date && r.arrival.date < today()) return err(E.past, f.date, true);
+    if (isClosed(r.arrival.date)) return err(E.closed + " (" + dateLabel(r.arrival.date) + ").", f.date, true);
+    if (isClosed(r.ret.date)) return err(E.closed + " (" + dateLabel(r.ret.date) + ").", f.retDate, true);
     if (r.shuttleDays && r.climbers > CFG.maxClimbers) return err(E.tooMany, f.climbers, true);
     if (r.pads > CFG.maxPads) return err(E.pads, f.pads, true);
     if (r.days.length > MAX) return err(E.max, f.retDate, true);
@@ -296,7 +328,7 @@
       if (!p.length) p.push(T.modes.rest);
       return "<li><span><b>" + esc(d.date ? cap(dateLabel(d.date)) : T.dayNo + " " + (i + 1)) + "</b> " + esc(p.join(" · ")) + "</span><b>" + esc(eur(sum)) + "</b></li>";
     }).join("");
-    if (r.discount) h += "<li><span>" + esc(cap(T.dDiscount) + " " + num(CFG.discount) + (FR ? " %" : "%")) + "</span><b>−" + esc(eur(r.discount)) + "</b></li>";
+    if (r.discount) h += "<li><span>" + esc(r.promo ? "🏷️ " + T.promo + " " + r.promo.nom + promoText(r).replace(/ \([^)]*\)$/, "") : cap(T.dDiscount) + " " + num(CFG.discount) + (FR ? " %" : "%")) + "</span><b>−" + esc(eur(r.discount)) + "</b></li>";
     return h;
   }
 
@@ -307,6 +339,13 @@
     var review = $("[data-review]"), errBox = $("[data-error]"), current = null;
 
     f.date.min = today();
+    var closed = CFG.closed.filter(function (d) { return d >= today(); }).sort();
+    if (closed.length) { // une période s'écrit « sam. 2 janv. → mar. 5 janv. »
+      var runs = [];
+      closed.forEach(function (d) { var l = runs[runs.length - 1]; if (l && addDays(l[1], 1) === d) l[1] = d; else runs.push([d, d]); });
+      $("[data-closed]").textContent = T.closedList + runs.map(function (x) { return dateLabel(x[0]) + (x[1] > x[0] ? " → " + dateLabel(x[1]) : ""); }).join(", ");
+      $("[data-closed]").hidden = false;
+    }
     f.arrTime.innerHTML = f.retTime.innerHTML = hourOptions(CFG.hours.stationList);
 
     function setLength(n) {
@@ -328,6 +367,8 @@
       f.retDate.max = r.arrival.date ? addDays(r.arrival.date, MAX - 1) : "";
       S.rows.forEach(function (row, i) {
         var d = S.days[i], day = r.days[i];
+        row.el.classList.toggle("bk-closed", day.closed); row.mode.disabled = day.closed;
+        row.mode.options[3].textContent = day.closed ? T.closedDay : T.modesUi.rest;
         row.legend.textContent = day.date ? cap(dateLabel(day.date)) : T.dayNo + " " + (i + 1);
         if (row.station !== r.station) { row.station = r.station; row.dest.innerHTML = destOptions(r.station); }
         [].forEach.call(row.mode.options, function (o) { o.disabled = !r.pads && (o.value === "pads" || o.value === "both"); });
@@ -404,6 +445,7 @@
     });
     $("[data-send]").addEventListener("click", function (e) {
       send(current, e);
+      document.dispatchEvent(new CustomEvent("bleau:whatsapp"));
       setTimeout(function () { step("done"); }, 0);
     });
 

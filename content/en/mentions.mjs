@@ -1,4 +1,4 @@
-export default ({ C, a }) => {
+export default ({ C, a, goatcounter }) => {
   const siret = C.siret.replace(/(\d{3})(\d{3})(\d{3})(\d{5})/, "$1 $2 $3 $4");
   return {
     title: "Legal notice | BleauExpress",
@@ -27,7 +27,7 @@ export default ({ C, a }) => {
   <p>This website does not collect any data through a stored form: the booking form simply prepares a WhatsApp message that you send yourself. Bookings are made via WhatsApp or by phone.</p>
   <p>Your first name and phone number are only used to manage your booking. They are never sold or passed on.</p>
   <p>You can ask to access or delete your data by email: <a href="mailto:${C.email}">${C.email}</a>.</p>
-  <p>This website sets no cookies and uses no audience measurement tool.</p>
+  <p>This website sets no cookies.${goatcounter ? ` Traffic is measured with <a href="https://www.goatcounter.com/" rel="noopener" target="_blank">GoatCounter</a>, without cookies: pages viewed, referring site, country, browser type and screen size. IP addresses are not stored.` : " It uses no audience measurement tool."}</p>
   <p>See also our ${a("cgv", "terms and conditions")}. For questions or bookings, see our ${a("contact", "contact")} page. Our services: ${a("pilier", "crash pad rental in Fontainebleau")} and our ${a("navette", "bouldering shuttle")}.</p>
 </div></section>`
   };

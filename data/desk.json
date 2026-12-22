@@ -1,0 +1,10 @@
+{
+  "_doc": "Écrit par BleauExpress Desk (ne pas modifier à la main) : promos EN COURS seulement, jours de fermeture des 30 prochains jours, bandeau d'info, code GoatCounter. Jamais de donnée client ici : ce dépôt est public.",
+  "promos": [],
+  "fermetures": [],
+  "bandeau": {
+    "fr": "",
+    "en": ""
+  },
+  "goatcounter": ""
+}

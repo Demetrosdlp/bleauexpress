@@ -5,6 +5,7 @@
  *
  * Sources :
  *   data/tarifs.json        source UNIQUE des prix, horaires, stock, coordonnées
+ *   data/desk.json          promos en cours, fermetures, bandeau, compteur (écrit par BleauExpress Desk)
  *   content/{fr,en}/*.mjs   contenu de chaque page (fonctions qui reçoivent les tarifs)
  *   src/css, src/js         styles et scripts (copiés tels quels)
  *   assets/                 polices, images (générées par scripts/images.mjs)
@@ -31,6 +32,41 @@ const BASE = TEST ? SITE_CFG.cheminTest.replace(/\/$/, "") : "";
 const IMGS = JSON.parse(fs.readFileSync(path.join(ROOT, "assets", "img", "manifest.json"), "utf8"));
 const G = T.location.gares;
 const C = T.contact;
+/* ---------- data/desk.json : contrôlé ici, une valeur bizarre arrête le build (l'ancien site reste en ligne) ---------- */
+const DESK = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "desk.json"), "utf8"));
+{
+  const iso = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s), txt = (s) => typeof s === "string" && s.length <= 160 && !/[\n\r]/.test(s), ko = (m) => { throw new Error("desk.json : " + m); };
+  for (const p of DESK.promos) {
+    if (!txt(p.nom) || !p.nom || /[*_~`]/.test(p.nom)) ko("nom de promo");
+    if (!["%", "€"].includes(p.unite) || !(p.valeur > 0) || (p.unite === "%" && p.valeur > 90)) ko("réduction de « " + p.nom + " »");
+    if (!["pads", "navette", "tout"].includes(p.cible) || !iso(p.debut) || !iso(p.fin) || p.fin < p.debut) ko("cible ou dates de « " + p.nom + " »");
+    if (!Array.isArray(p.jours) || !p.jours.length || p.jours.some((j) => !(Number.isInteger(j) && j >= 0 && j <= 6)) || !(p.sejourMin >= 1)) ko("jours de « " + p.nom + " »");
+    if (!txt(p.bandeau.fr) || !txt(p.bandeau.en)) ko("bandeau de « " + p.nom + " »");
+  }
+  DESK.promos = DESK.promos.filter((p) => p.fin >= BUILD_DATE); // déjà finie : ignorée
+  if (!DESK.fermetures.every(iso)) ko("fermetures");
+  if (!txt(DESK.bandeau.fr) || !txt(DESK.bandeau.en)) ko("bandeau");
+  if (!/^[a-z0-9-]*$/.test(DESK.goatcounter)) ko("goatcounter");
+}
+/* Meilleure promo pour un prix unitaire (pads ou navette) : { promo, prix } ou null */
+function promoPour(cible, prix) {
+  let best = null;
+  for (const p of DESK.promos) if (p.cible === "tout" || p.cible === cible) {
+    const v = Math.round((p.unite === "%" ? prix * (1 - p.valeur / 100) : Math.max(0, prix - p.valeur)) * 100) / 100;
+    if (v < prix && (!best || v < best.prix)) best = { promo: p, prix: v };
+  }
+  return best;
+}
+/* « du lundi au vendredi, séjours dès 2 jours, du 5 janvier au 28 février » */
+function promoConditions(p, lang) {
+  const fr = lang === "fr", J = fr ? ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"] : ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const js = [...new Set(p.jours)].sort(), suite = js.length > 2 && js.at(-1) - js[0] === js.length - 1, out = [];
+  if (js.length < 7) out.push(suite ? (fr ? `du ${J[js[0]]} au ${J[js.at(-1)]}` : `${J[js[0]]} to ${J[js.at(-1)]}`) : js.map((j) => J[j]).join(", "));
+  if (p.sejourMin > 1) out.push(fr ? `séjours dès ${p.sejourMin} jours` : `stays from ${p.sejourMin} days`);
+  const d = (s) => new Date(s + "T12:00:00Z").toLocaleDateString(fr ? "fr-FR" : "en-GB", { day: "numeric", month: "long", timeZone: "UTC" }).replace(/^1 /, fr ? "1er " : "1 ");
+  out.push(fr ? `du ${d(p.debut)} au ${d(p.fin)}` : `${d(p.debut)} to ${d(p.fin)}`);
+  return out.join(", ");
+}
 const H = T.navette.horaires;
 if (!(T.remise_forfait >= 0 && T.remise_forfait < 100)) throw new Error("tarifs.json : remise_forfait doit être un nombre de 0 à 99 (en %)");
 /* Raccourcis de prix utilisés dans les contenus */
@@ -153,17 +189,23 @@ function makeCtx(lang, pageId) {
   const stnMark = (k) => `<span class="mark mark-stn m-${STN_COLOR[k]}" aria-hidden="true">${TRAIN}</span>`;
   const stationName = (k) => G[k].nom;
 
+  /* Prix barré + prix promo ; après la date de fin, le script de bas de page remet le prix normal */
+  const prixPromo = (cible, prix, avant = "") => {
+    const b = promoPour(cible, prix), n = (x) => avant + (lang === "fr" ? `${String(x % 1 ? x.toFixed(2) : x).replace(".", ",")} €` : `€${x % 1 ? x.toFixed(2) : x}`);
+    return b ? `<span data-fin="${b.promo.fin}"><s>${n(prix)}</s> <ins>${n(b.prix)}</ins></span>` : avant + eur(prix);
+  };
+  const promoNote = (cible) => DESK.promos.filter((p) => p.cible === "tout" || p.cible === cible).map((p) => `<p class="topo-note promo-note" data-fin="${p.fin}">🏷️ <strong>${esc(p.nom)}</strong> ${lang === "fr" ? ": prix barrés valables" : "– reduced prices valid"} ${promoConditions(p, lang)}.</p>`).join("");
   const priceTable = (o = {}) => {
     const rows = T.location.ordreGares.map((k) => {
       const name = o.full === false ? stationName(k) : `<span class="g">${lang === "fr" ? "Gare de " : ""}</span>${stationName(k)}${lang === "en" ? '<span class="g"> station</span>' : ""}`;
       const label = o.links ? `<a href="${url(STATION_PAGE[k])}">${name}</a>` : name;
-      return `<tr${o.highlight === k ? ' class="hl"' : ""}><th scope="row"><span class="lbl">${stnMark(k)}<span>${label}</span></span></th><td class="price">${eur(G[k].prix)}<small>${l.perDay}</small></td></tr>`;
+      return `<tr${o.highlight === k ? ' class="hl"' : ""}><th scope="row"><span class="lbl">${stnMark(k)}<span>${label}</span></span></th><td class="price">${prixPromo("pads", G[k].prix)}<small>${l.perDay}</small></td></tr>`;
     }).join("");
     const hk = o.highlight && G[o.highlight] ? o.highlight : null;
-    const extra = `<tr class="extra"><th scope="row"><span class="lbl">${mark("white", "+")}<span>${lang === "fr" ? "Séjour sur plusieurs jours" : "Stay of several days"}<span class="sub">${lang === "fr" ? "par jour supplémentaire : " : "per extra day: "}${hk ? (lang === "fr" ? `même pad, un seul retrait et retour · week-end ${eur(G[hk].prix + G[hk].jourSupplementaire)}` : `same pad, one pick-up and return · weekend ${eur(G[hk].prix + G[hk].jourSupplementaire)}`) : T.location.ordreGares.map((k) => `${stationName(k)} +${eur(G[k].jourSupplementaire)}`).join(" · ")}</span></span></span></th><td class="price">${hk ? "+" + eur(G[hk].jourSupplementaire) : (lang === "fr" ? "dès +" : "from +") + eur(Math.min(...Object.values(G).map((g) => g.jourSupplementaire)))}</td></tr>`;
+    const extra = `<tr class="extra"><th scope="row"><span class="lbl">${mark("white", "+")}<span>${lang === "fr" ? "Séjour sur plusieurs jours" : "Stay of several days"}<span class="sub">${lang === "fr" ? "par jour supplémentaire : " : "per extra day: "}${hk ? (lang === "fr" ? `même pad, un seul retrait et retour · week-end ${eur(G[hk].prix + G[hk].jourSupplementaire)}` : `same pad, one pick-up and return · weekend ${eur(G[hk].prix + G[hk].jourSupplementaire)}`) : T.location.ordreGares.map((k) => `${stationName(k)} +${eur(G[k].jourSupplementaire)}`).join(" · ")}</span></span></span></th><td class="price">${hk ? prixPromo("pads", G[hk].jourSupplementaire, "+") : (lang === "fr" ? "dès +" : "from +") + eur(Math.min(...Object.values(G).map((g) => g.jourSupplementaire)))}</td></tr>`;
     const nav = o.navette === false ? "" : `<tr><th scope="row"><span class="lbl">${mark("black", "N")}<span>${lang === "fr" ? "Navette" : "Shuttle"}<span class="sub">${lang === "fr" ? `aller-retour · prix par groupe (1 à ${P.grimpeurs})` : `return trip · price per group (1–${P.grimpeurs})`}</span></span></span></th><td class="price">${l.from} ${eur(P.navette)}</td></tr>`;
     const cap = lang === "fr" ? "Crash pad · prix/jour, retrait en gare" : "Crash pad · price per day, station pick-up";
-    return `<table class="topo"><caption>${cap}</caption><tbody>${rows}${extra}${nav}</tbody></table>
+    return `<table class="topo"><caption>${cap}</caption><tbody>${rows}${extra}${nav}</tbody></table>${promoNote("pads")}
 <p class="topo-note">${lang === "fr" ? `Sangle de portage incluse · option brosse + topo +${eur(P.option)}/jour · petit stock (${P.pads} pads) : réserve à l'avance` : `Carry strap included · brush + guidebook option +${eur(P.option)}/day · small stock (${P.pads} pads): book ahead`}</p>`;
   };
 
@@ -248,10 +290,10 @@ ${SPOTS.map(([n, x, y]) => `<path d="M${x} ${y} l7-12 7 12z" fill="#d8c6a0" stro
     const body = [1, 2, 3, 4].map((n) => {
       const ds = DEST.filter((d) => d.secteur === n);
       if (!ds.length) return "";
-      return `<tbody><tr class="sect"><th colspan="${cols.length + 1}" scope="rowgroup"><span class="lbl">${sector(n)}<span>${lang === "fr" ? "Secteur" : "Zone"} ${n}</span></span></th></tr>${ds.map((d) => `<tr><th scope="row">${d.nom}</th>${cols.map((k) => `<td class="price">${eur(d.prix[k])}</td>`).join("")}</tr>`).join("")}</tbody>`;
+      return `<tbody><tr class="sect"><th colspan="${cols.length + 1}" scope="rowgroup"><span class="lbl">${sector(n)}<span>${lang === "fr" ? "Secteur" : "Zone"} ${n}</span></span></th></tr>${ds.map((d) => `<tr><th scope="row">${d.nom}</th>${cols.map((k) => `<td class="price">${prixPromo("navette", d.prix[k])}</td>`).join("")}</tr>`).join("")}</tbody>`;
     }).join("");
     return `<div class="topo-scroll"><table class="topo topo-grid"><caption>${lang === "fr" ? `Navette · prix par groupe (1 à ${P.grimpeurs} grimpeurs), aller-retour, selon la gare de départ` : `Shuttle · price per group (1–${P.grimpeurs} climbers), return trip, by departure station`}</caption>
-<thead><tr><th scope="col">${lang === "fr" ? "Spot" : "Area"}</th>${cols.map((k) => `<th scope="col" class="price">${short[k]}</th>`).join("")}</tr></thead>${body}</table></div>`;
+<thead><tr><th scope="col">${lang === "fr" ? "Spot" : "Area"}</th>${cols.map((k) => `<th scope="col" class="price">${short[k]}</th>`).join("")}</tr></thead>${body}</table></div>${promoNote("navette")}`;
   };
   const mapsUrl = (k) => `https://www.google.com/maps/search/?api=1&query=${G[k].rdv.lat},${G[k].rdv.lng}`;
   const rdvLink = (k) => `<a class="maps" href="${mapsUrl(k)}" rel="noopener" target="_blank">📍 ${lang === "fr" ? "Ouvrir dans Google Maps" : "Open in Google Maps"}</a> <span class="mono small">(${G[k].rdv.lat}, ${G[k].rdv.lng})</span>`;
@@ -259,7 +301,7 @@ ${SPOTS.map(([n, x, y]) => `<path d="M${x} ${y} l7-12 7 12z" fill="#d8c6a0" stro
   const guideCards = (except) => `<div class="cards cards-3">${Object.entries(GUIDES).filter(([id]) => id !== except).map(([id, g]) => `<a class="card" href="${url(id)}"><span class="card-top">${mark("black", "G")}<b class="mono">${lang === "fr" ? "Guide" : "Guide"}</b></span><span class="card-t">${g[lang][0]}</span><span class="card-s">${g[lang][1]}</span></a>`).join("")}</div>`;
   const related = (ids, title) => `<nav class="related" aria-label="${title || (lang === "fr" ? "À voir aussi" : "See also")}"><h2 class="h-small">${title || (lang === "fr" ? "À voir aussi" : "See also")}</h2><ul>${ids.map(([id, label]) => `<li><a href="${url(id)}">${label}</a></li>`).join("")}</ul></nav>`;
 
-  return { lang, l, T, P, G, C, url, a, ext, eur, todo, mark, img, figure, placeholder, priceTable, icon, bookBtn, bookAttrs, waBtn, callBtn, ctas, trainLine, stationCards, map, related, guideCards, GUIDES, sector, stnMark, shuttlePriceText, shuttleGrid, shuttleFrom, dest, DEST, dec, eurDec, mapsUrl, rdvLink, PAGE_STATION, ICON_PHONE, ICON_WA, esc };
+  return { lang, l, T, P, goatcounter: DESK.goatcounter, G, C, url, a, ext, eur, todo, mark, img, figure, placeholder, priceTable, icon, bookBtn, bookAttrs, waBtn, callBtn, ctas, trainLine, stationCards, map, related, guideCards, GUIDES, sector, stnMark, shuttlePriceText, shuttleGrid, shuttleFrom, dest, DEST, dec, eurDec, mapsUrl, rdvLink, PAGE_STATION, ICON_PHONE, ICON_WA, esc };
 }
 
 /* ---------- JSON-LD ---------- */
@@ -355,6 +397,8 @@ function layout(lang, id, page) {
     waSend: "https://api.whatsapp.com/send?phone=" + C.telLien.replace(/\D/g, ""),
     stations: T.location.ordreGares.map((k) => ({ id: k, name: G[k].nom, price: G[k].prix, extra: G[k].jourSupplementaire })),
     maxDays: P.joursMax,
+    promos: DESK.promos.map(({ nom, unite, valeur, cible, debut, fin, jours, sejourMin }) => ({ nom, unite, valeur, cible, debut, fin, jours, sejourMin })),
+    closed: DESK.fermetures,
     option: P.option, maxPads: P.pads, maxClimbers: P.grimpeurs,
     discount: T.remise_forfait, discountMinDays: T.remise_forfait_jours_min,
     hours: {
@@ -401,7 +445,7 @@ ${page.preload || ""}<style>${CSS_INLINE}</style>
 </head>
 <body>
 <a class="skip" href="#contenu">${l.skip}</a>
-<header class="top">
+${DESK.bandeau[lang] ? `<p class="bandeau bandeau-info">${esc(DESK.bandeau[lang])}</p>\n` : ""}${DESK.promos.filter((p) => p.bandeau[lang]).map((p) => `<p class="bandeau" data-fin="${p.fin}">🏷️ ${esc(p.bandeau[lang])}</p>\n`).join("")}<header class="top">
   <div class="wrap">
     <a class="logo" href="${ROUTES.home[lang]}" aria-label="BleauExpress, ${l.home.toLowerCase()}"><img src="/assets/img/logo-bleauexpress.webp" width="56" height="30" alt="">BleauExpress</a>
     <nav class="nav" aria-label="${lang === "fr" ? "Menu principal" : "Main menu"}">${nav}</nav>
@@ -448,8 +492,8 @@ ${page.body}
 </nav>
 ${bookingDialog(lang)}
 <script type="application/json" id="be-booking-config">${bookingCfg.replace(/</g, "\\u003c")}</script>
-<script src="/assets/js/booking.js?v=${CSS_VER}" defer></script>
-</body>
+${DESK.promos.length ? `<script>(function(){var d=new Date(),t=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);document.querySelectorAll("[data-fin]").forEach(function(e){if(e.dataset.fin<t){var s=e.querySelector("s");if(s)e.textContent=s.textContent;else e.remove()}})})()</script>\n` : ""}<script src="/assets/js/booking.js?v=${CSS_VER}" defer></script>
+${DESK.goatcounter && !TEST ? `<script src="/assets/js/stats.js?v=${CSS_VER}" data-code="${DESK.goatcounter}" defer></script>\n` : ""}</body>
 </html>
 `;
 }
@@ -476,6 +520,7 @@ function bookingDialog(lang, inline = false) {
     <label>${fr ? "Nombre de grimpeurs" : "Number of climbers"}<input type="number" name="climbers" min="1" max="${P.grimpeurs}" value="1" inputmode="numeric" required></label>
     <label>${fr ? "Prénom" : "First name"}<input type="text" name="name" autocomplete="given-name" required maxlength="40"></label>
   </div>
+  <p class="bk-hint" data-closed hidden></p>
   <label class="bk-check"><input type="checkbox" name="option"> ${fr ? `Option brosse + topo (+${P.option} €/jour de location)` : `Brush + guidebook option (+€${P.option}/rental day)`}</label>
   <p class="bk-sub">${fr ? "Ton planning" : "Your schedule"}</p>
   <div class="bk-planning" data-planning></div>

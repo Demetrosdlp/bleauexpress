@@ -1,4 +1,4 @@
-export default ({ C, a }) => {
+export default ({ C, a, goatcounter }) => {
   const siret = C.siret.replace(/(\d{3})(\d{3})(\d{3})(\d{5})/, "$1 $2 $3 $4");
   return {
     title: "Mentions légales | BleauExpress",
@@ -27,7 +27,7 @@ export default ({ C, a }) => {
   <p>Le site ne collecte aucune donnée via un formulaire stocké : le formulaire de réservation prépare simplement un message WhatsApp que tu envoies toi-même. La réservation passe par WhatsApp ou par téléphone.</p>
   <p>Ton prénom et ton numéro ne servent qu'à gérer ta réservation. Ils ne sont jamais revendus ni cédés.</p>
   <p>Tu peux demander l'accès à tes données ou leur suppression par email : <a href="mailto:${C.email}">${C.email}</a>.</p>
-  <p>Le site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience.</p>
+  <p>Le site ne dépose aucun cookie.${goatcounter ? ` La fréquentation est mesurée avec <a href="https://www.goatcounter.com/" rel="noopener" target="_blank">GoatCounter</a>, sans cookie : pages vues, site d'origine, pays, type de navigateur et taille d'écran. L'adresse IP n'est pas enregistrée.` : " Il n'utilise aucun outil de mesure d'audience."}</p>
   <p>Voir aussi les ${a("cgv", "conditions générales de vente")}. Pour une question ou une réservation, passe par la page ${a("contact", "contact")}. Nos services : la ${a("pilier", "location de crash pad à Fontainebleau")} et la ${a("navette", "navette escalade")}.</p>
 </div></section>`
   };

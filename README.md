@@ -5,6 +5,7 @@ Location de crash pads & navette escalade à Fontainebleau. FR + EN, hébergé s
 ## Modifier un prix, un horaire, le stock
 Tout est dans **`data/tarifs.json`** (source unique : pages, `<title>`, meta, JSON-LD, formulaire).
 Remise sur les séjours de 3 jours et plus : `remise_forfait` (en %, 0 = désactivée).
+Promos, jours de fermeture, bandeau et compteur de visites : `data/desk.json`, écrit par BleauExpress Desk (dépôt privé à part).
 Pousser sur `main` : GitHub reconstruit et publie le site automatiquement.
 
 ## Commandes (Node ≥ 18, aucune dépendance)
