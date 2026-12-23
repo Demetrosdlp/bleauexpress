@@ -76,7 +76,7 @@ export default ({ P, a, ext, eur, mark, figure, ctas, related, guideCards }) => 
   <div class="wrap">
     <h2 class="h-small">Read also</h2>
     ${guideCards("gMeteo")}
-    ${related([["fermetures", "Closures and fire risk"], ["responsable", "Responsible climbing"], ["spots", "Bouldering areas"], ["faq", "FAQ"]])}
+    ${related([["fermetures", "Closures and fire risk"], ["responsable", "Responsible climbing"], ["spots", "Fontainebleau bouldering"], ["faq", "FAQ"]])}
   </div>
 </section>`
 });

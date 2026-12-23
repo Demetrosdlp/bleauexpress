@@ -1,4 +1,4 @@
-export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, trainLine, stationCards, todo, related, siFerme }) => ({
+export default ({ P, jourJ, stnMark, a, eur, mark, figure, priceTable, ctas, trainLine, stationCards, todo, related, siFerme }) => ({
   title: `Crash pad rental Melun station: €${P.melun}/day`,
   description: `Rent a crash pad for €${P.melun}/day at Melun train station, our lowest price. The easy way to go bouldering in Fontainebleau without a car. Book by phone.`,
   h1: "Crash pad rental at Melun station",
@@ -19,6 +19,8 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
   </div>
 </section>
 
+${jourJ("melun")}
+
 <section class="band">
   <div class="wrap two">
     <div class="prose">
@@ -27,7 +29,6 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
       <p>For groups, the difference adds up quickly. Crash mat hire for a whole crew stays affordable: three pads come to ${eur(3 * P.melun)} for the day in Melun, which leaves room in the budget for lunch or the ${a("navette", "shuttle to the boulders")}.</p>
       <h2>Getting to Melun from Paris</h2>
       <p>Melun is on Transilien line R from Paris Gare de Lyon, with direct trains taking ≈ ${P.min_melun} minutes. It's the quickest of our three stations from Paris. Melun is also served by RER D, handy if you're staying in the north or south-east of Paris. Always check same-day timetables on <a href="https://www.transilien.com/" rel="noopener" target="_blank">transilien.com</a> or in the SNCF Connect app, especially at weekends.</p>
-      <p><strong>Meeting point at the station:</strong> Rear exit of the station. ${rdvLink("melun")}</p>
     </div>
     <div>
       ${figure("location-crash-pad-melun", "Sandstone boulder surrounded by ferns in the Fontainebleau forest, reachable after picking up a crash pad in Melun", "", { cls: "tall", sizes: "(min-width: 900px) 440px, 100vw" })}
@@ -39,8 +40,8 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
   <div class="wrap two">
     <div class="prose">
       <div class="sec-h">${mark("red", "3")}<h2>Bouldering areas from Melun</h2></div>
-      <p>Melun lies north of the Fontainebleau forest. From the station, the BleauExpress shuttle takes you to <strong>every open area</strong>: Bas Cuvier, Apremont, Franchard, Rocher Canon, Rocher Saint-Germain, Calvaire, and the Trois Pignons with 95.2${siFerme("95.2")}, Cul de Chien${siFerme("Cul de Chien")} or Roche aux Sabots${siFerme("Roche aux Sabots")}. Your station doesn't limit your choice: pick an open area and we'll take you there.</p>
-      <p>To plan your day, open Boolder or bleau.info and pick a circuit that suits your level. Our ${a("spots", "Fontainebleau bouldering areas")} page covers the classics.</p>
+      <p>Melun lies north of the Fontainebleau forest. From the station, the BleauExpress shuttle takes you to <strong>every open area</strong>: Bas Cuvier, Apremont, Franchard, Rocher Canon, Rocher Saint-Germain, Calvaire and, further out, Canche aux Merciers, Bois Rond or the Elephant. Your station doesn't limit your choice: pick an open area and we'll take you there.</p>
+      <p>To plan your day, open Boolder or bleau.info and pick a circuit that suits your level. Our ${a("spots", "Fontainebleau bouldering")} page covers the classics.</p>
 
       <h2>A typical day from Melun</h2>
       <ol>
@@ -73,7 +74,7 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
     <div class="sec-h">${mark("orange", "4")}<h2>Other stations</h2></div>
     ${stationCards("melun")}
     ${ctas({ label: "Book my crash pad in Melun", station: "melun" })}
-    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle"], ["spots", "Fontainebleau bouldering areas"], ["faq", "FAQ"], ["gSansVoiture", "Bouldering in Font without a car"], ["gPads", "How many crash pads do you need?"]])}
+    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle"], ["spots", "Fontainebleau bouldering"], ["faq", "FAQ"], ["gSansVoiture", "Bouldering in Font without a car"], ["gPads", "How many crash pads do you need?"]])}
   </div>
 </section>`
 });

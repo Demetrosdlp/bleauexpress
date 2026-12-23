@@ -49,7 +49,7 @@ export default ({ P, a, ext, eur, mark, figure, ctas, related, guideCards, shutt
       <li><strong>Bas Cuvier</strong>: the historic birthplace of bouldering, very busy, with sometimes polished sandstone. Worth a visit, with care. Shuttle: ${shuttlePriceText("cuvier-apremont")}.</li>
     </ul>
     ${fireNote()}
-    <p>These pointers don't replace a guidebook: check circuit levels in Boolder or on bleau.info. All these areas, and more, are on our ${a("spots", "Fontainebleau bouldering areas")} page, and all are reachable by ${a("navette", "bouldering shuttle")} from the three stations.</p>
+    <p>These pointers don't replace a guidebook: check circuit levels in Boolder or on bleau.info. All these areas, and more, are on our ${a("spots", "Fontainebleau bouldering")} page, and all are reachable by ${a("navette", "bouldering shuttle")} from the three stations.</p>
   </div>
 </section>
 
@@ -83,7 +83,7 @@ export default ({ P, a, ext, eur, mark, figure, ctas, related, guideCards, shutt
     <h2 class="h-small">Read also</h2>
     ${guideCards("gDebuter")}
     <p style="margin-top:14px">${versLangue("gDebuter", "de", "Auf Deutsch: Bouldern in Fontainebleau für Anfänger")}</p>
-    ${related([["pilier", "Crash pad rental Fontainebleau"], ["spots", "Bouldering areas"], ["navette", "Bouldering shuttle"], ["faq", "FAQ"]])}
+    ${related([["pilier", "Crash pad rental Fontainebleau"], ["spots", "Fontainebleau bouldering"], ["navette", "Bouldering shuttle"], ["faq", "FAQ"]])}
   </div>
 </section>`
 });

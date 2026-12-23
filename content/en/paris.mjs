@@ -64,7 +64,7 @@ export default ({ P, a, eur, mark, figure, icon, ctas, trainLine, priceTable, st
     <h2 class="h-small">The three pick-up stations</h2>
     ${stationCards()}
     <p style="margin-top:14px">${versLangue("pilier", "de", "Auf Deutsch: Crashpad-Verleih am Bahnhof")}</p>
-    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle"], ["gTrain", "From Paris by train"], ["gPads", "How many crash pads do you need?"], ["faq", "FAQ"]])}
+    ${related([["contact", "Contact & booking"], ["mission", "Who runs BleauExpress?"], ["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle"], ["gTrain", "From Paris by train"], ["gPads", "How many crash pads do you need?"], ["faq", "FAQ"]])}
   </div>
 </section>`
 });

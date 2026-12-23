@@ -32,7 +32,7 @@ export default ({ a, ext, mark, ctas, related, foretDate, FORET, CARTE_ONF, FERM
       <li>the ONF's ${ext(CARTE_ONF, "map of open and closed sectors")} (red means closed);</li>
       <li>the areas page on ${ext("https://bleau.info/areas_by_region", "bleau.info")}, which flags closed climbing areas.</li>
     </ul>
-    <p>Many other areas are still accessible. Have a look at our ${a("spots", "bouldering areas")} page, tell us what you're after, and we'll pick an open one together.</p>
+    <p>Many other areas are still accessible. Have a look at our ${a("spots", "Fontainebleau bouldering")} page, tell us what you're after, and we'll pick an open one together.</p>
   </div>
 </section>
 
@@ -50,7 +50,7 @@ export default ({ a, ext, mark, ctas, related, foretDate, FORET, CARTE_ONF, FERM
     </ul>
     <p>To choose your dates, read the ${a("gMeteo", "best time to climb in Fontainebleau")}. For everyday good habits, see ${a("responsable", "responsible climbing")}.</p>
     ${ctas({ label: "Book now" })}
-    ${related([["spots", "Bouldering areas"], ["gMeteo", "Best time to climb"], ["responsable", "Responsible climbing"], ["navette", "Bouldering shuttle"], ["faq", "FAQ"]])}
+    ${related([["spots", "Fontainebleau bouldering"], ["gMeteo", "Best time to climb"], ["responsable", "Responsible climbing"], ["navette", "Bouldering shuttle"], ["faq", "FAQ"]])}
   </div>
 </section>`
 });

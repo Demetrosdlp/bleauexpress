@@ -1,4 +1,4 @@
-export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable, icon, ctas, trainLine, stationCards, todo, related }) => ({
+export default ({ P, jourJ, stnMark, G, url, a, eur, mark, figure, priceTable, icon, ctas, trainLine, stationCards, todo, related }) => ({
   title: `Crash pad à la gare de Fontainebleau-Avon : ${P.avon} €/jour`,
   description: `Location de crash pad à la gare de Fontainebleau-Avon pour grimper à Bleau : ${P.avon} €/jour, sangle incluse, 7j/7 de 8h à 20h. Réserve ton pad par téléphone.`,
   h1: "Location de crash pad à la gare de Fontainebleau-Avon",
@@ -19,6 +19,8 @@ export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable,
   </div>
 </section>
 
+${jourJ("fontainebleau-avon")}
+
 <section class="band">
   <div class="wrap two">
     <div class="prose">
@@ -27,7 +29,6 @@ export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable,
       <p>Le tarif y est de ${eur(P.avon)} par jour, le plus élevé de nos trois gares. Ce n'est pas un prix « touriste » : Fontainebleau-Avon est simplement la plus éloignée de notre base, près de Melun, et le prix couvre le trajet qu'on fait pour t'apporter le pad. Si ton budget est serré, tu peux aussi descendre à ${a("melun", "Melun (crash pad à " + eur(P.melun) + ")")} ou à ${a("boisleroi", "Bois-le-Roi (" + eur(P.bois) + ")")}, sur la même ligne.</p>
       <h2>Le trajet depuis Paris Gare de Lyon</h2>
       <p>Prends la ligne R du Transilien à Paris Gare de Lyon et descends à Fontainebleau-Avon. Le trajet direct dure ≈ ${P.min_avon} minutes. Le train passe par Melun puis Bois-le-Roi avant d'arriver. Horaires et perturbations sur <a href="https://www.transilien.com/" rel="noopener" target="_blank">transilien.com</a>.</p>
-      <p><strong>Point de retrait à la gare :</strong> Point de rendez-vous précisé par message à la réservation. ${rdvLink("fontainebleau-avon")}</p>
     </div>
     <div>
       ${figure("location-crash-pad-fontainebleau-avon", "Blocs de grès et fougères dans la forêt de Fontainebleau, à grimper avec un crash pad loué à Fontainebleau-Avon", "", { cls: "tall", sizes: "(min-width: 900px) 440px, 100vw" })}
@@ -39,7 +40,7 @@ export default ({ P, rdvLink, stnMark, G, url, a, eur, mark, figure, priceTable,
   <div class="wrap two">
     <div class="prose">
       <div class="sec-h">${mark("blue", "4")}<h2>Quels spots depuis Fontainebleau-Avon ?</h2></div>
-      <p>La navette BleauExpress part de la gare de Fontainebleau-Avon vers <strong>tous les sites ouverts de la forêt</strong> : le Calvaire et le Rocher Saint-Germain, les gorges de Franchard et d'Apremont, le Bas Cuvier, berceau du bloc, et plus au sud-ouest les Trois Pignons. Tu peux aussi viser L'Éléphant, ce bloc célèbre pour sa forme d'animal. Jusqu'à ${P.grimpeurs} grimpeurs par trajet, pads compris.</p>
+      <p>La navette BleauExpress part de la gare de Fontainebleau-Avon vers <strong>tous les sites ouverts de la forêt</strong> : le Calvaire et le Rocher Saint-Germain, les gorges de Franchard et d'Apremont, le Bas Cuvier, berceau du bloc, et plus loin la Canche aux Merciers ou Bois Rond. Tu peux aussi viser L'Éléphant, ce bloc célèbre pour sa forme d'animal. Jusqu'à ${P.grimpeurs} grimpeurs par trajet, pads compris.</p>
 
       <h2>Idéal pour un premier séjour à Bleau</h2>
       <p>Tu viens de loin pour quelques jours ? Loue ton pad pour toute la durée du séjour : <strong>un seul retrait et un seul retour</strong>, ${eur(P.avon)} le premier jour puis <strong>+${eur(P.supp_avon)} par jour supplémentaire</strong> (un week-end : ${eur(P.we_avon)}). Chaque matin, la navette peut t'emmener vers un nouveau spot, sans voiture ni parking. L'option brosse + topo reste à ${eur(P.option)} par jour.</p>

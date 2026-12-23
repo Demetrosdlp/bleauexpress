@@ -136,7 +136,7 @@ const langsOf = (id) => LANGS.filter((x) => ROUTES[id][x]);
 const PROCHE = { gComparatif: { en: "paris" }, gTrain: { fr: "gSansVoiture" } };
 const autreLangue = (id, x) => ROUTES[id][x] || ROUTES[PROCHE[id]?.[x] || (x === "de" ? "pilier" : "home")][x];
 /* Pages qui doivent recevoir au moins 3 liens depuis le contenu d'autres pages */
-const MAILLAGE = ["paris", "gMeteo", "gComparatif", "gTrain", "fermetures", "gSansVoiture", "gDebuter", "gPads", "pilier"];
+const MAILLAGE = ["paris", "gMeteo", "gComparatif", "gTrain", "fermetures", "gSansVoiture", "gDebuter", "gPads", "pilier", "spots", "contact", "mission"];
 /* Guides : titres courts (cartes, liens « À lire aussi ») */
 export const GUIDES = {
   gSansVoiture: { fr: ["Grimper à Fontainebleau sans voiture", "Train depuis Paris, retrait du crash pad en gare, navette jusqu'aux blocs : la journée type."], en: ["Bouldering in Fontainebleau without a car", "Train from Paris, crash pad pick-up at the station, shuttle to the boulders: a typical day."] },
@@ -185,7 +185,7 @@ const L = {
   },
   en: {
     locale: "en_GB", name: "English",
-    nav: [["pilier", "Crash pad rental"], ["navette", "Shuttle"], ["spots", "Areas"], ["guides", "Guides"], ["faq", "FAQ"], ["contact", "Contact"]],
+    nav: [["pilier", "Crash pad rental"], ["navette", "Shuttle"], ["spots", "Fontainebleau bouldering"], ["guides", "Guides"], ["faq", "FAQ"], ["contact", "Contact"]],
     menu: "Menu", call: "Call", wa: "WhatsApp", book: "Book", bookFrom: `Book · from €${P.min}`,
     skip: "Skip to content", home: "Home", langGroup: "Language",
     todo: "À COMPLÉTER", perDay: "/day", from: "from",
@@ -366,6 +366,36 @@ ${SPOTS.map(([n, x, y]) => `<path d="M${x} ${y} l7-12 7 12z" fill="#d8c6a0" stro
   const mapsUrl = (k) => `https://www.google.com/maps/search/?api=1&query=${G[k].rdv.lat},${G[k].rdv.lng}`;
   const rdvLink = (k) => `<a class="maps" href="${mapsUrl(k)}" rel="noopener" target="_blank">📍 ${tr(lang, "Ouvrir dans Google Maps", "Open in Google Maps")}</a> <span class="mono small">(${G[k].rdv.lat}, ${G[k].rdv.lng})</span>`;
 
+  /* Bloc « Le jour J » des pages gares : rendez-vous, train, spots OUVERTS desservis (tarifs.json + foret.json) */
+  const RDV = {
+    melun: ["sortie arrière de la gare", "rear exit of the station"],
+    "bois-le-roi": ["sortie arrière de la gare, côté parking", "rear exit of the station, car park side"],
+    "fontainebleau-avon": ["au point GPS indiqué ici ; je te confirme l'endroit exact par message à la réservation", "at this GPS point; I confirm the exact spot by message when you book"]
+  };
+  const jourJ = (k) => {
+    const nom = stationName(k), lignes = lang === "fr" ? G[k].lignes : G[k].lignes.replace("(et RER D)", "(and RER D)");
+    const rows = DEST_OUVERTES.map((d) => `<tr><th scope="row"><span class="lbl">${sector(d.secteur)}<span>${d.nom}${partieFermee(d.id) ? `<span class="sub">${tr(lang, "secteurs ouverts uniquement", "open sectors only")}</span>` : ""}</span></span></th><td class="price">${prixPromo("navette", d.prix[k])}</td></tr>`).join("");
+    return `<section id="jour-j">
+  <div class="wrap two">
+    <div class="prose">
+      <div class="sec-h">${mark("orange", tr(lang, "J", "D"))}<h2>${tr(lang, `Le jour J à la gare de ${nom}`, `On the day at ${nom} station`)}</h2></div>
+      <ul>
+        <li><strong>${tr(lang, "Rendez-vous :", "Meeting point:")}</strong> ${RDV[k][lang === "fr" ? 0 : 1]}. ${rdvLink(k)}</li>
+        <li><strong>${tr(lang, "Train depuis Paris Gare de Lyon :", "Train from Paris Gare de Lyon:")}</strong> ≈ ${G[k].trainDepuisParisMin} min, ${lignes}. ${tr(lang, "Vérifie l'horaire du jour, aller et retour, avant de partir.", "Check that day's times, both ways, before you leave.")}</li>
+        <li><strong>${tr(lang, "Remise du pad :", "Pad pick-up:")}</strong> ${tr(lang, "à l'heure convenue, entre 8h et 20h. Tu montres une pièce d'identité, sans caution en argent, et tu repars avec le pad et sa sangle.", "at the time we agreed, between 8am and 8pm. Show an ID, no cash deposit, and you leave with the pad and its strap.")}</li>
+        <li><strong>${tr(lang, "Navette, si tu l'as réservée :", "Shuttle, if you booked it:")}</strong> ${tr(lang, "aller entre 8h et 11h ou entre 14h et 16h, retour à la gare entre 16h30 et 19h30.", "outbound 8–11am or 2–4pm, back to the station 4:30–7:30pm.")}</li>
+        <li><strong>${tr(lang, "Train en retard ?", "Train delayed?")}</strong> ${tr(lang, `Préviens-moi sur WhatsApp ou au <a href="tel:${C.telLien}">${C.telAffiche}</a>, on ajuste l'heure au mieux.`, `Message me on WhatsApp or call <a href="tel:${C.telLien}">${C.telInternational}</a> and we'll adjust the time as best we can.`)}</li>
+      </ul>
+      <p>${tr(lang, `Une question avant de venir ? Passe par la page ${a("contact", "contact et réservation")}, ou lis ${a("mission", "qui je suis")}.`, `Any questions before you travel? See ${a("contact", "contact & booking")}, or read ${a("mission", "who I am")}.`)}</p>
+    </div>
+    <div>
+      <table class="topo"><caption>${tr(lang, `Secteurs ouverts desservis depuis ${nom} · prix par groupe (1 à ${P.grimpeurs}), aller-retour`, `Open areas served from ${nom} · price per group (1–${P.grimpeurs}), return trip`)}</caption><tbody>${rows}</tbody></table>${promoNote("navette")}
+      <p class="topo-note">${tr(lang, `État des accès au ${foretDate} : ${a("fermetures", "fermetures et risque incendie")}.`, `Access status as of ${foretDate}: ${a("fermetures", "closures and fire risk")}.`)}</p>
+    </div>
+  </div>
+</section>`;
+  };
+
   /* Les 4 arguments : sous le H1 de l'accueil et de la page pilier */
   const usps = () => `<ul class="usps">${[
     ["train", tr(lang, "Retrait en gare", "Station pick-up", "Abholung am Bahnhof"), T.location.ordreGares.map(stationName).join(", ")],
@@ -380,7 +410,7 @@ ${SPOTS.map(([n, x, y]) => `<path d="M${x} ${y} l7-12 7 12z" fill="#d8c6a0" stro
   const guideCards = (except) => `<div class="cards cards-3">${Object.entries(GUIDES).filter(([id, g]) => id !== except && g[lang]).map(([id, g]) => `<a class="card" href="${url(id)}"><span class="card-top">${mark("black", "G")}<b class="mono">${tr(lang, "Guide", "Guide")}</b></span><span class="card-t">${g[lang][0]}</span><span class="card-s">${g[lang][1]}</span></a>`).join("")}</div>`;
   const related = (ids, title) => `<nav class="related" aria-label="${title || (tr(lang, "À voir aussi", "See also"))}"><h2 class="h-small">${title || (tr(lang, "À voir aussi", "See also"))}</h2><ul>${ids.map(([id, label]) => `<li>${a(id, label)}</li>`).join("")}</ul></nav>`;
 
-  return { lang, l, T, P, goatcounter: DESK.goatcounter, G, C, url, a, ext, eur, todo, mark, img, figure, placeholder, priceTable, icon, bookBtn, bookAttrs, waBtn, callBtn, ctas, trainLine, stationCards, map, related, usps, fireNote, spotFerme, partieFermee, nomPartie, lienFerme, siFerme, listeFermes, jourLong, FERMES, foretDate, FORET, CARTE_ONF, versLangue, guideCards, GUIDES, sector, stnMark, shuttlePriceText, shuttleGrid, shuttleFrom, dest, DEST, dec, eurDec, mapsUrl, rdvLink, PAGE_STATION, ICON_PHONE, ICON_WA, esc };
+  return { lang, l, T, P, goatcounter: DESK.goatcounter, G, C, url, a, ext, eur, todo, mark, img, figure, placeholder, priceTable, icon, bookBtn, bookAttrs, waBtn, callBtn, ctas, trainLine, stationCards, map, related, usps, fireNote, spotFerme, partieFermee, nomPartie, lienFerme, siFerme, listeFermes, jourLong, FERMES, foretDate, FORET, CARTE_ONF, versLangue, guideCards, GUIDES, sector, stnMark, shuttlePriceText, shuttleGrid, shuttleFrom, dest, DEST, dec, eurDec, mapsUrl, rdvLink, jourJ, destFermee, PAGE_STATION, ICON_PHONE, ICON_WA, esc };
 }
 
 /* ---------- JSON-LD ---------- */
@@ -425,14 +455,15 @@ function rentalService(lang, only) {
     })).concat([{ "@type": "Offer", name: tr(lang, "Option brosse + topo", "Brush + guidebook option"), price: P.option, priceCurrency: "EUR", priceSpecification: { "@type": "UnitPriceSpecification", price: P.option, priceCurrency: "EUR", unitCode: "DAY" } }])
   };
 }
-function shuttleService(lang) {
+function shuttleService(lang, only) {
+  const prix = DEST_OUVERTES.flatMap((d) => only ? [d.prix[only]] : Object.values(d.prix));
   return {
-    "@type": "Service", "@id": SITE + R("navette", lang) + "#service",
+    "@type": "Service", "@id": SITE + R("navette", lang) + (only ? "#service-" + only : "#service"),
     serviceType: tr(lang, "Navette escalade", "Bouldering shuttle"),
-    name: tr(lang, "Navette escalade gare → blocs de Fontainebleau", "Bouldering shuttle station → Fontainebleau boulders"),
+    name: tr(lang, `Navette escalade ${only ? G[only].nomGare : "gare"} → blocs de Fontainebleau`, `Bouldering shuttle ${only ? G[only].nom + " station" : "station"} → Fontainebleau boulders`),
     provider: { "@id": BIZ_ID },
     areaServed: ["Melun", "Bois-le-Roi", "Fontainebleau", "Avon"].map((n) => ({ "@type": "City", name: n })),
-    offers: { "@type": "AggregateOffer", priceCurrency: "EUR", lowPrice: P.navette, highPrice: P.navetteMax, offerCount: DEST_OUVERTES.length * T.location.ordreGares.length, availability: "https://schema.org/LimitedAvailability", description: lang === "fr" ? `Prix par groupe (1 à ${P.grimpeurs} grimpeurs), aller-retour, selon la gare et le spot` : `Price per group (1–${P.grimpeurs} climbers), return trip, depending on station and area`, url: SITE + R("navette", lang) }
+    offers: { "@type": "AggregateOffer", priceCurrency: "EUR", lowPrice: Math.min(...prix), highPrice: Math.max(...prix), offerCount: prix.length, availability: "https://schema.org/LimitedAvailability", description: lang === "fr" ? `Prix par groupe (1 à ${P.grimpeurs} grimpeurs), aller-retour, selon la gare et le spot` : `Price per group (1–${P.grimpeurs} climbers), return trip, depending on station and area`, url: SITE + R("navette", lang) }
   };
 }
 
@@ -449,7 +480,7 @@ function layout(lang, id, page) {
   for (const s of page.schema || []) {
     if (s === "location") graph.push(rentalService(lang));
     else if (s === "navette") graph.push(shuttleService(lang));
-    else if (s.startsWith("station:")) graph.push(rentalService(lang, s.slice(8)));
+    else if (s.startsWith("station:")) graph.push(rentalService(lang, s.slice(8)), shuttleService(lang, s.slice(8)));
   }
   if (page.article) graph.push({
     "@type": "Article", "@id": canonical + "#article", headline: strip(page.h1), description: page.description, inLanguage: lang,
@@ -545,7 +576,7 @@ ${page.body}
         <li><a href="${R("paris", lang)}">${tr(lang, "Crash pad depuis Paris", "Crash pad hire from Paris")}</a></li>
         <li><a href="${R("navette", lang)}">${tr(lang, "Navette escalade", "Bouldering shuttle")}</a></li></ul></div>
       <div><p class="foot-h">${l.footer.info}</p><ul>
-        <li><a href="${R("spots", lang)}">${tr(lang, "Spots d'escalade", "Bouldering areas")}</a></li>
+        <li><a href="${R("spots", lang)}">${tr(lang, "Spots d'escalade", "Fontainebleau bouldering")}</a></li>
         <li><a href="${R("guides", lang)}">${tr(lang, "Guides", "Guides")}</a></li>
         <li><a href="${R("responsable", lang)}">${tr(lang, "Grimper responsable", "Responsible climbing")}</a></li>
         <li><a href="${R("fermetures", lang)}">${tr(lang, "Fermetures et incendie", "Closures & fire risk")}</a></li>
@@ -554,6 +585,7 @@ ${page.body}
         <li><a href="${R("mission", lang)}">${tr(lang, "Notre mission", "Our mission")}</a></li>
         <li><a href="${R("verger", lang)}">Le Verger d'Ulysse</a></li></ul></div>
       <div><p class="foot-h">${l.footer.contact}</p><ul class="mono">
+        <li><a href="${R("contact", lang)}">${tr(lang, "Contact et réservation", "Contact & booking")}</a></li>
         <li><a href="tel:${C.telLien}">${lang === "fr" ? C.telAffiche : C.telInternational}</a></li>
         <li><a href="${C.whatsapp}" rel="noopener">WhatsApp</a></li>
         <li><a href="mailto:${C.email}">${C.email}</a></li>

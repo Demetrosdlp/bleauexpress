@@ -307,3 +307,6 @@ section{padding:42px 0;border-bottom:2px solid var(--line)}
 .topo-grid tr.off th{color:var(--ink-soft)}
 .topo-grid tr.off td{text-align:left}
 .spot-off{border-style:dashed;background:var(--paper-2)}
+/* menu anglais plus long (« Fontainebleau bouldering ») : pas de retour à la ligne sur petit écran d’ordinateur */
+@media (min-width:900px) and (max-width:1180px){.nav:lang(en){gap:14px;font-size:.9rem;white-space:nowrap}.top .call:lang(en){display:none}}
+.band-forest .topo-note{color:var(--forest-ink)}

@@ -99,7 +99,7 @@ export default ({ P, G, T, a, eur, eurDec, mark, figure, ctas, related, guideCar
   <div class="wrap">
     <h2 class="h-small">Read also</h2>
     ${guideCards("gPads")}
-    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle"], ["faq", "FAQ"], ["spots", "Bouldering areas"]])}
+    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle"], ["faq", "FAQ"], ["spots", "Fontainebleau bouldering"]])}
   </div>
 </section>`
   };

@@ -90,9 +90,9 @@ export default ({ P, C, a, eur, eurDec, mark, figure, ctas, trainLine, todo, rel
   <div class="wrap">
     <div class="sec-h">${mark("blue", "3")}<h2>Where the shuttle takes you</h2></div>
     ${fireNote()}
-    <p>Every open area is reachable from all 3 stations: Rocher Canon, Rocher Saint-Germain, Bas Cuvier, Apremont, Franchard, Rocher des Demoiselles, Drei Zinnen, Bois Rond, Canche aux Merciers, Rocher de la Reine, 91.1${siFerme("91.1")}, 95.2${siFerme("95.2")}, Roche aux Sabots${siFerme("Roche aux Sabots")} and Cul de Chien${siFerme("Cul de Chien")} in the Trois Pignons, Beauvais, Dame Jouanne, the Elephant, Rocher Gréau, Petit Bois, Calvaire… More on our ${a("spots", "Fontainebleau bouldering areas")} page.</p>
+    <p>Every open area is reachable from all 3 stations: Rocher Canon, Rocher Saint-Germain, Bas Cuvier, Apremont, Franchard, Rocher des Demoiselles, Drei Zinnen, Bois Rond, Canche aux Merciers, Rocher de la Reine, 91.1${siFerme("91.1")}, 95.2${siFerme("95.2")}, Roche aux Sabots${siFerme("Roche aux Sabots")} and Cul de Chien${siFerme("Cul de Chien")} in the Trois Pignons, Beauvais, Dame Jouanne, the Elephant, Rocher Gréau, Petit Bois, Calvaire… More on our ${a("spots", "Fontainebleau bouldering")} page.</p>
     ${ctas({ label: "Book the shuttle", navette: true })}
-    ${related([["pilier", "Crash pad rental Fontainebleau"], ["spots", "Bouldering areas"], ["faq", "FAQ"], ["responsable", "Responsible climbing"], ["gSansVoiture", "Bouldering in Font without a car"], ["gPads", "How many crash pads do you need?"]])}
+    ${related([["contact", "Contact & booking"], ["mission", "Who runs BleauExpress?"], ["pilier", "Crash pad rental Fontainebleau"], ["spots", "Fontainebleau bouldering"], ["faq", "FAQ"], ["responsable", "Responsible climbing"], ["gSansVoiture", "Bouldering in Font without a car"], ["gPads", "How many crash pads do you need?"]])}
   </div>
 </section>`
   };

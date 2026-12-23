@@ -2,6 +2,7 @@
 
 Location de crash pads & navette escalade à Fontainebleau. FR + EN + 2 pages DE, hébergé sur GitHub Pages.
 48 pages dans le sitemap depuis la vague SEO 2 (22/12/2026) : crash pad depuis Paris, météo, fermetures, comparatif, guide train EN, premières pages en allemand.
+Vague SEO 3 (23/12/2026) : page pilier EN « Fontainebleau bouldering » (`content/en/spots.mjs`, spots ouverts seulement, lus dans `data/foret.json`), bloc « Le jour J » des pages gares (`jourJ` dans `scripts/build.mjs`), pages minces enrichies.
 
 ## Modifier un prix, un horaire, le stock
 Tout est dans **`data/tarifs.json`** (source unique : pages, `<title>`, meta, JSON-LD, formulaire).

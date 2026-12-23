@@ -38,7 +38,7 @@ export default ({ P, G, a, eur, eurDec, mark, figure, ctas, trainLine, priceTabl
     <p>Our stock is small (${P.pads} crash pads in total), so book ahead, especially for weekends.</p>
 
     <h2>3. The shuttle: from the station to the boulders</h2>
-    <p>Our ${a("navette", "bouldering shuttle")} solves the last few kilometres. Each ride is private for your group, up to ${P.grimpeurs} climbers with their pads, from all three stations to every ${a("spots", "Fontainebleau bouldering area")}.</p>
+    <p>Our ${a("navette", "bouldering shuttle")} solves the last few kilometres. Each ride is private for your group, up to ${P.grimpeurs} climbers with their pads, from all three stations to every open area. Our ${a("spots", "Fontainebleau bouldering")} page describes them.</p>
     <p>Prices are <strong>per group</strong>, return trip, depending on station and area: from ${eur(P.navette)} to ${eur(P.navetteMax)}. Shared, it gets cheap fast: Franchard from Bois-le-Roi is ${eur(fr)} for the group, or ${eurDec(fr / 4)} each for 4. Rocher Canon from Melun for 4 is ${eurDec(cn / 4)} per person.</p>
     <p>Outbound rides run 8–11am or 2–4pm, returns 4:30–7:30pm. Before 8am, add ${eur(P.hors)} per group; after 7:30pm, ${eur(P.tard)}.</p>
   </div>
@@ -82,7 +82,7 @@ export default ({ P, G, a, eur, eurDec, mark, figure, ctas, trainLine, priceTabl
   <div class="wrap">
     <h2 class="h-small">Read also</h2>
     ${guideCards("gSansVoiture")}
-    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle Fontainebleau"], ["boisleroi", "Crash pad rental Bois-le-Roi"], ["melun", "Crash pad rental Melun"]])}
+    ${related([["contact", "Contact & booking"], ["mission", "Who runs BleauExpress?"], ["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle Fontainebleau"], ["boisleroi", "Crash pad rental Bois-le-Roi"], ["melun", "Crash pad rental Melun"]])}
   </div>
 </section>`
   };

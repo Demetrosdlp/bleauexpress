@@ -60,7 +60,7 @@ export default ({ P, C, url, a, eur, mark, figure, priceTable, icon, ctas, train
       <h2>How many pads do I need?</h2>
       <p>In bouldering, the more pads on the ground, the better your landing zone is covered. For 2 or 3 climbers, two pads are comfortable: enough to cover falls while you take turns spotting. For higher boulders or uneven landings, take one more. We only have ${P.pads} crash pads in total, so <strong>book ahead</strong>, especially for weekends and holidays.</p>
       <h2>No car to reach the boulders?</h2>
-      <p>Some stations are close to the forest, others aren't, and the best areas can be several kilometres away. Add the ${a("navette", "bouldering shuttle")} to your rental: we drop you at the boulders with your pads, up to ${P.grimpeurs} climbers, from ${eur(P.navette)}. The shuttle serves every ${a("spots", "Fontainebleau bouldering area")} from all three stations.</p>
+      <p>Some stations are close to the forest, others aren't, and the best areas can be several kilometres away. Add the ${a("navette", "bouldering shuttle")} to your rental: we drop you at the boulders with your pads, up to ${P.grimpeurs} climbers, from ${eur(P.navette)}. The shuttle serves every open area from all three stations: see our ${a("spots", "Fontainebleau bouldering")} guide.</p>
       <h2>Before you go</h2>
       <p>Check the weather. Fontainebleau sandstone is fragile when wet: after rain, wait for it to dry or holds will break. Never climb on wet rock. Read our guide to ${a("responsable", "responsible bouldering in Fontainebleau")}, and check the ${a("faq", "FAQ")} if in doubt.</p>
     </div>
@@ -77,7 +77,7 @@ export default ({ P, C, url, a, eur, mark, figure, priceTable, icon, ctas, train
     ${stationCards()}
     ${ctas({ label: "Book my crash pad" })}
     <p style="margin-top:14px">${versLangue("pilier", "de", "Auf Deutsch: Crashpad-Verleih in Fontainebleau")}</p>
-    ${related([["navette", "Bouldering shuttle Fontainebleau"], ["spots", "Bouldering areas"], ["faq", "Crash pad rental FAQ"], ["responsable", "Responsible climbing"], ["contact", "Contact"], ["gPads", "How many crash pads do you need?"], ["gSansVoiture", "Bouldering in Font without a car"]])}
+    ${related([["navette", "Bouldering shuttle Fontainebleau"], ["spots", "Fontainebleau bouldering"], ["faq", "Crash pad rental FAQ"], ["responsable", "Responsible climbing"], ["contact", "Contact"], ["gPads", "How many crash pads do you need?"], ["gSansVoiture", "Bouldering in Font without a car"]])}
   </div>
 </section>`
 });

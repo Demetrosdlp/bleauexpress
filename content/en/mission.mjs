@@ -29,6 +29,9 @@ export default ({ a, mark, figure, ctas, related }) => ({
 
 <section>
   <div class="wrap prose">
+    <h2>Who I am</h2>
+    <p>My name is Matteo, I'm a climber and I live next to Melun station, north of the forest. BleauExpress is me: I answer the messages, bring the pads to the station and drive the shuttle. When you ask for area tips, you're talking to someone who climbs here, not to a call centre.</p>
+    <p>Two things matter to me. First, telling you honestly when it's better not to come, because the sandstone is damp or an area is closed. In that case we reschedule or cancel, at no cost. Second, showing every price on the site, with no surprises when you arrive.</p>
     <h2>What we do</h2>
     <p>Two simple services that work together:</p>
     <ul>
@@ -37,6 +40,10 @@ export default ({ a, mark, figure, ctas, related }) => ({
     </ul>
     <p>BleauExpress is a small operation: one climber, a few crash pads and one shuttle. That's why we ask you to book ahead, and it's also what makes real contact possible, with area tips and a day that fits you.</p>
     <p>We also support local producers: BleauExpress sells products from ${a("verger", "Le Verger d'Ulysse")}, an organic orchard in Samois-sur-Seine.</p>
+    <h2>What a day with BleauExpress looks like</h2>
+    <p>You send your request on WhatsApp, and I confirm the pads, the time and the meeting point. We meet at ${a("melun", "Melun")}, ${a("boisleroi", "Bois-le-Roi")} or ${a("avon", "Fontainebleau-Avon")} station, between 8am and 8pm, 7 days a week. You show an ID, take your pad, and if you've booked the shuttle I drop you at the boulders. In the evening I bring you back to your train, and we arrange the return of the pads by message. The step-by-step version is on the ${a("contact", "contact & booking")} page.</p>
+    <h2>What about the forest?</h2>
+    <p>Bringing people into a forest comes with responsibility. The shuttle only goes to open areas (see our ${a("spots", "Fontainebleau bouldering")} guide), and we keep a close eye on the ${a("fermetures", "closures")} ordered after the July 2026 fires. We never climb on wet sandstone, we carry pads instead of dragging them, and we take our rubbish home.</p>
     ${ctas({ label: "Book now" })}
     ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Shuttle"], ["verger", "Le Verger d'Ulysse"], ["contact", "Contact"]])}
   </div>

@@ -14,6 +14,15 @@ export default ({ a, mark, guideCards, ctas, related, P, eur, url, versLangue })
 </section>
 <section class="band">
   <div class="wrap">
+    <div class="prose">
+      <h2>Which guide answers your question?</h2>
+      <p><strong>${a("spots", "Fontainebleau bouldering")}.</strong> The big picture, and the best place to start: what makes Font special, which areas are open, the seasons, the train and the rules.</p>
+      <p><strong>${a("gTrain", "From Paris to Fontainebleau by train")}.</strong> Which train to look for at Gare de Lyon, where to get off, what to do about tickets, and where we meet you on arrival.</p>
+      <p><strong>${a("gSansVoiture", "Bouldering in Fontainebleau without a car")}.</strong> The whole day from morning train to evening return, with a sample budget for a group.</p>
+      <p><strong>${a("gDebuter", "First time bouldering in Fontainebleau")}.</strong> For a first outdoor session: reading the colour circuits, choosing an area, falling and spotting, and what to pack.</p>
+      <p><strong>${a("gPads", "How many crash pads do you need?")}</strong> One, two or three? It depends on your group, the height of the boulders and the landings. Also covers how to place them and what they cost at each station.</p>
+      <p><strong>${a("gMeteo", "Best time to climb in Fontainebleau")}.</strong> The seasons one by one, drying times after rain, and how to tell when sandstone is still damp. Read it before you fix a date.</p>
+    </div>
     ${guideCards()}
     <h2 class="h-small" style="margin-top:28px">Practical pages</h2>
     <div class="cards cards-3">
@@ -25,10 +34,12 @@ export default ({ a, mark, guideCards, ctas, related, P, eur, url, versLangue })
 </section>
 <section>
   <div class="wrap narrow prose">
+    <h2>Where should you start?</h2>
+    <p>First trip to Font: read the main bouldering page, then "First time". Already know the forest and just need a date? Go straight to the weather guide. Planning a group trip? Look at the number of pads first, then the ${a("navette", "shuttle price grid")}. Prices quoted in the guides are the site's own, updated everywhere at once.</p>
     <h2>Before you go</h2>
     <p>Three habits for every trip: check the weather (never climb on wet sandstone), plan your circuit with Boolder or bleau.info, and read our ${a("responsable", "responsible climbing rules")}. For practical questions, see the ${a("faq", "FAQ")}.</p>
     ${ctas({ label: "Book a crash pad" })}
-    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle Fontainebleau"], ["spots", "Bouldering areas"], ["faq", "FAQ"]])}
+    ${related([["contact", "Contact & booking"], ["mission", "Who runs BleauExpress?"], ["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle Fontainebleau"], ["spots", "Fontainebleau bouldering"], ["faq", "FAQ"]])}
   </div>
 </section>`
 });

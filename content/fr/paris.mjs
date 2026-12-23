@@ -67,7 +67,7 @@ export default ({ P, G, a, eur, mark, figure, icon, ctas, trainLine, priceTable,
   <div class="wrap">
     <h2 class="h-small">Les trois gares de retrait</h2>
     ${stationCards()}
-    ${related([["pilier", "Location crash pad Fontainebleau"], ["navette", "Navette escalade"], ["gComparatif", "Louer à Paris ou en gare ?"], ["gPads", "Combien de crash pads prendre ?"], ["faq", "FAQ"]])}
+    ${related([["contact", "Contact et réservation"], ["mission", "Qui est BleauExpress ?"], ["pilier", "Location crash pad Fontainebleau"], ["navette", "Navette escalade"], ["gComparatif", "Louer à Paris ou en gare ?"], ["gPads", "Combien de crash pads prendre ?"], ["faq", "FAQ"]])}
   </div>
 </section>`
 });

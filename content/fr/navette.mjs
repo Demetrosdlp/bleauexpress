@@ -92,7 +92,7 @@ export default ({ P, T, url, a, eur, eurDec, mark, figure, icon, ctas, trainLine
     ${fireNote()}
     <p>Tous les spots ouverts sont accessibles depuis les 3 gares : Rocher Canon, Rocher Saint-Germain, Bas Cuvier, Apremont, Franchard, Rocher des Demoiselles, Drei Zinnen, Bois Rond, Canche aux Merciers, Rocher de la Reine, le 91.1${siFerme("91.1")}, le 95.2${siFerme("95.2")}, la Roche aux Sabots${siFerme("Roche aux Sabots")} et Cul de Chien${siFerme("Cul de Chien")} aux Trois Pignons, Beauvais, la Dame Jouanne, L'Éléphant, Rocher Gréau, Petit Bois, Calvaire… Plus de détails sur la page ${a("spots", "spots d'escalade à Fontainebleau")}.</p>
     ${ctas({ label: "Réserver la navette", navette: true })}
-    ${related([["pilier", "Location crash pad Fontainebleau"], ["spots", "Spots d'escalade"], ["faq", "FAQ"], ["responsable", "Grimper responsable"], ["gSansVoiture", "Grimper à Fontainebleau sans voiture"], ["gPads", "Combien de crash pads prendre ?"]])}
+    ${related([["contact", "Contact et réservation"], ["mission", "Qui est BleauExpress ?"], ["pilier", "Location crash pad Fontainebleau"], ["spots", "Spots d'escalade"], ["faq", "FAQ"], ["responsable", "Grimper responsable"], ["gSansVoiture", "Grimper à Fontainebleau sans voiture"], ["gPads", "Combien de crash pads prendre ?"]])}
   </div>
 </section>`
   };

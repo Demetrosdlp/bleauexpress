@@ -82,7 +82,7 @@ export default ({ P, G, a, eur, eurDec, mark, figure, ctas, trainLine, priceTabl
   <div class="wrap">
     <h2 class="h-small">À lire aussi</h2>
     ${guideCards("gSansVoiture")}
-    ${related([["pilier", "Location crash pad Fontainebleau"], ["navette", "Navette escalade Fontainebleau"], ["boisleroi", "Location crash pad Bois-le-Roi"], ["melun", "Location crash pad Melun"]])}
+    ${related([["contact", "Contact et réservation"], ["mission", "Qui est BleauExpress ?"], ["pilier", "Location crash pad Fontainebleau"], ["navette", "Navette escalade Fontainebleau"], ["boisleroi", "Location crash pad Bois-le-Roi"], ["melun", "Location crash pad Melun"]])}
   </div>
 </section>`
   };

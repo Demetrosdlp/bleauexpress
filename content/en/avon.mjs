@@ -1,4 +1,4 @@
-export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, trainLine, stationCards, todo, related }) => ({
+export default ({ P, jourJ, stnMark, a, eur, mark, figure, priceTable, ctas, trainLine, stationCards, todo, related }) => ({
   title: `Crash pad rental at Fontainebleau-Avon station: €${P.avon}/day`,
   description: `Crash pad rental at Fontainebleau-Avon station for bouldering in Font: €${P.avon}/day, carry strap included, 7 days a week, 8am-8pm. Book by phone.`,
   h1: "Crash pad rental at Fontainebleau-Avon station",
@@ -19,6 +19,8 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
   </div>
 </section>
 
+${jourJ("fontainebleau-avon")}
+
 <section class="band">
   <div class="wrap two">
     <div class="prose">
@@ -27,7 +29,6 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
       <p>The price here is ${eur(P.avon)} a day, the highest of our three stations. It isn't a "tourist price": Fontainebleau-Avon is simply the furthest from our base near Melun, and the price covers our trip to bring you the pad. On a tight budget? Get off earlier on the same line at ${a("melun", "Melun (crash pad " + eur(P.melun) + ")")} or ${a("boisleroi", "Bois-le-Roi (" + eur(P.bois) + ")")}.</p>
       <h2>From Paris Gare de Lyon</h2>
       <p>Take Transilien line R from Paris Gare de Lyon and get off at Fontainebleau-Avon. Direct trains take ≈ ${P.min_avon} minutes, stopping at Melun and Bois-le-Roi on the way. Timetables and disruptions on <a href="https://www.transilien.com/" rel="noopener" target="_blank">transilien.com</a>.</p>
-      <p><strong>Pick-up point at the station:</strong> Meeting point confirmed by message when you book. ${rdvLink("fontainebleau-avon")}</p>
     </div>
     <div>
       ${figure("location-crash-pad-fontainebleau-avon", "Sandstone boulders and ferns in the Fontainebleau forest, ready for a crash pad rented at Fontainebleau-Avon", "", { cls: "tall", sizes: "(min-width: 900px) 440px, 100vw" })}
@@ -39,7 +40,7 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
   <div class="wrap two">
     <div class="prose">
       <div class="sec-h">${mark("blue", "4")}<h2>Which areas from Fontainebleau-Avon?</h2></div>
-      <p>The BleauExpress shuttle runs from Fontainebleau-Avon station to <strong>every open area in the forest</strong>: Calvaire and Rocher Saint-Germain, the Franchard and Apremont gorges, Bas Cuvier, the birthplace of bouldering, and the Trois Pignons further south-west. You can also visit the Elephant, the famous animal-shaped boulder. Up to ${P.grimpeurs} climbers per ride, pads included.</p>
+      <p>The BleauExpress shuttle runs from Fontainebleau-Avon station to <strong>every open area in the forest</strong>: Calvaire and Rocher Saint-Germain, the Franchard and Apremont gorges, Bas Cuvier, the birthplace of bouldering, and Canche aux Merciers or Bois Rond further out. You can also visit the Elephant, the famous animal-shaped boulder. Up to ${P.grimpeurs} climbers per ride, pads included.</p>
 
       <h2>Perfect for a first trip to Font</h2>
       <p>Coming for a few days? Crash mat hire works for the whole stay too: <strong>one pick-up and one return</strong>, ${eur(P.avon)} for the first day then <strong>+${eur(P.supp_avon)} per extra day</strong> (a weekend: ${eur(P.we_avon)}). Each morning, the shuttle can take you to a new area, no car or parking needed. The brush + guidebook option stays at ${eur(P.option)} per day.</p>
@@ -69,7 +70,7 @@ export default ({ P, rdvLink, stnMark, a, eur, mark, figure, priceTable, ctas, t
     <div class="sec-h">${mark("orange", "5")}<h2>Other pick-up stations</h2></div>
     ${stationCards("fontainebleau-avon")}
     ${ctas({ label: "Book my crash pad at Fontainebleau-Avon", station: "fontainebleau-avon" })}
-    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle"], ["spots", "Fontainebleau bouldering areas"], ["faq", "FAQ"], ["gSansVoiture", "Bouldering in Font without a car"], ["gPads", "How many crash pads do you need?"]])}
+    ${related([["pilier", "Crash pad rental Fontainebleau"], ["navette", "Bouldering shuttle"], ["spots", "Fontainebleau bouldering"], ["faq", "FAQ"], ["gSansVoiture", "Bouldering in Font without a car"], ["gPads", "How many crash pads do you need?"]])}
   </div>
 </section>`
 });
