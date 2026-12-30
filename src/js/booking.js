@@ -8,8 +8,7 @@
  *           formulaires [data-booking-form] (dans <dialog id="be-booking"> et sur /contact/#reserver)
  *           liens [data-book] (data-station="melun"…, data-navette, data-dest="franchard"…) -> ouvrent le dialog
  * Étapes   : formulaire -> récap (texte exact du message) -> WhatsApp -> confirmation.
- * Point d'extension : `send(request, event)`. Aujourd'hui le lien WhatsApp s'ouvre tout seul ;
- *           demain : event.preventDefault() puis appel à l'API avec l'objet `request` (voir read()).
+ * Copie    : `send(request)` envoie aussi la demande au relais Google (BleauExpress Desk la relève), sans jamais bloquer WhatsApp.
  */
 (function () {
   "use strict";
@@ -106,10 +105,18 @@
   function cleanName(s) { // retire la mise en forme WhatsApp et les demi-émojis (encodeURIComponent planterait)
     return s.replace(/[*_~`]/g, "").replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "$1").replace(/\s+/g, " ").trim();
   }
-  function reference(iso, name) {
+  /* fin de la référence : lettre + chiffre + lettre ou chiffre (K7P), sans signes qui se confondent (0 O 1 I L).
+     Tiré une fois par formulaire : une demande corrigée garde sa référence. */
+  function newCode() {
+    var A = "ABCDEFGHJKMNPQRSTUVWXYZ", N = "23456789", v = [Math.random(), Math.random(), Math.random()];
+    try { v = [].map.call(window.crypto.getRandomValues(new Uint32Array(3)), function (x) { return x / 4294967296; }); } catch (e) { /* vieux navigateur */ }
+    var pick = function (s, x) { return s.charAt(Math.floor(x * s.length)); };
+    return pick(A, v[0]) + pick(N, v[1]) + pick(A + N, v[2]);
+  }
+  function reference(iso, name, code) {
     var n = name.replace(/œ/gi, "oe").replace(/æ/gi, "ae").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toUpperCase().replace(/[^A-Z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-    return "BX-" + iso.slice(5, 7) + iso.slice(8, 10) + (n ? "-" + n : "");
+    return "BX-" + iso.slice(5, 7) + iso.slice(8, 10) + (n ? "-" + n : "") + "-" + code;
   }
 
   /* ---------- Lecture du formulaire -> objet « demande » (format réutilisable par le futur backend) ---------- */
@@ -162,7 +169,7 @@
     r.total = Math.round((sub - r.discount) * 100) / 100;
     r.complete = !r.unknownPrice && !r.onRequest;
     r.perPerson = r.climbers > 1 && r.complete && r.total > 0 ? r.total / r.climbers : null;
-    r.ref = arr ? reference(arr, r.name) : "";
+    r.ref = arr ? reference(arr, r.name, S.code) : "";
     return r;
   }
   /* Réduction d'une promo : seulement les jours du séjour compris dans ses dates et ses jours de semaine.
@@ -229,8 +236,26 @@
   }
   /* api.whatsapp.com et pas wa.me : la redirection de wa.me remplace les émojis par « � » */
   function waLink(r) { return CFG.waSend + "&text=" + encodeURIComponent(message(r)); }
-  /* Envoi : V1 = le lien WhatsApp (href) s'ouvre normalement. À remplacer par l'API du futur système. */
-  function send(r, event) { /* V1 : rien à faire */ }
+  /* Envoi : le lien WhatsApp (href) s'ouvre normalement, toujours. En plus, copie de la demande vers la feuille Google privée
+     (data/site.json → copieDemandes ; vide = pas de copie). En arrière-plan : un échec ne se voit pas et ne bloque rien.
+     trap = champ piège invisible, rempli seulement par les robots. */
+  var sent = "";
+  function send(r, trap) {
+    try {
+      var m = message(r);
+      if (!CFG.copy || trap || m === sent || !window.fetch) return;
+      sent = m;
+      fetch(CFG.copy, {
+        method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({
+          action: "demande", ref: r.ref, prenom: r.name, grimpeurs: r.climbers, arrivee: r.arrival.date, h_arrivee: r.arrival.time,
+          retour: r.ret.date, h_retour: r.ret.time, gare: r.stationName, pads: r.padDays ? r.pads : 0, topo: r.option,
+          navette: r.days.filter(function (d) { return d.shuttle; }).map(function (d) { return d.date + " " + d.shuttle.destName + " " + (d.shuttle.out || "?") + "-" + (d.shuttle.back || "?"); }).join(" ; "),
+          total: totalText(r), langue: document.documentElement.lang || CFG.lang, message: m, website: ""
+        })
+      }).catch(function () { sent = ""; });
+    } catch (e) { /* WhatsApp s'ouvre quand même */ }
+  }
 
   /* Récap : même texte que le message ; les signes * et _ restent dans le texte mais sont masqués, avec gras et italique */
   function bubble(el, text) {
@@ -336,7 +361,7 @@
 
   function setup(form) {
     var f = form.elements, $ = function (s) { return form.querySelector(s); };
-    var S = { days: [], rows: [], preset: "day", retErr: "", tried: false };
+    var S = { days: [], rows: [], preset: "day", retErr: "", tried: false, code: newCode() };
     var box = $("[data-planning]"), presets = form.querySelectorAll("[data-preset]");
     var review = $("[data-review]"), errBox = $("[data-error]"), current = null;
 
@@ -447,7 +472,7 @@
       step("recap");
     });
     $("[data-send]").addEventListener("click", function (e) {
-      send(current, e);
+      send(current, f.website && f.website.value);
       document.dispatchEvent(new CustomEvent("bleau:whatsapp"));
       setTimeout(function () { step("done"); }, 0);
     });

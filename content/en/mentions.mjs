@@ -1,4 +1,4 @@
-export default ({ C, a, goatcounter }) => {
+export default ({ C, a, goatcounter, copie }) => {
   const siret = C.siret.replace(/(\d{3})(\d{3})(\d{3})(\d{5})/, "$1 $2 $3 $4");
   return {
     title: "Legal notice | BleauExpress",
@@ -24,7 +24,8 @@ export default ({ C, a, goatcounter }) => {
   <p>Texts and photos on this website are © BleauExpress, except photos from Pixabay, used under the Pixabay licence. The Alegreya, Source Sans 3 and Courier Prime fonts are distributed under a free licence (SIL Open Font License).</p>
 
   <h2>Personal data</h2>
-  <p>This website does not collect any data through a stored form: the booking form simply prepares a WhatsApp message that you send yourself. Bookings are made via WhatsApp or by phone.</p>
+  ${copie ? `<p>When you click “Send on WhatsApp”, a copy of your request (first name, number of climbers, dates and times, station, pads, brush and guidebook, shuttle, total, language) is saved in a private Google sheet, then in BleauExpress's booking tool. It is only used to handle your booking. It is deleted from the sheet after 30 days, and from the tool 12 months after the rental ends.</p>
+  <p lang="de"><strong>Auf Deutsch:</strong> Wenn du auf „Send on WhatsApp“ klickst, wird eine Kopie deiner Anfrage (Vorname, Anzahl der Kletterer, Daten und Uhrzeiten, Bahnhof, Pads, Bürste und Kletterführer, Shuttle, Gesamtpreis, Sprache) in einer privaten Google-Tabelle und danach im Buchungstool von BleauExpress gespeichert. Sie dient nur der Bearbeitung deiner Buchung. In der Tabelle wird sie nach 30 Tagen gelöscht, im Tool 12 Monate nach Ende der Miete.</p>` : "<p>This website does not collect any data through a stored form: the booking form simply prepares a WhatsApp message that you send yourself. Bookings are made via WhatsApp or by phone.</p>"}
   <p>Your first name and phone number are only used to manage your booking. They are never sold or passed on.</p>
   <p>You can ask to access or delete your data by email: <a href="mailto:${C.email}">${C.email}</a>.</p>
   <p>This website sets no cookies.${goatcounter ? ` Traffic is measured with <a href="https://www.goatcounter.com/" rel="noopener" target="_blank">GoatCounter</a>, without cookies: pages viewed, referring site, country, browser type and screen size. IP addresses are not stored.` : " It uses no audience measurement tool."}</p>

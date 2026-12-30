@@ -1,4 +1,4 @@
-export default ({ C, a, goatcounter }) => {
+export default ({ C, a, goatcounter, copie }) => {
   const siret = C.siret.replace(/(\d{3})(\d{3})(\d{3})(\d{5})/, "$1 $2 $3 $4");
   return {
     title: "Mentions légales | BleauExpress",
@@ -24,7 +24,7 @@ export default ({ C, a, goatcounter }) => {
   <p>Les textes et les photos du site sont © BleauExpress, sauf les photos issues de Pixabay, utilisées sous licence Pixabay. Les polices Alegreya, Source Sans 3 et Courier Prime sont distribuées sous licence libre (SIL Open Font License).</p>
 
   <h2>Données personnelles</h2>
-  <p>Le site ne collecte aucune donnée via un formulaire stocké : le formulaire de réservation prépare simplement un message WhatsApp que tu envoies toi-même. La réservation passe par WhatsApp ou par téléphone.</p>
+  ${copie ? "<p>Quand tu cliques sur « Envoyer sur WhatsApp », une copie de ta demande (prénom, nombre de grimpeurs, dates et heures, gare, pads, brosse et topo, navette, total, langue) est enregistrée dans une feuille Google privée, puis dans l'outil de gestion de BleauExpress. Elle sert uniquement à traiter ta réservation. Elle est effacée de la feuille après 30 jours, et de l'outil 12 mois après la fin de la location.</p>" : "<p>Le site ne collecte aucune donnée via un formulaire stocké : le formulaire de réservation prépare simplement un message WhatsApp que tu envoies toi-même. La réservation passe par WhatsApp ou par téléphone.</p>"}
   <p>Ton prénom et ton numéro ne servent qu'à gérer ta réservation. Ils ne sont jamais revendus ni cédés.</p>
   <p>Tu peux demander l'accès à tes données ou leur suppression par email : <a href="mailto:${C.email}">${C.email}</a>.</p>
   <p>Le site ne dépose aucun cookie.${goatcounter ? ` La fréquentation est mesurée avec <a href="https://www.goatcounter.com/" rel="noopener" target="_blank">GoatCounter</a>, sans cookie : pages vues, site d'origine, pays, type de navigateur et taille d'écran. L'adresse IP n'est pas enregistrée.` : " Il n'utilise aucun outil de mesure d'audience."}</p>

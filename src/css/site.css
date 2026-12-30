@@ -284,6 +284,8 @@ section{padding:42px 0;border-bottom:2px solid var(--line)}
 .bk-recap{display:grid;gap:12px;outline:0}
 .bk-bubble{white-space:pre-wrap;overflow-wrap:anywhere;background:#dcf5cd;color:#1c1a15;border-radius:10px;padding:12px 14px;font:400 .98rem/1.45 var(--sans)}
 .bk-mk{display:none}
+/* champ piège pour les robots : hors écran, jamais lu ni atteint au clavier */
+.bk-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media (max-width:480px){.bk-presets{grid-template-columns:1fr 1fr}.bk-day .bk-grid{grid-template-columns:1fr 1fr}}
 /* bandeaux et prix promo (data/desk.json) */
 .bandeau{background:var(--forest);color:var(--forest-ink);text-align:center;font-weight:700;padding:9px 16px;line-height:1.35}

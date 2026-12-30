@@ -30,6 +30,9 @@ const T = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "tarifs.json"), "ut
 const SITE_CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "site.json"), "utf8"));
 const TEST = SITE_CFG.modeTest === true;
 const BASE = TEST ? SITE_CFG.cheminTest.replace(/\/$/, "") : "";
+/* relais Google des demandes (Apps Script) : vide = pas de copie, et les mentions légales restent celles d'avant */
+const COPIE = SITE_CFG.copieDemandes || "";
+if (COPIE && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(COPIE)) throw new Error("site.json : copieDemandes doit finir par /exec");
 const IMGS = JSON.parse(fs.readFileSync(path.join(ROOT, "assets", "img", "manifest.json"), "utf8"));
 const G = T.location.gares;
 const C = T.contact;
@@ -410,7 +413,7 @@ ${SPOTS.map(([n, x, y]) => `<path d="M${x} ${y} l7-12 7 12z" fill="#d8c6a0" stro
   const guideCards = (except) => `<div class="cards cards-3">${Object.entries(GUIDES).filter(([id, g]) => id !== except && g[lang]).map(([id, g]) => `<a class="card" href="${url(id)}"><span class="card-top">${mark("black", "G")}<b class="mono">${tr(lang, "Guide", "Guide")}</b></span><span class="card-t">${g[lang][0]}</span><span class="card-s">${g[lang][1]}</span></a>`).join("")}</div>`;
   const related = (ids, title) => `<nav class="related" aria-label="${title || (tr(lang, "À voir aussi", "See also"))}"><h2 class="h-small">${title || (tr(lang, "À voir aussi", "See also"))}</h2><ul>${ids.map(([id, label]) => `<li>${a(id, label)}</li>`).join("")}</ul></nav>`;
 
-  return { lang, l, T, P, goatcounter: DESK.goatcounter, G, C, url, a, ext, eur, todo, mark, img, figure, placeholder, priceTable, icon, bookBtn, bookAttrs, waBtn, callBtn, ctas, trainLine, stationCards, map, related, usps, fireNote, spotFerme, partieFermee, nomPartie, lienFerme, siFerme, listeFermes, jourLong, FERMES, foretDate, FORET, CARTE_ONF, versLangue, guideCards, GUIDES, sector, stnMark, shuttlePriceText, shuttleGrid, shuttleFrom, dest, DEST, dec, eurDec, mapsUrl, rdvLink, jourJ, destFermee, PAGE_STATION, ICON_PHONE, ICON_WA, esc };
+  return { lang, l, T, P, goatcounter: DESK.goatcounter, copie: !!COPIE, G, C, url, a, ext, eur, todo, mark, img, figure, placeholder, priceTable, icon, bookBtn, bookAttrs, waBtn, callBtn, ctas, trainLine, stationCards, map, related, usps, fireNote, spotFerme, partieFermee, nomPartie, lienFerme, siFerme, listeFermes, jourLong, FERMES, foretDate, FORET, CARTE_ONF, versLangue, guideCards, GUIDES, sector, stnMark, shuttlePriceText, shuttleGrid, shuttleFrom, dest, DEST, dec, eurDec, mapsUrl, rdvLink, jourJ, destFermee, PAGE_STATION, ICON_PHONE, ICON_WA, esc };
 }
 
 /* ---------- JSON-LD ---------- */
@@ -501,7 +504,7 @@ function layout(lang, id, page) {
   /* réservation : pas de version allemande (le desk lit les messages FR et EN) */
   const bkLang = lang === "de" ? "en" : lang;
   const bookingCfg = JSON.stringify({
-    lang: bkLang,
+    lang: bkLang, copy: TEST ? "" : COPIE,
     /* pas wa.me : sa redirection remplace les émojis par « � » */
     waSend: "https://api.whatsapp.com/send?phone=" + C.telLien.replace(/\D/g, ""),
     stations: T.location.ordreGares.map((k) => ({ id: k, name: G[k].nom, price: G[k].prix, extra: G[k].jourSupplementaire })),
@@ -629,6 +632,7 @@ function bookingDialog(lang, inline = false, marquerLangue = false) {
     <label>${fr ? "Nombre de grimpeurs" : "Number of climbers"}<input type="number" name="climbers" min="1" max="${P.grimpeurs}" value="1" inputmode="numeric" required></label>
     <label>${fr ? "Prénom" : "First name"}<input type="text" name="name" autocomplete="given-name" required maxlength="40"></label>
   </div>
+  <div class="bk-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
   <p class="bk-hint" data-closed hidden></p>
   <label class="bk-check"><input type="checkbox" name="option"> ${fr ? `Option brosse + topo (+${P.option} €/jour de location)` : `Brush + guidebook option (+€${P.option}/rental day)`}</label>
   <p class="bk-sub">${fr ? "Ton planning" : "Your schedule"}</p>
